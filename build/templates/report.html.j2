@@ -157,13 +157,22 @@ finding (F-NN).</p>
 
 <h2 class="pagebreak">5. Risk register</h2>
 {% if d.risks %}
+<p class="sub">Likelihood × impact on 5-point scales (methodology §5). Residual risk is re-scored as if the planned
+treatment were complete. Scores, levels and the acceptance each residual risk needs (§5.4) are computed by the build.
+Acme has no risk acceptance process yet, so no residual risk is recorded as accepted.</p>
+<div style="display:flex;gap:24pt;margin:8pt 0">{{ heat[0] }}{{ heat[1] }}</div>
 <table>
-  <tr><th>Risk</th><th>Title</th><th>Assets</th><th>Source</th><th>Score</th><th>Owner</th><th>Treatment</th><th>Controls</th><th>Residual</th></tr>
-  {% for r in d.risks %}
-  <tr><td class="id">{{ r.id }}</td><td>{{ r.title }}</td><td class="id">{{ r.assets | join(", ") }}</td><td class="id">{{ r.source }}</td>
+  <tr><th>Risk</th><th style="width:30%">Scenario</th><th>Assets</th><th>Source / basis</th><th>Inherent</th><th>Owner</th><th>Treatment</th><th>Residual</th></tr>
+  {% for r in d.risks | sort(attribute="score", reverse=true) %}
+  <tr><td class="id">{{ r.id }}</td>
+      <td><b>{{ r.title }}</b><br>{{ r.threat }} {{ r.vulnerability }}<br><span class="sub">Impact: {{ r.impact_rationale }}</span>
+          <br><span class="sub">Plan ({{ r.controls | join(", ") }}): {{ r.plan }}</span>
+          {% if r.retain_rationale %}<br><span class="sub">Retained: {{ r.retain_rationale }}</span>{% endif %}</td>
+      <td class="id">{{ r.assets | join(", ") }}</td><td class="id"><b>{{ r.source }}</b><br>{{ r.basis | join(", ") }}</td>
       <td>{{ r.likelihood }}×{{ r.impact }} = {{ r.score }} <span class="pill {{ r.level }}">{{ r.level }}</span></td>
-      <td class="id">{{ r.owner }}</td><td>{{ r.treatment }}</td><td class="id">{{ r.controls | join(", ") }}</td>
-      <td>{{ r.residual_score }} <span class="pill {{ r.residual_level }}">{{ r.residual_level }}</span></td></tr>
+      <td class="id">{{ r.owner }}</td><td>{{ r.treatment }}</td>
+      <td>{{ r.residual_likelihood }}×{{ r.residual_impact }} = {{ r.residual_score }} <span class="pill {{ r.residual_level }}">{{ r.residual_level }}</span>
+          <br><span class="sub">Acceptance needed: {{ r.acceptance }} (not yet accepted)</span></td></tr>
   {% endfor %}
 </table>
 {% else %}<p class="muted">No risks recorded yet.</p>{% endif %}

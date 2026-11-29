@@ -126,6 +126,7 @@ Each obligation records the section and/or rule number, the official source URL,
 |---|---|---|
 | 2026-11-29 | v1, fixed before assessment | — |
 | 2026-11-29 | Interpretation notes for §2, added during Phase 3, after the first scoring pass (see below). Level definitions and rules 1–4 are unchanged. | The first pass showed cases the level wording did not name. The notes say how they were scored, so they are scored the same way everywhere. |
+| 2026-11-29 | Interpretation notes for §5, added during Phase 4, after the first risk-scoring pass (see below). Scales, bands and acceptance criteria are unchanged. | The first draft of the risk register relied on scoring conventions that were only written in a data-file comment. Review found them unlogged and unevenly applied. |
 
 ### Interpretation notes for §2 (2026-11-29, Phase 3)
 
@@ -159,3 +160,15 @@ A draft of these notes had two more. One gave level 2 to documents whose content
 | Clause 6.1.2 | 1 | 0 | Medium → High | No method exists; the six unscored entries are not a process; rule 1 |
 | Clause 8.2 | 0 | 0 | — | Unchanged (listed because it was checked against 6.1.2) |
 | 5.21, 5.26 | 1 | 1 | — | Raised in the draft, returned to the first-pass score in review |
+
+### Interpretation notes for §5 (2026-11-29, Phase 4)
+
+Written after the first risk-scoring pass, then applied to every risk.
+
+1. **Compliance-gap risks score likelihood 3.** For a risk with no attacker, the event is the gap being found and acted on through a complaint, audit, inquiry or incident. That scores 3 whether or not the law is in force yet. Likelihood 4 stays as §5.1 defines it: a weakness an external attacker can reach with common tools.
+2. **Personal-data impact uses only the numbers the profile states**, for example about 1.3 million Rewards accounts (P-006) and about 85,000 borrowers (P-005). "Affected" Data Principals means people whose data would be breached and people whose data is processed unlawfully. Where no number is stated, another dimension sets the impact.
+3. **Likelihood 5 is reserved** for weaknesses shown to be exploitable, as by the penetration test (§5.5).
+4. **Residual scores must follow from the plan.** Residual impact is lowered only when the plan limits how many people or how much data one event can expose. Otherwise only likelihood comes down.
+5. **Residual acceptance.** The build works out who must accept each residual risk from §5.4: the risk owner for Low; the owner and the CTO for Medium (the CEO when the CTO owns the risk); the CEO, with a report to the board, for High or Critical. Acme has no risk acceptance process yet (P-020, P-021), so no residual risk is recorded as accepted. The register shows what acceptance each one still needs.
+
+The first pass used likelihood 4 for three compliance-gap risks (R-06, R-07, R-15) and likelihood 2 for one (R-12). All four were rescored to 3 under note 1. Two risks were rescored for impact under note 2: R-11 from 4 to 5, and R-18 from 3 to 5, because R-18's legacy access path reaches the CRM. Residuals were rescored under note 4: R-06, R-13 and R-23 went from likelihood 1 to 2, and R-08 kept impact 5. Four residual impacts stay below inherent under note 4, because the plan limits what one event can expose or lose: R-01 (stored cards deleted), R-21 and R-25 (encryption), and R-05 (its plan sets daily backups with quarterly restore tests, a one-day data-loss limit and recovery under 24 hours). R-26 (Acme Pay application compromise) was added because review found the core product had no application-security risk.

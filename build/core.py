@@ -20,7 +20,7 @@ SEVERITIES = ["Critical", "High", "Medium", "Low"]
 RISK_LEVELS = ["Critical", "High", "Medium", "Low"]
 # Values the build computes. If one is typed into the data, load() records it and the validator rejects it.
 COMPUTED = {"severity", "shortfall", "target_eff", "legal_driver", "score", "level", "residual_score",
-            "residual_level"}
+            "residual_level", "acceptance"}
 
 
 def _yaml(path: Path):
@@ -100,6 +100,18 @@ def risk_level(score: int) -> str:
     return "Low"
 
 
+def acceptance_needed(r: dict) -> str | None:
+    """Who must accept the residual risk (methodology 5.4 and interpretation note 5 for section 5)."""
+    lvl = r.get("residual_level")
+    if lvl in ("High", "Critical"):
+        return "CEO, reported to the board"
+    if lvl == "Medium":
+        return "Risk owner and CEO" if r.get("owner") == "ROLE-CTO" else "Risk owner and CTO"
+    if lvl == "Low":
+        return "Risk owner"
+    return None
+
+
 def score_risk(r: dict) -> None:
     r["score"] = r["level"] = r["residual_score"] = r["residual_level"] = None
     if is_int(r.get("likelihood")) and is_int(r.get("impact")):
@@ -108,6 +120,7 @@ def score_risk(r: dict) -> None:
     if is_int(r.get("residual_likelihood")) and is_int(r.get("residual_impact")):
         r["residual_score"] = r["residual_likelihood"] * r["residual_impact"]
         r["residual_level"] = risk_level(r["residual_score"])
+    r["acceptance"] = acceptance_needed(r)
 
 
 def enrich(data: dict) -> dict:
@@ -140,6 +153,7 @@ def counts(data: dict) -> dict:
         "risks": len(risks),
         "risks_from_pentest": sum(1 for r in risks if str(r.get("source", "")).startswith("F-")),
         **{f"risks_{s.lower()}": sum(1 for r in risks if r.get("level") == s) for s in RISK_LEVELS},
+        "risks_residual_high": sum(1 for r in risks if r.get("residual_level") in ("High", "Critical")),
         "dpdp_obligations": len(data["dpdp"]),
         "dpdp_unverified": sum(1 for d in data["dpdp"] if d.get("status") != "verified"),
         "roadmap_items": len(data["roadmap"]),
@@ -165,6 +179,7 @@ COUNT_LABELS = {
     "risks_high": "Risks: High",
     "risks_medium": "Risks: Medium",
     "risks_low": "Risks: Low",
+    "risks_residual_high": "Risks still High or Critical after treatment (need CEO acceptance)",
     "dpdp_obligations": "DPDP obligations mapped",
     "dpdp_unverified": "DPDP obligations not yet verified",
     "roadmap_items": "Roadmap actions",

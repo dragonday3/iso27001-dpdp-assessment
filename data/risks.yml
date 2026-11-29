@@ -7,8 +7,726 @@
 #   source: profile | F-NN (pentest finding in data/pentest_findings.yml)
 #   basis: [P-NNN | F-NN, ...]
 #   likelihood: 1-5     impact: 1-5   owner: ROLE-...
+#   impact_rationale: the dimension and band that set the impact (methodology 5.2)
+#   retain_rationale: required when a High or Critical risk is retained (methodology 5.4)
 #   treatment: modify | retain | avoid | share
 #   controls: ["5.15", ...]   (Annex A controls used for treatment)
 #   plan: what will be done
 #   residual_likelihood: 1-5  residual_impact: 1-5  (residual score may not exceed inherent)
-risks: []
+#
+#
+# Scored with docs/methodology.md section 5 and its "Interpretation notes for §5" (N1-N5), applied
+# to every risk. This file states no scoring rules of its own.
+risks:
+  # ---------------- Legacy environment and Acme Rewards ----------------
+  - id: R-01
+    title: "Rewards saved cards held outside partner tokenisation"
+    assets: [A-01]
+    threat: >-
+      An attacker who gets into the Rewards application or its datastore and takes stored card
+      details, or a card network or the payment partner discovering that Acme keeps card data and
+      acting under its contract.
+    vulnerability: >-
+      Acme Rewards lets account holders save payment cards in its own embedded datastore, a feature
+      built by the agency and never reviewed since handover; it is not covered by the payment
+      partner's tokenisation that protects Acme Pay (P-098, P-071, A-01). Rewards was accepted
+      without security testing (P-074), is internet-facing (P-046) and has no cryptography or key
+      policy (P-071). Keeping card data this way likely breaches the RBI card-storage ban (L-08); how
+      saved cards are stored has never been reviewed (P-098), and whether Rewards is in the card
+      transaction chain needs counsel. It also brings the cards into PCI DSS scope with none of its
+      controls evidenced (L-09). The SPDI Rules apply directly and today to payment-instrument
+      details as sensitive personal data and require reasonable security practices for them (L-07).
+      Likelihood 4: the datastore sits behind an internet-facing application that an external
+      attacker can reach with common tools.
+    source: profile
+    basis: ["P-098", "P-071", "P-074", "P-046", "P-006", "P-007"]
+    likelihood: 4
+    impact: 5
+    impact_rationale: "Personal data: the datastore that holds saved cards serves about 1.3 million Rewards accounts, >1,00,000 Data Principals → 5."
+    owner: ROLE-HOE-LEGACY
+    treatment: avoid
+    controls: ["8.24", "8.10", "8.26", "5.31", "5.34"]
+    plan: >-
+      Stop saving cards in Rewards, securely purge every stored card number and any verification
+      data from the datastore and its backups, and offer saved-card checkout again only through the
+      payment partner's tokenisation, so Acme holds no card data under the RBI storage ban (L-08)
+      and falls out of PCI DSS storage scope (L-09). Confirm the outcome with V-04 in writing.
+    residual_likelihood: 1
+    residual_impact: 3
+
+  - id: R-02
+    title: "Compromise of the Acme Rewards web application"
+    assets: [A-01]
+    threat: >-
+      External attackers probing the internet-facing Rewards application and API with common tools,
+      aiming to take account, order and address data at scale.
+    vulnerability: >-
+      Rewards sits in the legacy DMZ and is reachable from the internet (P-046). Its hosts and
+      middleware have no patch schedule and are updated only when something breaks (P-059); no host
+      or web application vulnerability scanning is done and advisories are not followed (P-060);
+      there is no hardening baseline and hosts are configured by hand (P-061). The code was accepted
+      from the agency without security testing and legacy code gets no review (P-074, P-073).
+      Nobody watches security events and only a public uptime check exists (P-063).
+    source: profile
+    basis: ["P-046", "P-059", "P-060", "P-061", "P-073", "P-074", "P-063", "P-006"]
+    likelihood: 4
+    impact: 5
+    impact_rationale: "Personal data: about 1.3 million Rewards accounts, >1,00,000 Data Principals → 5."
+    owner: ROLE-HOE-LEGACY
+    treatment: modify
+    controls: ["8.8", "8.9", "8.29", "8.26", "8.16", "8.25"]
+    plan: >-
+      Put the Rewards hosts and middleware on a monthly patch cycle with authenticated vulnerability
+      scanning and advisory tracking, apply a written hardening baseline, and fix any issues the
+      penetration test reports before adding security testing to every Rewards release.
+      Send Rewards logs to central alerting for login abuse and attack patterns.
+    residual_likelihood: 2
+    residual_impact: 5
+
+  - id: R-03
+    title: "Intrusion into the internal legacy segment and CRM data"
+    assets: [A-02, A-03, A-04]
+    threat: >-
+      An external attacker using a stolen or guessed VPN password, or a foothold in the DMZ, to reach
+      the intranet server and move into the internal segment; or a staff member misusing a shared
+      account there.
+    vulnerability: >-
+      The legacy VPN takes a username and password only, with no MFA (P-110). The intranet server is
+      connected to both the DMZ and the internal segment (P-046), and the security groups between
+      segments have not been reviewed since 2021 (P-070). Systems use local accounts with no common
+      standard, some shared (P-052); service accounts and their privileges are never reviewed
+      (P-075); legacy engineers have full admin shell on every VM (P-112). Middleware is not patched
+      on a schedule and there is no hardening baseline (P-059, P-061). Internal traffic and the CRM
+      disks are unencrypted (P-068, P-069) and the nightly CRM dump is written first to the
+      session-cache host's local disk, then copied to object storage (P-064). No security monitoring exists (P-063).
+    source: profile
+    basis: ["P-110", "P-046", "P-047", "P-070", "P-052", "P-075", "P-112", "P-059", "P-061", "P-068", "P-069", "P-064", "P-063", "P-088"]
+    likelihood: 4
+    impact: 5
+    impact_rationale: "Personal data: the CRM holds a summary of every Rewards account since 2021 (P-088), >1,00,000 Data Principals → 5."
+    owner: ROLE-HOE-LEGACY
+    treatment: modify
+    controls: ["8.5", "8.2", "5.18", "8.8", "8.9", "8.22", "8.24"]
+    plan: >-
+      Enforce MFA on the legacy VPN, replace shared and local accounts with named accounts tied to the
+      identity provider and review them quarterly, and patch and harden the intranet, cache and
+      database hosts to a written baseline. Re-review the segment rules so only the required flows
+      cross into the internal segment, and encrypt CRM disks, backups and internal traffic.
+    residual_likelihood: 2
+    residual_impact: 5
+
+  - id: R-04
+    title: "Faulty or unauthorised change to legacy production"
+    assets: [A-01, A-02, A-03, A-04]
+    threat: >-
+      A mistake, or a deliberate act, by one of the two legacy engineers while changing production
+      by hand, which breaks a service or alters data with no trace.
+    vulnerability: >-
+      Legacy changes are deployed by hand with no review step and no change record (P-048), there is
+      no test or staging environment so changes are tried in production (P-049), and the same two
+      engineers write, deploy and administer everything with no separation of duties (P-117). There
+      are no runbooks; knowledge sits with those two people (P-018). Host logs stay on the hosts and
+      rotate weekly (P-062).
+    source: profile
+    basis: ["P-048", "P-049", "P-117", "P-018", "P-062"]
+    likelihood: 3
+    impact: 3
+    impact_rationale: "Operations: a broken hand change can take Rewards or the back-office apps down for 4 to under 24 hours → 3."
+    owner: ROLE-HOE-LEGACY
+    treatment: modify
+    controls: ["8.32", "8.31", "5.3", "5.37"]
+    plan: >-
+      Require a recorded, peer-approved change for every legacy production change, stand up a minimal
+      test environment for Rewards and the back-office apps, and write runbooks for the main legacy
+      operations so the work no longer depends on two people.
+    residual_likelihood: 2
+    residual_impact: 3
+
+  - id: R-05
+    title: "Unrecoverable data loss or long outage: untested backups, no continuity plan"
+    assets: [A-01, A-04, A-07]
+    threat: >-
+      Ransomware, a destructive mistake or a cloud zone failure that wipes or takes out a legacy host
+      or a platform database.
+    vulnerability: >-
+      Neither the platform snapshots nor the legacy CRM dump has ever been test-restored (P-064); the
+      CRM dump is written first to the session-cache host's own disk (P-064), and no backup of the
+      Rewards datastore is evidenced. Platform snapshots are kept only 7 days (P-064). Legacy VMs are
+      single instances in one zone with no disaster recovery site, and there is no business
+      continuity or ICT continuity plan (P-065). Legacy knowledge sits with two engineers and there
+      are no runbooks (P-018).
+    source: profile
+    basis: ["P-064", "P-065", "P-018", "P-045"]
+    likelihood: 3
+    impact: 5
+    impact_rationale: "Personal data: with no proven restore, the data of about 1.3 million Rewards accounts could be lost for good, >1,00,000 Data Principals → 5."
+    owner: ROLE-CTO
+    treatment: modify
+    controls: ["8.13", "8.14", "5.29", "5.30"]
+    plan: "Back up the Rewards datastore and the legacy CRM every day, straight to separate, protected storage, and run and record a restore test of every backup each quarter. Write an ICT continuity plan that sets, for Rewards, Acme Pay and Acme Later, a data-loss limit of one day and a recovery time under 24 hours, including rebuilding legacy hosts in another zone, and test it once a year. With daily backups proven restorable and recovery within 24 hours, one event can lose at most about a day's changes and keep a service down for under 24 hours, so residual impact falls to the operations band (4 to under 24 hours of one service down)."
+    residual_likelihood: 2
+    residual_impact: 3
+
+  # ---------------- CERT-In and incident handling ----------------
+  - id: R-06
+    title: "CERT-In incident not reported within 6 hours"
+    assets: [A-01, A-05, A-08]
+    threat: >-
+      A cyber incident of a kind CERT-In lists happens and is noticed, but Acme does not report it
+      within 6 hours, leading to enforcement under the CERT-In Directions.
+    vulnerability: >-
+      Acme has not named a point of contact for CERT-In and has no procedure for reporting to CERT-In
+      or any authority (P-083), both required by the CERT-In Directions (L-02). There is no incident
+      plan or playbook (P-081), no defined way for staff to report events (P-035), and nobody watches
+      security events (P-063). Likelihood 3 (compliance gap, no attacker): the gap matters when an
+      incident, audit or inquiry brings it to light.
+    source: profile
+    basis: ["P-083", "P-081", "P-035", "P-063"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: a missed CERT-In report is a breach of directions under IT Act s.70B, a regulator inquiry with a likely penalty → 4."
+    owner: ROLE-HOC
+    treatment: modify
+    controls: ["5.5", "5.24", "5.26", "6.8"]
+    plan: >-
+      Name and register a CERT-In point of contact in the Annexure II format, and write a reporting
+      procedure with the Annexure I incident list, a 6-hour clock, a template and named deputies.
+      Rehearse it in the incident exercises planned under R-08.
+    residual_likelihood: 2
+    residual_impact: 4
+
+  - id: R-07
+    title: "Logs and clocks fall short of CERT-In rules"
+    assets: [A-01, A-02, A-03, A-04, A-05, A-08, A-14]
+    threat: >-
+      CERT-In, or an investigation after an incident, asks for logs older than Acme keeps or held in
+      India; or an attacker on a legacy host erases its local logs, leaving no usable record.
+    vulnerability: >-
+      Cloud audit logs are kept 90 days at default settings, platform application logs 30 days, and
+      legacy host logs locally with weekly rotation; there is no central log store or review (P-062).
+      The ticketing and analytics SaaS keep their logs outside India (P-111). Legacy VMs take time
+      from the OS default public NTP pool and no one has checked clock consistency (P-066). The CERT-In
+      Directions require 180 days of logs kept in India and clocks synchronised to NIC or NPL or a
+      traceable source (L-02). Likelihood 3 (compliance gap, no attacker): the gap matters when an
+      incident, a CERT-In request or an audit needs the logs.
+    source: profile
+    basis: ["P-062", "P-111", "P-066", "P-063"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: failing the 180-day log and time-sync directions invites a CERT-In inquiry with a likely penalty → 4."
+    owner: ROLE-ITH
+    treatment: modify
+    controls: ["8.15", "8.17", "8.16", "5.31"]
+    plan: >-
+      Ship cloud, platform and legacy host logs to a central store in the India region with at least
+      180 days' retention and restricted deletion, and agree log retention and export terms with the
+      SaaS providers or bring their logs into India. Point legacy VMs at the provider's time service
+      or an NIC/NPL source and check drift monthly.
+    residual_likelihood: 1
+    residual_impact: 4
+
+  - id: R-08
+    title: "Security incident not detected or contained in time"
+    assets: [A-01, A-04, A-05, A-07, A-08]
+    threat: >-
+      An attacker, malware or a staff error that starts a security incident, which then spreads or
+      leaks more data because no one spots it, takes charge of it or contains it.
+    vulnerability: >-
+      There is no incident policy, plan or playbook; security incidents would simply be escalated to
+      the IT Head and CTO (P-081). Nobody monitors security events on either environment (P-063).
+      There is no evidence-preservation procedure (P-084) and no defined reporting route for staff
+      (P-035). The 2025 misdirected customer list was not logged as an incident (P-082), and the
+      partner NBFC's 2026 audit flagged the missing incident plan (P-023).
+    source: profile
+    basis: ["P-081", "P-063", "P-084", "P-035", "P-082", "P-023"]
+    likelihood: 3
+    impact: 5
+    impact_rationale: "Personal data: an uncontained incident on Rewards or the CRM can reach about 1.3 million accounts, >1,00,000 Data Principals → 5."
+    owner: ROLE-CTO
+    treatment: modify
+    controls: ["5.24", "5.25", "5.26", "5.27", "5.28", "6.8", "8.16"]
+    plan: >-
+      Adopt an incident management plan with roles, severity triage, containment playbooks for the
+      likely scenarios and evidence handling, give staff one reporting channel, and alert on security
+      events from both environments. Run a tabletop exercise twice a year and record lessons learned.
+    residual_likelihood: 2
+    residual_impact: 5
+
+  # ---------------- DPDP readiness (duties in force from 13 May 2027, L-01) ----------------
+  - id: R-09
+    title: "DPDP: notice and consent not ready"
+    assets: [A-01, A-05]
+    threat: >-
+      From 13 May 2027, Data Principal complaints or a Data Protection Board inquiry about personal
+      data processed without a proper notice or consent, notably marketing.
+    vulnerability: >-
+      The privacy policy dates from 2023, names no data-protection contact, describes no rights and
+      gives no purposes per data category (P-085). Rewards treats account creation as acceptance of
+      the terms and privacy policy; marketing SMS and email go to every account holder on an opt-out
+      basis, and no record shows which notice version anyone saw (P-086). No privacy review has been
+      done for any product (P-093). The DPDP Act and Rules require an itemised notice and free,
+      specific consent that can be withdrawn and shown (L-01).
+    source: profile
+    basis: ["P-085", "P-086", "P-093", "P-006", "P-012"]
+    likelihood: 3
+    impact: 5
+    impact_rationale: "Personal data: about 1.3 million Rewards account holders receive marketing without consent, >1,00,000 Data Principals → 5."
+    owner: ROLE-HOC
+    treatment: modify
+    controls: ["5.34", "5.31"]
+    plan: >-
+      Publish a DPDP-compliant notice per product with purposes, data categories, rights and a
+      contact, ask for separate opt-in consent for marketing, and record consent and notice version
+      per person with a withdrawal route. Re-permission or stop marketing to existing accounts before
+      13 May 2027.
+    residual_likelihood: 1
+    residual_impact: 5
+
+  - id: R-10
+    title: "DPDP: data rights requests not handled"
+    assets: [A-01, A-05, A-06, A-14]
+    threat: >-
+      From 13 May 2027, a Data Principal whose access, correction or erasure request is lost or
+      ignored complains, and the Data Protection Board takes it up.
+    vulnerability: >-
+      Rewards has export and erasure request pages built by the agency, but no one owns them and the
+      requests are not tracked; Acme Pay and Acme Later offer no route at all; about 30 requests
+      arrived by email in 2026 and were handled case by case (P-089). The lending grievance officer
+      covers lending complaints only, not data protection (P-090), and no one has a privacy role
+      (P-012). The DPDP Act gives Data Principals rights of access, correction, erasure and grievance
+      redress (L-01).
+    source: profile
+    basis: ["P-089", "P-090", "P-012", "P-085"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: a rights complaint upheld by the Data Protection Board means an inquiry with a likely penalty → 4."
+    owner: ROLE-HOC
+    treatment: modify
+    controls: ["5.34", "8.10"]
+    plan: >-
+      Name an owner for data-rights requests, route every channel (Rewards pages, email, support) into
+      one tracked queue with response deadlines, add a request route for Acme Pay and Acme Later, and
+      extend the grievance contact to data protection.
+    residual_likelihood: 1
+    residual_impact: 4
+
+  - id: R-11
+    title: "DPDP: personal data kept with no retention limit"
+    assets: [A-01, A-04, A-14]
+    threat: >-
+      From 13 May 2027, a Board inquiry or complaint finding data kept after its purpose ended; and
+      any breach exposing far more people than the business still needs to hold.
+    vulnerability: >-
+      No retention periods are defined for personal data; the CRM holds every Rewards account since
+      2021 including dormant ones, and support tickets are kept indefinitely (P-088). There is no
+      retention schedule for other records (P-109). The DPDP Act requires erasure once the purpose is
+      served unless law requires retention (L-01).
+    source: profile
+    basis: ["P-088", "P-109", "P-091", "P-006"]
+    likelihood: 3
+    impact: 5
+    impact_rationale: "Personal data: the CRM holds every Rewards account since 2021, about 1.3 million, kept with no retention limit, >1,00,000 Data Principals → 5."
+    owner: ROLE-HOC
+    treatment: modify
+    controls: ["8.10", "5.33", "5.34"]
+    plan: >-
+      Set a retention schedule per personal-data category, then build scheduled deletion for dormant
+      Rewards accounts, CRM records and old support tickets, with a deletion log.
+    residual_likelihood: 1
+    residual_impact: 5
+
+  - id: R-12
+    title: "DPDP: children's data taken without parental consent"
+    assets: [A-01]
+    threat: >-
+      From 13 May 2027, a complaint or inquiry showing that minors hold Rewards accounts and receive
+      marketing without verifiable parental consent.
+    vulnerability: >-
+      Rewards terms require users to be 18 or older, but sign-up neither asks for nor checks age
+      (P-087), and marketing goes to every account holder (P-086). The DPDP Act requires verifiable
+      parental consent for children's data and bars targeted advertising at children (L-01). Acme
+      Later applicants are adults by design through KYC (P-087).
+    source: profile
+    basis: ["P-087", "P-086"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: processing children's data without parental consent is a Board matter with a likely penalty → 4 (the number of minors is unknown, so the personal-data band is not used)."
+    owner: ROLE-HOC
+    treatment: modify
+    controls: ["5.34"]
+    plan: >-
+      Add an age declaration at Rewards sign-up, block or route under-18s to a verifiable parental
+      consent flow, and exclude any account flagged as a minor from marketing and tracking.
+    residual_likelihood: 1
+    residual_impact: 4
+
+  - id: R-13
+    title: "DPDP: personal data breach not intimated"
+    assets: [A-01, A-04, A-05, A-06, A-14]
+    threat: >-
+      From 13 May 2027, a personal data breach (such as a misdirected customer list or an intrusion)
+      that is not recognised or not intimated to the Data Protection Board and affected people as
+      the Rules require.
+    vulnerability: >-
+      The 2025 misdirected customer list was handled by asking the recipient to delete it and was not
+      logged or reported outside Acme (P-082). There is no incident plan (P-081), no reporting route
+      for staff (P-035) and no privacy role to decide what must be notified (P-012). The DPDP Act and
+      Rules require intimation of every personal data breach to the Board and each affected Data
+      Principal, with a detailed report within 72 hours (L-01).
+    source: profile
+    basis: ["P-082", "P-081", "P-035", "P-012"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: an unreported breach is a Board inquiry with a likely penalty → 4."
+    owner: ROLE-HOC
+    treatment: modify
+    controls: ["5.24", "5.26", "5.34", "6.8"]
+    plan: >-
+      Add a personal-data breach step to the incident plan (R-08): who assesses, the Board and Data
+      Principal intimation templates, the 72-hour report and a breach log. Train support and
+      operations staff to report misdirected data at once.
+    residual_likelihood: 2
+    residual_impact: 4
+
+  - id: R-14
+    title: "DPDP: overseas processors with no contract or safeguards"
+    assets: [A-14, A-01]
+    threat: >-
+      From 13 May 2027, a Board finding that personal data handed to overseas SaaS processors lacked
+      a valid contract and safeguards, a breach at one of those processors, or a government
+      restriction on transfers to their country.
+    vulnerability: >-
+      The ticketing SaaS (V-09) holds consumer and merchant tickets with names, emails, phone numbers,
+      order details and pasted payer names, hosted outside India with no rule on what goes in; the
+      analytics SaaS (V-10), also abroad, gets pseudonymous user IDs and in-app events (P-091).
+      Neither has security or data-protection terms in its contract (P-078) or was assessed before
+      use (P-077). The privacy notice does not describe these transfers (P-085). The DPDP Act requires
+      a valid contract with processors and reasonable safeguards, and lets the government restrict
+      transfers to named countries (L-01).
+    source: profile
+    basis: ["P-091", "P-078", "P-077", "P-085", "P-088"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: processing through unbound overseas processors found by the Board means an inquiry with a likely penalty → 4."
+    owner: ROLE-HOOPS
+    treatment: modify
+    controls: ["5.20", "5.23", "5.34", "5.14"]
+    plan: >-
+      Sign data-processing terms with V-09 and V-10 covering security, breach notice, deletion and
+      sub-processors, limit ticket and analytics fields to what is needed, list the transfers in the
+      notice, and keep a watch on any transfer restriction notified under DPDP.
+    residual_likelihood: 1
+    residual_impact: 4
+
+  - id: R-15
+    title: "Payer data in overseas support tickets breaches payment-data storage terms"
+    assets: [A-14, A-05]
+    threat: >-
+      The payment partner (V-04), in an audit or after an incident, finds payment data stored outside
+      India and imposes conditions on, or ends, the partnership.
+    vulnerability: >-
+      Support agents paste payer names and transaction references into merchant tickets in the
+      ticketing SaaS hosted outside India, and no rule limits ticket contents (P-091). Payment data is
+      otherwise kept only in India (P-092), but tickets fall outside that arrangement. The V-04
+      contract requires Acme to store payment data only in India and support the partner's audits
+      (P-095), passing down the RBI payment-data storage circular (L-03). Acme has never checked its
+      practice against those terms (P-097), and tickets are never deleted (P-088). Likelihood 3
+      (compliance gap, no attacker): the breach of terms matters when a partner audit or an
+      incident brings it to light.
+    source: profile
+    basis: ["P-091", "P-092", "P-095", "P-097", "P-088"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: breaching the partner's India-only storage terms risks conditions placed on the payment partnership → 4."
+    owner: ROLE-HOOPS
+    treatment: modify
+    controls: ["5.14", "5.31", "8.12", "8.10", "5.23"]
+    plan: >-
+      Forbid payer data in tickets, add automatic redaction of transaction references and payer
+      fields in the ticketing tool, purge existing payer data from V-09, and move payment
+      investigations to an India-hosted tool; confirm the fix with V-04.
+    residual_likelihood: 2
+    residual_impact: 4
+
+  # ---------------- Platform and identity ----------------
+  - id: R-16
+    title: "Misuse of privileged cloud access"
+    assets: [A-08, A-05, A-06, A-07]
+    threat: >-
+      An attacker who takes over a cloud administrator's session or the shared root credentials, or
+      an administrator acting in error or bad faith, changing or exporting production directly.
+    vulnerability: >-
+      Six engineers hold standing cloud administrator rights and can change production outside the
+      reviewed pipeline (P-054, P-106). The root account credentials sit in a vault shared by the CTO
+      and IT Head (P-054). Privileged actions are not approved or recorded beyond the provider's
+      default 90-day trail (P-054, P-062), nobody watches security events (P-063), and access is never
+      reviewed (P-053). SSO with MFA protects the administrator logins (P-054).
+    source: profile
+    basis: ["P-054", "P-106", "P-062", "P-063", "P-053"]
+    likelihood: 3
+    impact: 5
+    impact_rationale: "Personal data: the cloud control plane covers both environments, including about 1.3 million Rewards accounts, >1,00,000 Data Principals → 5."
+    owner: ROLE-CTO
+    treatment: modify
+    controls: ["8.2", "5.3", "5.18", "8.15", "8.16", "8.32"]
+    plan: >-
+      Replace standing admin rights with approved, time-limited elevation, keep root as a monitored
+      break-glass account with an alert on every use, send privileged-action logs to the central store
+      with alerts, and review administrator access each quarter.
+    residual_likelihood: 2
+    residual_impact: 5
+
+  - id: R-17
+    title: "Unmasked production data in platform staging"
+    assets: [A-07, A-05, A-06]
+    threat: >-
+      Staff or a compromised engineering account taking or exposing personal data from staging copies
+      of production that sit outside production's controls.
+    vulnerability: >-
+      Copies of production data are sometimes restored to platform staging to debug customer issues,
+      and nothing masks or removes personal data in them (P-050). There is no access matrix or access
+      review on the platform (P-053).
+    source: profile
+    basis: ["P-050", "P-053", "P-045"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Personal data: production copies include data on about 85,000 BNPL borrowers, 10,000 to 1,00,000 Data Principals → 4."
+    owner: ROLE-HOE-PLATFORM
+    treatment: modify
+    controls: ["8.33", "8.11", "8.31", "8.3"]
+    plan: >-
+      Stop restoring unmasked production data to staging; provide a masking job for any copy that is
+      needed, and debug live issues through logged, time-limited production access instead.
+    residual_likelihood: 1
+    residual_impact: 4
+
+  - id: R-18
+    title: "Leavers keep access to company systems"
+    assets: [A-10, A-14, A-09, A-02]
+    threat: >-
+      A former employee or contractor, or someone who takes over their unused account, using access
+      that was not removed.
+    vulnerability: "Leavers' accounts are disabled through an HR ticket with no target time; a 2026 spot check found three former contractors' SaaS accounts still active weeks after they left (P-032). Legacy accounts and VPN accounts are created by the legacy engineers outside SSO (P-052, P-110), and 14 SaaS tools were found that IT did not know about (P-080), so they escape the leaver ticket. There is no periodic access review (P-053). A leaver whose VPN or SaaS password still works can reach these systems from outside with common tools, which is §5.1 likelihood 4."
+    source: profile
+    basis: ["P-032", "P-052", "P-110", "P-080", "P-053", "P-028"]
+    likelihood: 4
+    impact: 5
+    impact_rationale: "Personal data: a leaver's surviving legacy or VPN account reaches the intranet server and the CRM with about 1.3 million Rewards accounts, >1,00,000 Data Principals → 5."
+    owner: ROLE-HOP
+    treatment: modify
+    controls: ["5.18", "5.16", "5.11", "6.5"]
+    plan: >-
+      Set a same-day leaver deadline, extend the leaver checklist to non-SSO SaaS, legacy and VPN
+      accounts, and reconcile the HR leaver list against all account lists every month.
+    residual_likelihood: 2
+    residual_impact: 5
+
+  - id: R-19
+    title: "Source code and pipeline secrets exposed"
+    assets: [A-09, A-05]
+    threat: >-
+      A compromised engineer or contractor account, or a careless or departing insider, copying code
+      or reading pipeline secrets that open production.
+    vulnerability: >-
+      All 78 engineers and the contract developers can read every repository (P-076). CI pipeline
+      secrets live in the Git service's pipeline settings, readable by repository administrators,
+      and the legacy environment has no secrets-management tool (P-114). Contractors are not screened
+      by Acme (P-028) and leavers' accounts are not removed promptly (P-032). The Git service is behind
+      SSO (P-076).
+    source: profile
+    basis: ["P-076", "P-114", "P-028", "P-032"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Personal data: pipeline secrets can reach platform production holding about 85,000 BNPL borrowers' data, 10,000 to 1,00,000 Data Principals → 4."
+    owner: ROLE-HOE-PLATFORM
+    treatment: modify
+    controls: ["8.4", "5.17", "5.15", "8.2"]
+    plan: >-
+      Limit repository access to the teams that need it, move pipeline secrets into the secrets
+      manager with short-lived credentials, bring legacy secrets under the same tool, and scan
+      repositories for committed secrets.
+    residual_likelihood: 2
+    residual_impact: 4
+
+  # ---------------- Corporate IT and people ----------------
+  - id: R-20
+    title: "Phishing or malware on staff laptops"
+    assets: [A-11, A-10, A-13]
+    threat: >-
+      Phishing emails and malicious downloads from external attackers, aimed at stealing staff
+      sessions or running ransomware on laptops and the shared file store.
+    vulnerability: >-
+      Users are local administrators and can install anything; laptops have only built-in anti-malware
+      and no EDR (P-056). Web browsing is not filtered (P-067). Staff get a 20-minute deck at
+      onboarding and no annual training or phishing simulation (P-030). The NAS holding HR and finance
+      files sits on the office network (P-038). SSO with MFA limits account takeover (P-051).
+    source: profile
+    basis: ["P-056", "P-067", "P-030", "P-038", "P-051"]
+    likelihood: 4
+    impact: 3
+    impact_rationale: "Personal data: employee records with bank details on the NAS and laptop data, 100 to under 10,000 Data Principals → 3."
+    owner: ROLE-ITH
+    treatment: modify
+    controls: ["8.7", "8.1", "8.19", "8.23", "6.3"]
+    plan: >-
+      Remove local admin rights, deploy EDR and web filtering to all laptops, and run annual awareness
+      training with quarterly phishing simulations.
+    residual_likelihood: 2
+    residual_impact: 3
+
+  - id: R-21
+    title: "Loss or theft of an unencrypted laptop or phone"
+    assets: [A-11, A-10]
+    threat: >-
+      Theft or loss of a company laptop or a personal phone with company mail, during hybrid work or
+      travel.
+    vulnerability: >-
+      About 40% of laptops are outside MDM and have no enforced disk encryption, screen lock or
+      updates (P-055). There is no clear-screen rule (P-041), staff choose for themselves where to keep
+      data (P-026), and customer lists do circulate by email (P-082). Personal phones reading company
+      mail and chat have no device or app protection (P-057).
+    source: profile
+    basis: ["P-055", "P-041", "P-026", "P-057", "P-082", "P-003"]
+    likelihood: 3
+    impact: 3
+    impact_rationale: "Personal data: a laptop or mailbox can hold customer lists, 100 to under 10,000 Data Principals → 3."
+    owner: ROLE-ITH
+    treatment: modify
+    controls: ["8.1", "7.9", "8.24", "6.7"]
+    plan: >-
+      Enrol every laptop in MDM with enforced encryption, screen lock and remote wipe, and apply an
+      app protection policy to personal phones that use company mail and chat.
+    residual_likelihood: 3
+    residual_impact: 1
+
+  - id: R-22
+    title: "Customer or merchant data sent to the wrong party"
+    assets: [A-10, A-14]
+    threat: >-
+      A staff member emailing or sharing a customer list, settlement report or ticket data to the
+      wrong merchant or person.
+    vulnerability: >-
+      No rules govern sharing outside Acme; settlement reports go to merchants as emailed spreadsheets
+      (P-107). There is no classification scheme (P-026) and no data loss prevention (P-067). In 2025 a
+      support agent emailed a customer list to the wrong merchant (P-082).
+    source: profile
+    basis: ["P-107", "P-026", "P-067", "P-082"]
+    likelihood: 3
+    impact: 3
+    impact_rationale: "Personal data: a settlement report or customer list carries financial data → 3."
+    owner: ROLE-HOOPS
+    treatment: modify
+    controls: ["5.14", "5.12", "8.12", "6.3"]
+    plan: >-
+      Write information transfer rules, deliver settlement reports through the merchant dashboard
+      instead of email, and turn on the office suite's data loss prevention for card, payment and
+      customer-list patterns.
+    residual_likelihood: 2
+    residual_impact: 3
+
+  - id: R-23
+    title: "Unreviewed staff access to borrower data"
+    assets: [A-06, A-07]
+    threat: >-
+      A staff member misusing borrower data they no longer need, or the partner NBFC escalating its
+      still-open audit observations under the outsourcing contract.
+    vulnerability: >-
+      Access is granted on request with no role matrix and no periodic review (P-053). The NBFC's 2026
+      audit raised no access review for staff who can see borrower data and no incident response plan
+      (P-023); both are open, owned by 'IT' with no due date (P-105). The NBFC contract requires
+      borrower data to be limited to what the lender needs (P-096), and Acme has not checked itself
+      against those terms (P-097).
+    source: profile
+    basis: ["P-053", "P-023", "P-105", "P-096", "P-097", "P-005"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Regulatory: unresolved partner findings risk conditions on the lending partnership; borrower data covers about 85,000 people → 4."
+    owner: ROLE-HOC
+    treatment: modify
+    controls: ["5.18", "8.3", "5.15", "5.36"]
+    plan: >-
+      Define who may see borrower data, run and record a quarterly access review, close both NBFC
+      observations with evidence and due dates, and check Acme against the NBFC contract terms.
+    residual_likelihood: 2
+    residual_impact: 4
+
+  - id: R-24
+    title: "Supplier breach or unmanaged shadow SaaS"
+    assets: [A-14, A-10, A-07]
+    threat: >-
+      A breach or failure at a supplier that holds Acme data, including SaaS tools that IT does not
+      know about.
+    vulnerability: >-
+      Suppliers are onboarded on a commercial checklist with no security due diligence (P-077). Only
+      three contracts carry security terms, all on the other party's paper, and none gives Acme audit
+      rights (P-078). No one monitors suppliers and no list of critical suppliers exists (P-079).
+      Teams buy SaaS with a company card; 14 unknown tools were found in 2026 (P-080). The SMS and
+      email gateway receives the contact details of every Rewards account holder for marketing (P-086).
+    source: profile
+    basis: ["P-077", "P-078", "P-079", "P-080", "P-086"]
+    likelihood: 3
+    impact: 5
+    impact_rationale: "Personal data: the SMS and email gateway holds contacts for about 1.3 million Rewards accounts, >1,00,000 Data Principals → 5."
+    owner: ROLE-CFO
+    treatment: modify
+    controls: ["5.19", "5.20", "5.21", "5.22", "5.23"]
+    plan: >-
+      Build a supplier register with criticality, run security due diligence before onboarding and
+      yearly for critical and high suppliers, add security and breach-notice terms at renewal, and
+      block SaaS purchases on company cards unless IT has approved them and connected them to SSO.
+    residual_likelihood: 2
+    residual_impact: 5
+
+  - id: R-25
+    title: "Theft or careless disposal of unencrypted storage media"
+    assets: [A-13, A-12, A-11]
+    threat: >-
+      Theft of the NAS or its disks from the network room, or data recovered from failed disks or
+      resold laptops.
+    vulnerability: >-
+      The NAS holding HR and finance files is unencrypted (P-042). The network room is locked with a
+      key held by admin, with no access log or CCTV (P-038), and visitors are not escorted once inside
+      (P-037). Failed NAS disks are kept in a drawer in that room, and old laptops are only
+      factory-reset with no certificate of destruction (P-043).
+    source: profile
+    basis: ["P-042", "P-038", "P-037", "P-043"]
+    likelihood: 2
+    impact: 3
+    impact_rationale: "Personal data: employee and contractor records with bank details, 100 to under 10,000 Data Principals → 3."
+    owner: ROLE-ITH
+    treatment: modify
+    controls: ["7.10", "7.14", "7.3", "8.24"]
+    plan: >-
+      Encrypt the NAS, destroy the stored failed disks and future ones through a certified service,
+      wipe laptops with a verified erase and keep certificates, and log access to the network room.
+    residual_likelihood: 2
+    residual_impact: 1
+
+  - id: R-26
+    title: "Compromise of the Acme Pay platform application"
+    assets: [A-05, A-07]
+    threat: >-
+      External attackers probing the internet-facing payment API, hosted checkout and merchant
+      dashboard for application flaws, to tamper with payments, take over merchant accounts or take
+      the payment service down.
+    vulnerability: >-
+      There is no documented secure development lifecycle and no threat modelling; security
+      requirements are written informally in tickets (P-072). Pull-request review exists but there is
+      no secure coding standard and no static or dynamic security testing in the pipeline (P-073), and
+      no secure architecture principles are documented (P-115). Likelihood 3: the application is
+      internet-facing, but pull-request review, automated tests, dependency scanning and weekly image
+      rebuilds (P-048, P-059) mean an attacker needs effort rather than common tools to find a usable flaw.
+    source: profile
+    basis: ["P-072", "P-073", "P-115", "P-048", "P-059", "P-004"]
+    likelihood: 3
+    impact: 4
+    impact_rationale: "Operations: a compromise that tampers with or halts payment acceptance for about 4,100 merchants means payments down → 4 (payer numbers are not stated, so the personal-data band is not used)."
+    owner: ROLE-HOE-PLATFORM
+    treatment: modify
+    controls: ["8.25", "8.26", "8.27", "8.28", "8.29"]
+    plan: >-
+      Adopt a secure development lifecycle with threat modelling for payment-path changes, a secure
+      coding standard and written architecture principles, and add SAST to every pull request and
+      DAST against staging before each release, with findings blocking merge above an agreed severity.
+    residual_likelihood: 2
+    residual_impact: 4

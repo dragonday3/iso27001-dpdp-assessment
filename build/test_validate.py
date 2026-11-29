@@ -120,7 +120,7 @@ def test_risk_references_and_retention_rule():
                        basis=["P-001"], likelihood=5, impact=5, residual_likelihood=5, residual_impact=5,
                        owner="ROLE-CTO", treatment="retain", controls=["9.9"], plan="p")]
     e = errors(d)
-    for msg in ("asset 'A-99'", "source must be", "control '9.9'", "retain_rationale"):
+    for msg in ("asset 'A-99'", "source must be", "control '9.9'", "retain_rationale", "missing 'impact_rationale'"):
         assert any(msg in x for x in e), msg
 
 

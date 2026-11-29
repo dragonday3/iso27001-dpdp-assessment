@@ -51,6 +51,38 @@ def update_readme(c: dict, readme: Path = core.ROOT / "README.md") -> bool:
 
 
 # ---------------- HTML / PDF ----------------
+# Same colours as the severity pills in report.html.j2.
+LEVEL_FILL = {"Critical": "#b3123a", "High": "#d9534f", "Medium": "#c98f00", "Low": "#5a9bd4"}
+
+
+def heatmap_svg(risks: list[dict], lk: str, ik: str, title: str) -> str:
+    """5x5 likelihood x impact grid with the number of risks in each cell. Inline SVG, no plotting library."""
+    cell, pad = 46, 34
+    counts = {}
+    for r in risks:
+        if core.is_int(r.get(lk)) and core.is_int(r.get(ik)):
+            counts[(r[lk], r[ik])] = counts.get((r[lk], r[ik]), 0) + 1
+    parts = [f'<text x="{pad + 2.5 * cell}" y="14" text-anchor="middle" class="ht">{escape(title)}</text>']
+    for li in range(1, 6):
+        for im in range(1, 6):
+            x, y = pad + (im - 1) * cell, 22 + (5 - li) * cell
+            n = counts.get((li, im), 0)
+            parts.append(f'<rect x="{x}" y="{y}" width="{cell - 2}" height="{cell - 2}" rx="3" '
+                         f'fill="{LEVEL_FILL[core.risk_level(li * im)]}" fill-opacity="{0.95 if n else 0.25}"/>')
+            if n:
+                parts.append(f'<text x="{x + cell / 2 - 1}" y="{y + cell / 2 + 5}" text-anchor="middle" class="hn">{n}</text>')
+        parts.append(f'<text x="{pad - 8}" y="{22 + (5 - li) * cell + cell / 2 + 4}" text-anchor="end" class="hl">{li}</text>')
+    for im in range(1, 6):
+        parts.append(f'<text x="{pad + (im - 1) * cell + cell / 2 - 1}" y="{22 + 5 * cell + 14}" text-anchor="middle" class="hl">{im}</text>')
+    w, h = pad + 5 * cell + 6, 22 + 5 * cell + 30
+    parts.append(f'<text x="{pad + 2.5 * cell}" y="{h - 2}" text-anchor="middle" class="hl">Impact</text>')
+    parts.append(f'<text x="10" y="{22 + 2.5 * cell}" text-anchor="middle" class="hl" '
+                 f'transform="rotate(-90 10 {22 + 2.5 * cell})">Likelihood</text>')
+    return Markup(f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(title)}">'
+                  '<style>.ht{font:700 12px sans-serif;fill:#1f3a5f}.hn{font:700 14px sans-serif;fill:#fff}'
+                  '.hl{font:10px sans-serif;fill:#555}</style>' + "".join(parts) + "</svg>")
+
+
 def render_html(data: dict, c: dict) -> str:
     # autoescape=True unconditionally: the template is HTML but ends in .j2, which
     # select_autoescape would not recognise. Data text is never marked safe.
@@ -60,8 +92,10 @@ def render_html(data: dict, c: dict) -> str:
         x["implemented"] = implemented(x)
     themes = [(num, name, [x for x in data["controls"] if x["theme"] == name])
               for num, (name, _) in core.THEMES.items()]
+    heat = (heatmap_svg(data["risks"], "likelihood", "impact", "Inherent risk"),
+            heatmap_svg(data["risks"], "residual_likelihood", "residual_impact", "Residual risk (after treatment)"))
     return env.get_template("report.html.j2").render(
-        d=data, p=data["profile"], c=c, labels=core.COUNT_LABELS, themes=themes, label=LABEL,
+        d=data, p=data["profile"], c=c, labels=core.COUNT_LABELS, themes=themes, label=LABEL, heat=heat,
         built=datetime.date.today().isoformat())
 
 
@@ -161,14 +195,15 @@ def build_xlsx(data: dict, c: dict, path: Path) -> None:
             None if x.get("maturity") is None else f'{x["maturity"]} / {x["target_eff"]}'] for x in ctl],
           [8, 36, 10, 70, 12, 12])
     sheet(wb, "Risks", ["Risk", "Title", "Assets", "Threat", "Vulnerability", "Source", "Basis", "L", "I",
-                        "Score", "Level", "Owner", "Treatment", "Controls", "Plan", "Residual L",
-                        "Residual I", "Residual score", "Residual level"],
+                        "Impact rationale", "Score", "Level", "Owner", "Treatment", "Retain rationale", "Controls",
+                        "Plan", "Residual L", "Residual I", "Residual score", "Residual level",
+                        "Residual acceptance needed"],
           [[r.get("id"), r.get("title"), r.get("assets"), r.get("threat"), r.get("vulnerability"),
-            r.get("source"), r.get("basis"), r.get("likelihood"), r.get("impact"), r.get("score"),
-            r.get("level"), r.get("owner"), r.get("treatment"), r.get("controls"), r.get("plan"),
-            r.get("residual_likelihood"), r.get("residual_impact"), r.get("residual_score"),
-            r.get("residual_level")] for r in data["risks"]],
-          [7, 28, 12, 30, 30, 9, 14, 5, 5, 7, 9, 16, 10, 14, 40, 6, 6, 8, 9])
+            r.get("source"), r.get("basis"), r.get("likelihood"), r.get("impact"), r.get("impact_rationale"),
+            r.get("score"), r.get("level"), r.get("owner"), r.get("treatment"), r.get("retain_rationale"),
+            r.get("controls"), r.get("plan"), r.get("residual_likelihood"), r.get("residual_impact"),
+            r.get("residual_score"), r.get("residual_level"), r.get("acceptance")] for r in data["risks"]],
+          [7, 28, 12, 30, 30, 9, 14, 5, 5, 30, 7, 9, 16, 10, 24, 14, 40, 6, 6, 8, 9, 22])
     sheet(wb, "DPDP", ["ID", "Obligation", "Citation", "Commencement", "Applies if", "Status", "Verified on",
                        "Source", "Acme gap", "Basis", "Controls"],
           [[o.get("id"), o.get("obligation"), o.get("citation"), cell(o.get("commencement")),

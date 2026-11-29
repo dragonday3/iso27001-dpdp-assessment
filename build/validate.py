@@ -220,7 +220,7 @@ class Checker:
         for r in self.d["risks"]:
             w = f"risks.yml {r.get('id')}"
             self.typed(w, r)
-            for k in ["title", "assets", "threat", "vulnerability", "source", "plan"]:
+            for k in ["title", "assets", "threat", "vulnerability", "source", "plan", "impact_rationale"]:
                 if blank(r.get(k)):
                     self.err(w, f"missing '{k}'")
             for a in r.get("assets") or []:
