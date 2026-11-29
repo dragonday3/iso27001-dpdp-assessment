@@ -286,6 +286,11 @@ class Checker:
         gaps = {c["id"] for c in self.d["controls"] if c.get("severity")}
         gaps |= {"cl." + c["id"] for c in self.d["clauses"] if c.get("severity")}
         targets = gaps | self.risk_ids | self.dpdp_ids
+        if self.d["roadmap"] or not self.skeleton:
+            covered = {a for it in self.d["roadmap"] for a in it.get("addresses") or []}
+            for r in self.d["risks"]:
+                if r.get("level") in ("High", "Critical") and r.get("id") not in covered:
+                    self.err("roadmap.yml", f"{r.get('id')} ({r.get('level')} inherent) is not addressed by any item")
         for it in self.d["roadmap"]:
             w = f"roadmap.yml {it.get('id')}"
             if it.get("window") not in {30, 60, 90}:
@@ -300,6 +305,7 @@ class Checker:
                     self.err(w, f"addresses {a!r} is not a control gap, clause gap (cl.N), R-NN or D-NN")
 
     def tprm(self):
+        tiers = {"critical", "high", "medium", "low"}
         self.unique(self.d["tprm"], "tprm.yml", r"Q-\d{2}")
         for s in self.d["tprm"]:
             w = f"tprm.yml {s.get('id')}"
@@ -309,6 +315,28 @@ class Checker:
             for q in s.get("questions") or []:
                 if blank(q.get("id")) or blank(q.get("text")) or blank(q.get("evidence")):
                     self.err(w, f"question {q.get('id')!r} needs id, text and evidence")
+                if blank(q.get("tiers")) or not set(q.get("tiers") or []) <= tiers:
+                    self.err(w, f"question {q.get('id')!r} needs tiers from {sorted(tiers)}")
+                for v in q.get("applies_to") or []:
+                    if v not in self.vendors:
+                        self.err(w, f"question {q.get('id')!r} applies_to {v!r} is not a supplier in the profile")
+        if self.d["tprm"]:
+            # vendor_tiers must list every supplier exactly once, under its criticality in the profile
+            vt = self.d.get("tprm_meta", {}).get("vendor_tiers") or {}
+            listed = {}
+            for tier, vs in vt.items():
+                if tier not in tiers:
+                    self.err("tprm.yml vendor_tiers", f"unknown tier {tier!r}")
+                for v in vs or []:
+                    if v in listed:
+                        self.err("tprm.yml vendor_tiers", f"{v} listed twice")
+                    listed[v] = tier
+            for v in self.d["profile"].get("vendors") or []:
+                if listed.get(v["id"]) != v.get("criticality"):
+                    self.err("tprm.yml vendor_tiers",
+                             f"{v['id']} must be under '{v.get('criticality')}' (profile), found {listed.get(v['id'])!r}")
+            for v in set(listed) - self.vendors:
+                self.err("tprm.yml vendor_tiers", f"{v} is not a supplier in the profile")
 
     def readme(self):
         path = self.root / "README.md"

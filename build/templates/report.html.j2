@@ -201,6 +201,34 @@ say why.</p>
 </table>
 {% else %}<p class="muted">Not planned yet.</p>{% endif %}
 
+<h2>8. Policies</h2>
+{% if d.policies %}
+<p>Proposed drafts for Acme to adopt, in the <code>policies/</code> folder of the repository. They are not yet approved by Acme.</p>
+<ul>{% for pol in d.policies %}<li><code>policies/{{ pol }}.md</code></li>{% endfor %}</ul>
+{% else %}<p class="muted">Not drafted yet.</p>{% endif %}
+
+<h2 class="pagebreak">9. Supplier security questionnaire (TPRM)</h2>
+{% if d.tprm %}
+<p class="sub">Questions are tiered by supplier criticality from the profile. A supplier answers the questions for its tier;
+questions with an "applies to" list go only to the suppliers named. Scoring and escalation thresholds are proposals.</p>
+{% if d.tprm_meta.scoring %}
+<table><tr><th style="width:16%">Scoring (proposal)</th><th>Rule</th></tr>
+{% for k, v in d.tprm_meta.scoring.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}
+</table>{% endif %}
+{% if d.tprm_meta.vendor_tiers %}
+<table><tr><th>Tier</th><th>Suppliers</th></tr>
+{% for tier, vs in d.tprm_meta.vendor_tiers.items() %}<tr><td>{{ tier }}</td><td class="id">{{ (vs or []) | join(", ") }}</td></tr>{% endfor %}
+</table>{% endif %}
+{% for s in d.tprm %}
+<h3>{{ s.id }} {{ s.title }} <span class="sub">({{ s.controls | join(", ") }})</span></h3>
+{% if s.applies_to %}<p class="sub">Applies to: {{ s.applies_to if s.applies_to is string else s.applies_to | join(", ") }}</p>{% endif %}
+<table><tr><th>ID</th><th>Question</th><th>Evidence requested</th><th>Weight</th><th>Tiers / applies to</th></tr>
+{% for q in s.questions %}<tr><td class="id">{{ q.id }}</td><td>{{ q.text }}</td><td>{{ q.evidence }}</td><td>{{ q.weight }}</td>
+<td>{{ (q.tiers or []) | join(", ") }}{% if q.applies_to %}<br><span class="sub">only: {{ q.applies_to | join(", ") }}</span>{% endif %}</td></tr>{% endfor %}
+</table>
+{% endfor %}
+{% else %}<p class="muted">Not written yet.</p>{% endif %}
+
 <h2 class="pagebreak">Appendix A. Profile facts</h2>
 <table>
   <tr><th>ID</th><th>Area</th><th>Fact</th></tr>

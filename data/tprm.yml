@@ -1,4 +1,268 @@
 # Third-party (supplier) security questionnaire (Phase 6).
 # Fictional organisation. Portfolio exercise. Not a certification audit.
 # Fields per section: id: Q-NN, title, controls: ["5.19", ...], questions: [{id, text, evidence, weight}]
-sections: []
+#
+# Tiers. Each question carries `tiers`: the vendor tiers that must answer it (critical, high, medium,
+# low). The tier is the vendor's criticality in data/profile.yml, copied into `vendor_tiers` below.
+#   critical - answers every question.
+#   high     - answers everything except a few depth questions (DR test, tokenisation detail).
+#   medium   - answers the core set (Q-01.1 certification, Q-02.1 data held and where, Q-04.1 breach
+#              notice, Q-09.1 exit, Q-09.4 leftover data) plus policy (Q-01.2), processor terms (Q-02.3),
+#              encryption (Q-02.4), MFA (Q-03.1), clear-text access (Q-03.4), the incident report (Q-04.2),
+#              past incidents (Q-04.5), anti-malware and hardening (Q-05.4), availability (Q-06.4), the
+#              sub-processor list (Q-07.1) and record deletion (Q-09.2).
+#   low      - answers only Q-02.1 (data held and where) and Q-09.4 (leftover data). The only low vendor,
+#              V-08, is a former agency no longer engaged.
+# Section Q-08 (card data) questions also carry `applies_to`: the vendor IDs that answer them, whatever
+# their tier. Q-08.1 and Q-08.2 go only to vendors that handle card data by design; Q-08.3 goes to
+# vendors that could receive it by accident.
+# Notice periods, deadlines and thresholds below are proposals for Acme to confirm.
+
+vendor_tiers:
+  critical: [V-01, V-02, V-04, V-05]
+  high: [V-03, V-06, V-09, V-11]
+  medium: [V-07, V-10, V-12, V-13]
+  low: [V-08]
+
+# Proposal. Not yet approved by Acme.
+scoring:
+  answers: "0 = no or no evidence, 1 = partly or evidence incomplete, 2 = yes with the evidence asked for. N/A only when Acme agrees the question does not apply; it is left out of both totals."
+  formula: "Score % = sum(answer x weight) / sum(2 x weight) over the questions the vendor's tier must answer (for Q-08, only those whose applies_to lists the vendor)."
+  bands: "80% or more: accept. 60-79%: accept with a dated remediation plan tracked in the supplier register. Below 60%: escalate."
+  escalation: "Escalate to the supplier-risk owner (ROLE-CFO) and the Head of Compliance (ROLE-HOC) when the score is below 60%, or when any weight-3 question scores 0 for a critical or high vendor, or when a Q-08 question that applies to the vendor (per its applies_to) scores 0. An escalated vendor is not onboarded or renewed until the gap is fixed or the CEO accepts the risk in writing."
+  cadence: "Critical and high vendors before onboarding and every year; medium vendors before onboarding and every two years; low vendors once, at re-engagement or exit."
+
+sections:
+  - id: Q-01
+    title: Governance and certifications
+    controls: ["5.19", "5.1", "5.35", "6.1", "6.3"]
+    questions:
+      - id: Q-01.1
+        text: "Do you hold a current ISO/IEC 27001 certificate or a SOC 2 Type II report whose scope covers the services, locations and teams that serve Acme? If neither, say so."
+        evidence: "Certificate with its scope statement and Statement of Applicability, or the latest SOC 2 Type II report with a bridge letter covering any gap since the report period."
+        weight: 3
+        tiers: [critical, high, medium]
+      - id: Q-01.2
+        text: "Do you have an information security policy approved by management and reviewed in the last 12 months, and a named person accountable for security?"
+        evidence: "Policy title page showing approval and review date; name and role of the security lead."
+        weight: 2
+        tiers: [critical, high, medium]
+      - id: Q-01.3
+        text: "Are staff and contractors who can reach Acme data background-checked before access and trained in security at least once a year?"
+        evidence: "Screening standard and training completion rate for the last 12 months."
+        weight: 1
+        tiers: [critical, high]
+      - id: Q-01.4
+        text: "Will you tell Acme within 30 days of a material change: loss or narrowing of a certification, change of ownership, or a move of Acme data to a new country?"
+        evidence: "Contract clause or written commitment."
+        weight: 2
+        tiers: [critical, high]
+
+  - id: Q-02
+    title: Data handling and location
+    controls: ["5.14", "5.23", "5.31", "5.34", "8.24", "8.15"]
+    questions:
+      - id: Q-02.1
+        text: "List every category of Acme data you store or process, and every country and region where it is held or can be accessed, including backups, logs and support access."
+        evidence: "Data inventory and hosting-location statement for the Acme service."
+        weight: 3
+        tiers: [critical, high, medium, low]
+      - id: Q-02.2
+        text: "Is payment system data stored only in India, and borrower data stored only on servers in India? If any is processed abroad, is it deleted there and brought back within one business day or 24 hours, whichever is earlier? (RBI payment data storage rules, L-03; digital lending rules, L-06.)"
+        evidence: "Hosting attestation naming the India regions; the latest data-localisation system audit report by a CERT-In empanelled auditor, where one exists."
+        weight: 3
+        tiers: [critical, high]
+      - id: Q-02.3
+        text: "Will you sign Acme's data-processing terms: process Acme personal data only on Acme's documented instructions, keep reasonable security safeguards, help Acme answer Data Principal requests, erase data on instruction, and give breach notice as in Q-04? (DPDP processor contract, D-08; roles per D-22.)"
+        evidence: "Signed data-processing agreement, or your redline of Acme's template."
+        weight: 3
+        tiers: [critical, high, medium]
+      - id: Q-02.4
+        text: "Is Acme data encrypted in transit and at rest, and who holds and can use the keys?"
+        evidence: "Encryption standard (algorithms, TLS versions), key-management description, or the matching SOC 2 / ISO control evidence."
+        weight: 2
+        tiers: [critical, high, medium]
+      - id: Q-02.5
+        text: "Do you keep logs of activity on Acme's account and data for at least 180 days, and logs of processing of Acme personal data for at least one year, and can Acme export them on request?"
+        evidence: "Log retention settings or policy extract; description of the export route."
+        weight: 2
+        tiers: [critical, high]
+
+  - id: Q-03
+    title: Access control
+    controls: ["5.15", "5.17", "5.18", "8.2", "8.5"]
+    questions:
+      - id: Q-03.1
+        text: "Is multi-factor authentication enforced for all your staff who can reach Acme data, and can Acme users sign in through Acme's single sign-on?"
+        evidence: "MFA policy or configuration screenshot; SSO (SAML or OIDC) support statement."
+        weight: 3
+        tiers: [critical, high, medium]
+      - id: Q-03.2
+        text: "Is privileged access to systems holding Acme data granted to named people only, approved, time-limited and logged?"
+        evidence: "Privileged access procedure and a sample approval record."
+        weight: 3
+        tiers: [critical, high]
+      - id: Q-03.3
+        text: "Do you review access to Acme data at least every quarter and remove leavers' access within one working day?"
+        evidence: "Last access review record and the leaver procedure."
+        weight: 2
+        tiers: [critical, high]
+      - id: Q-03.4
+        text: "Which of your teams can see Acme data in clear, from which countries, and does support access need Acme's approval?"
+        evidence: "List of roles with access and their locations; support-access procedure."
+        weight: 2
+        tiers: [critical, high, medium]
+
+  - id: Q-04
+    title: Incident and breach notification
+    controls: ["5.20", "5.24", "5.26", "5.28"]
+    questions:
+      - id: Q-04.1
+        text: "Will you notify Acme's named security contact within 2 hours of becoming aware of a suspected or confirmed incident affecting Acme data or the service? (Proposal: 2 hours, because Acme must report to CERT-In within 6 hours, L-02, and tell the Data Protection Board and affected people without delay under DPDP Rule 7, D-11.)"
+        evidence: "Contract clause, or your incident procedure showing the customer-notice step and its timing."
+        weight: 3
+        tiers: [critical, high, medium]
+      - id: Q-04.2
+        text: "Will you send a written report within 48 hours of awareness covering what happened, cause, data and people affected, mitigation and remediation, and updates until closure? (Proposal: gives Acme time for its 72-hour report to the Board under Rule 7.)"
+        evidence: "Contract clause or incident report template."
+        weight: 3
+        tiers: [critical, high, medium]
+      - id: Q-04.3
+        text: "Do you have a documented incident response plan, tested in the last 12 months?"
+        evidence: "Plan contents page and the record of the last exercise."
+        weight: 2
+        tiers: [critical, high]
+      - id: Q-04.4
+        text: "Will you preserve logs and evidence relating to an incident and share them with Acme, and with CERT-In or other authorities when Acme is required to?"
+        evidence: "Evidence-handling procedure or contract clause."
+        weight: 2
+        tiers: [critical, high]
+      - id: Q-04.5
+        text: "Have you had a security incident affecting customer data in the last 24 months? If so, summarise it and what changed."
+        evidence: "Incident summary, or a signed statement that there was none."
+        weight: 1
+        tiers: [critical, high, medium]
+
+  - id: Q-05
+    title: Vulnerability management and testing
+    controls: ["8.8", "8.9", "8.7", "8.25", "8.29"]
+    questions:
+      - id: Q-05.1
+        text: "What are your patching deadlines by severity (for example critical within 14 days), and do you meet them?"
+        evidence: "Vulnerability management standard and the last quarter's patch compliance figures."
+        weight: 3
+        tiers: [critical, high]
+      - id: Q-05.2
+        text: "Has an independent party penetration-tested the service Acme uses in the last 12 months, and are all critical and high findings fixed?"
+        evidence: "Test executive summary and remediation status."
+        weight: 3
+        tiers: [critical, high]
+      - id: Q-05.3
+        text: "Does your development process include code review, static analysis and dependency scanning before release?"
+        evidence: "Secure development procedure or tool output summary."
+        weight: 2
+        tiers: [critical, high]
+      - id: Q-05.4
+        text: "Do servers and laptops that handle Acme data run managed anti-malware and follow a hardening baseline?"
+        evidence: "Endpoint protection coverage report and baseline name or extract."
+        weight: 1
+        tiers: [critical, high, medium]
+
+  - id: Q-06
+    title: Business continuity
+    controls: ["5.29", "5.30", "8.13", "8.14"]
+    questions:
+      - id: Q-06.1
+        text: "What recovery time and data-loss limits apply to the service Acme uses, and are they within Acme's targets of under 24 hours and one day?"
+        evidence: "Continuity or disaster recovery plan summary stating the recovery objectives."
+        weight: 3
+        tiers: [critical, high]
+      - id: Q-06.2
+        text: "Are backups of Acme data encrypted, held separately from production, and restore-tested at least once a year?"
+        evidence: "Backup policy and the record of the last restore test."
+        weight: 2
+        tiers: [critical, high]
+      - id: Q-06.3
+        text: "Have you run a disaster recovery test of the service in the last 12 months, and did it meet the objectives?"
+        evidence: "DR test report with results and follow-up actions."
+        weight: 2
+        tiers: [critical]
+      - id: Q-06.4
+        text: "What availability commitment do you give, and what was actual availability over the last 12 months?"
+        evidence: "Service level agreement and availability report."
+        weight: 1
+        tiers: [critical, high, medium]
+
+  - id: Q-07
+    title: Subcontractors and fourth parties
+    controls: ["5.19", "5.20", "5.21", "5.22"]
+    questions:
+      - id: Q-07.1
+        text: "List every subcontractor or sub-processor that handles Acme data, with the service it provides and where it holds the data."
+        evidence: "Sub-processor list."
+        weight: 3
+        tiers: [critical, high, medium]
+      - id: Q-07.2
+        text: "Will you give Acme 30 days' notice of a new or changed sub-processor, with the right to object?"
+        evidence: "Contract clause or sub-processor change procedure."
+        weight: 2
+        tiers: [critical, high]
+      - id: Q-07.3
+        text: "Do you pass security, data-location and breach-notice terms at least as strict as Acme's down to your sub-processors, and assess them at least yearly?"
+        evidence: "Template flow-down clause and the last assessment of one key sub-processor."
+        weight: 2
+        tiers: [critical, high]
+      - id: Q-07.4
+        text: "For software or components you deliver to Acme, do you track third-party components and their known vulnerabilities?"
+        evidence: "Software bill of materials or component scanning report."
+        weight: 1
+        tiers: [critical, high]
+
+  - id: Q-08
+    title: Card data and PCI DSS
+    applies_to: "Descriptive only; each question's applies_to list decides who answers it. Vendors that store, process or transmit card data (V-04 today), and vendors that could receive it by accident through free text (V-09 tickets, V-11 message content). Acme itself should hold only tokens and the last four digits (L-08)."
+    controls: ["5.31", "5.20", "8.11", "8.24"]
+    questions:
+      - id: Q-08.1
+        text: "Do you hold a current PCI DSS v4.0.1 Attestation of Compliance as a service provider covering the services Acme uses, and a matrix of which requirements you own and which Acme owns? (L-09.)"
+        evidence: "Attestation of Compliance and the responsibility matrix."
+        weight: 3
+        tiers: [critical, high]
+        applies_to: [V-04]
+      - id: Q-08.2
+        text: "Is card data held only where the card-data storage ban allows, with Acme receiving only tokens and the last four digits, and is card payment data stored only in India? (L-08, L-03.)"
+        evidence: "Tokenisation design description and data-location statement for card data."
+        weight: 3
+        tiers: [critical]
+        applies_to: [V-04]
+      - id: Q-08.3
+        text: "If your service is not meant to receive card data, what stops a full card number entered in free text (tickets, messages) from being stored, and can you find and purge any that is?"
+        evidence: "Description or screenshot of card-number detection and redaction; purge procedure."
+        weight: 2
+        tiers: [critical, high]
+        applies_to: [V-09, V-11]
+
+  - id: Q-09
+    title: Exit and deletion
+    controls: ["5.20", "5.23", "8.10", "7.14"]
+    questions:
+      - id: Q-09.1
+        text: "At the end of the contract, will you return Acme data in a usable format and delete every copy, including backups and copies at sub-processors, within 30 days, and confirm it in writing?"
+        evidence: "Contract clause and a sample deletion certificate."
+        weight: 3
+        tiers: [critical, high, medium]
+      - id: Q-09.2
+        text: "Can you delete or correct an individual's records on Acme's instruction within 15 days, so Acme can meet Data Principal erasure and correction requests? (D-12, D-18.)"
+        evidence: "Description of the deletion route and a sample confirmation."
+        weight: 2
+        tiers: [critical, high, medium]
+      - id: Q-09.3
+        text: "How do you sanitise or destroy media that held Acme data?"
+        evidence: "Media sanitisation procedure and a sample destruction certificate."
+        weight: 1
+        tiers: [critical, high]
+      - id: Q-09.4
+        text: "Confirm that you hold no Acme data, source code, credentials or access left over from earlier work, or list what you still hold."
+        evidence: "Signed statement, with a deletion certificate for anything listed."
+        weight: 2
+        tiers: [critical, high, medium, low]

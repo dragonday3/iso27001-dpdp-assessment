@@ -1,6 +1,175 @@
 # 30/60/90-day remediation roadmap (Phase 6).
 # Fictional organisation. Portfolio exercise. Not a certification audit.
+# Owners and windows are proposals for Acme to confirm. The roadmap starts when the ISMS sponsor approves it.
 # Fields per item:
 #   id: RM-NN   window: 30 | 60 | 90   action: ...   owner: ROLE-...
 #   addresses: [control gap "5.15" | clause gap "cl.6.1.2" | R-NN | D-NN, ...]  (controls/clauses must be gaps)
-items: []
+#
+# Sequencing: 30 days lays the governance foundation and removes the most urgent exposures (stored cards,
+# CERT-In reporting, legacy VPN, leavers, privileged cloud access, payer data abroad) and appoints a
+# dedicated security lead. 60 days builds the operating controls (logging, backups, suppliers, awareness,
+# incidents). 90 days adds security alerting on top of the central logs, the asset inventory, DPDP readiness
+# ahead of 13 May 2027, legacy hardening, secure development and the first audit cycle.
+# The roadmap covers the first 90 days. Gaps it does not list (for example the remaining Medium risks R-04 and
+# R-25, and lower-priority control and DPDP gaps) are planned after day 90, once the risk process (cl.6.1.2) exists.
+items:
+  # ---------- 30 days ----------
+  - id: RM-01
+    window: 30
+    action: "CEO approves this roadmap and the ISMS budget, names the CTO as ISMS lead and the Head of Compliance as privacy lead, and sets up a monthly security steering group with written terms of reference."
+    owner: ROLE-CEO
+    addresses: ["cl.5.1", "cl.5.3", "cl.7.1", "cl.4.4", "5.2", "5.4"]
+  - id: RM-02
+    window: 30
+    action: "Write and approve the ISMS scope covering both the platform and the legacy environment, with boundaries, interfaces and the internal and external issues and interested parties behind it."
+    owner: ROLE-CEO
+    addresses: ["cl.4.3", "cl.4.1", "cl.4.2"]
+  - id: RM-03
+    window: 30
+    action: "Adopt the risk assessment method (criteria, scales, acceptance thresholds and who accepts what) and have the CEO approve it and the current risk register."
+    owner: ROLE-HOC
+    addresses: ["cl.6.1.2", "cl.6.1.1"]
+  - id: RM-04
+    window: 30
+    action: "Re-approve the top-level security policy and approve the first topic policies (access control, incident management, supplier security, data protection, acceptable use), each with an owner, version and review date under basic document control."
+    owner: ROLE-CEO
+    addresses: ["5.1", "cl.5.2", "cl.7.5", "5.15", "5.10"]
+  - id: RM-05
+    window: 30
+    action: "Switch off saved cards in Acme Rewards, purge every stored card number and any verification data from the datastore and its backups, confirm with a scan, and tell the payment partner it is done."
+    owner: ROLE-HOE-LEGACY
+    addresses: ["R-01", "8.10"]
+  - id: RM-06
+    window: 30
+    action: "Designate and register a CERT-In point of contact in the Annexure II format, and write a reporting procedure with the Annexure I incident list, a 6-hour clock, templates and named deputies, plus the DPDP breach step (Board and Data Principal notices, 72-hour report, breach log). Create the security reporting channel (a monitored mailbox and chat channel) that the incident management policy relies on from approval."
+    owner: ROLE-HOC
+    addresses: ["R-06", "R-13", "D-11", "5.5", "5.31", "6.8"]
+  - id: RM-07
+    window: 30
+    action: "Enforce MFA on the legacy VPN and replace shared VPN and legacy accounts with named accounts tied to the identity provider."
+    owner: ROLE-HOE-LEGACY
+    addresses: ["R-03", "8.5", "5.17"]
+  - id: RM-08
+    window: 30
+    action: "Reconcile the HR leaver list against SSO, non-SSO SaaS, VPN and legacy accounts, remove every leftover account, and add a same-day removal deadline and those systems to the leaver checklist, together with collecting company laptops and reminding each leaver in writing of their continuing confidentiality duty (P-033)."
+    owner: ROLE-HOP
+    addresses: ["R-18", "5.16", "5.11", "6.5"]
+  - id: RM-09
+    window: 30
+    action: "Remove standing cloud admin rights in favour of approved, time-limited elevation, make root a break-glass account with an alert on every use, and restrict admin utilities to named people."
+    owner: ROLE-CTO
+    addresses: ["R-16", "8.2", "8.18"]
+  - id: RM-10
+    window: 30
+    action: "Forbid payer data in support tickets, turn on automatic redaction of transaction references and payer fields in the ticketing tool, purge existing payer data from it, and start moving payment investigations to an India-hosted tool."
+    owner: ROLE-HOOPS
+    addresses: ["R-15", "8.12", "5.14"]
+  - id: RM-11
+    window: 30
+    action: "Stop restoring unmasked production data to platform staging, delete the copies already there, and use logged, time-limited production access for live debugging until a masking job exists."
+    owner: ROLE-HOE-PLATFORM
+    addresses: ["R-17", "8.33", "8.11"]
+  - id: RM-31
+    window: 30
+    action: "Appoint a dedicated security lead (hire, or contract a virtual CISO), define the competence requirements for security roles, and fund security training for the IT Head (P-011, P-100)."
+    owner: ROLE-CEO
+    addresses: ["cl.7.2", "cl.7.1"]
+
+  # ---------- 60 days ----------
+  - id: RM-12
+    window: 60
+    action: "Send cloud, platform and legacy host logs to a central store in the India region with at least 180 days' retention (one year for personal-data processing logs) and restricted deletion, and point every host at the provider's time service or an NIC/NPL source."
+    owner: ROLE-HOE-PLATFORM
+    addresses: ["R-07", "8.15", "8.17", "D-13"]
+  - id: RM-14
+    window: 60
+    action: "Back up the Rewards datastore and the legacy CRM daily to separate, protected storage, run and record a first restore test of each backup, and set recovery objectives from a short business impact analysis."
+    owner: ROLE-CTO
+    addresses: ["R-05", "8.13", "5.30", "5.29"]
+  - id: RM-15
+    window: 60
+    action: "Build the supplier register with criticality tiers, send the tiered questionnaire (data/tprm.yml) to all critical and high vendors, and block SaaS purchases on company cards unless IT approves them and connects them to SSO."
+    owner: ROLE-CFO
+    addresses: ["R-24", "5.19", "5.22", "5.23"]
+  - id: RM-16
+    window: 60
+    action: "Review the contracts of the critical vendors against Acme's own security and data-protection clauses, and sign data-processing terms with the ticketing, analytics and messaging providers covering security, breach notice, deletion, sub-processors and transfers."
+    owner: ROLE-CFO
+    addresses: ["R-14", "R-24", "5.20", "D-08", "D-20"]
+  - id: RM-17
+    window: 60
+    action: "Check Acme's practices against the security and data-storage terms the payment partner and the NBFC pass down, define who may see borrower data, run and record the first borrower-data access review, and close both NBFC audit observations with evidence."
+    owner: ROLE-HOC
+    addresses: ["R-23", "D-22", "5.18", "8.3"]
+  - id: RM-19
+    window: 60
+    action: "Launch an approved awareness programme: annual training for all staff and contractors that teaches how to report security events through the RM-06 reporting channel, and quarterly phishing simulations."
+    owner: ROLE-ITH
+    addresses: ["6.3", "cl.7.3", "6.8", "R-20"]
+  - id: RM-20
+    window: 60
+    action: "Remove local admin rights, deploy managed EDR and web filtering to every laptop, and enrol all laptops in MDM with enforced encryption, screen lock and remote wipe."
+    owner: ROLE-ITH
+    addresses: ["R-20", "R-21", "8.7", "8.23", "8.1", "D-10"]
+  - id: RM-21
+    window: 60
+    action: "Approve an incident management plan with severity triage, containment playbooks, evidence handling and the RM-06 reporting steps, then run a tabletop exercise that includes a CERT-In 6-hour report and a personal-data breach."
+    owner: ROLE-CTO
+    addresses: ["5.24", "5.25", "5.26", "5.28", "R-08", "R-06", "R-13", "D-11"]
+  - id: RM-22
+    window: 60
+    action: "Limit repository access to the teams that need it, move CI pipeline and legacy secrets into the secrets manager with short-lived credentials, and scan all repositories for committed secrets."
+    owner: ROLE-HOE-PLATFORM
+    addresses: ["R-19", "8.4", "5.17"]
+
+  # ---------- 90 days ----------
+  - id: RM-13
+    window: 90
+    action: "Once the RM-12 central log store is live, alert on the security events that matter in both environments (privileged actions, root use, VPN and admin logins, Rewards attack patterns) and assign who responds to each alert."
+    owner: ROLE-HOE-PLATFORM
+    addresses: ["8.16", "R-08", "R-16", "R-02"]
+  - id: RM-18
+    window: 90
+    action: "Build one asset and information inventory across both environments, approve a classification scheme with labelling and transfer rules, and deliver merchant settlement reports through the dashboard instead of email."
+    owner: ROLE-CTO
+    addresses: ["5.9", "5.12", "5.13", "5.14", "R-22"]
+  - id: RM-23
+    window: 90
+    action: "Map a lawful ground to each personal-data category, publish a DPDP notice per product, ask for separate opt-in marketing consent, record consent and notice version per person with an easy withdrawal route, add an age declaration with a parental-consent route at Rewards sign-up, and plan re-permissioning of existing accounts before 13 May 2027."
+    owner: ROLE-HOC
+    addresses: ["D-01", "D-02", "D-03", "D-04", "D-05", "D-07", "D-16", "R-09", "R-12"]
+  - id: RM-24
+    window: 90
+    action: "Name an owner for data-rights requests, route every channel into one tracked queue with response deadlines, publish a data-protection contact and grievance route, and agree with the payment partner and the NBFC how their rights requests reach Acme."
+    owner: ROLE-HOC
+    addresses: ["D-17", "D-18", "D-14", "D-15", "R-10"]
+  - id: RM-25
+    window: 90
+    action: "Approve a retention schedule per personal-data category and record type, then build scheduled deletion for dormant Rewards accounts, CRM records and old support tickets with a deletion log, and pass erasure on to processors."
+    owner: ROLE-HOC
+    addresses: ["D-12", "R-11", "5.33", "8.10"]
+  - id: RM-26
+    window: 90
+    action: "Subscribe to CERT-In and vendor advisories with a named triager, put Rewards and the internal legacy hosts on a monthly patch cycle with authenticated vulnerability scanning, apply a written hardening baseline to each, and re-review the legacy segment rules so only required flows cross into the internal segment."
+    owner: ROLE-HOE-LEGACY
+    addresses: ["8.8", "8.9", "8.22", "5.7", "R-02", "R-03"]
+  - id: RM-27
+    window: 90
+    action: "Adopt a secure development lifecycle for both environments: security requirements and threat modelling for payment-path changes, a secure coding standard, SAST on every pull request and DAST against staging before each release, with blocking thresholds."
+    owner: ROLE-HOE-PLATFORM
+    addresses: ["8.25", "8.26", "8.27", "8.28", "8.29", "R-26", "R-02"]
+  - id: RM-28
+    window: 90
+    action: "Complete the full risk assessment across the approved scope, approve the treatment plan with owners and dates, and produce and approve the Statement of Applicability."
+    owner: ROLE-CTO
+    addresses: ["cl.6.1.3", "cl.8.2", "cl.8.3"]
+  - id: RM-29
+    window: 90
+    action: "Approve an internal audit programme with an independent auditor and run the first audit over the 30- and 60-day items, recording nonconformities and corrective actions."
+    owner: ROLE-HOC
+    addresses: ["cl.9.2", "cl.10.2", "5.35"]
+  - id: RM-30
+    window: 90
+    action: "Hold the first management review with set inputs (audit results, risk status, roadmap progress, incidents), approve measurable security objectives and metrics, and decide the next improvement cycle."
+    owner: ROLE-CEO
+    addresses: ["cl.9.3", "cl.9.1", "cl.6.2", "cl.10.1"]

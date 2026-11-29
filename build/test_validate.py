@@ -20,6 +20,7 @@ def fresh():
     for item in d["controls"] + d["clauses"]:
         for f in FIELDS:
             item.pop(f, None)
+    d["roadmap"] = []          # roadmap items point at gaps, which no longer exist once scores are blanked
     return core.enrich(d)
 
 
@@ -175,3 +176,28 @@ def test_readme_counts_block_must_match():
     d = copy.deepcopy(BASE)               # unmodified data, so only the risk count differs
     d["risks"] = [{}]
     assert any(e.startswith("README.md") for e in validate.validate(core.enrich(d), True))
+
+
+def test_tprm_vendor_tiers_must_match_profile_criticality():
+    d = fresh()
+    d["tprm"] = [dict(id="Q-01", title="t", controls=["5.19"],
+                      questions=[dict(id="Q-01.1", text="t", evidence="e", weight=1, tiers=["critical", "bogus"])])]
+    ids = [v["id"] for v in d["profile"]["vendors"]]
+    d["tprm_meta"] = {"vendor_tiers": {"low": ids + ["V-01", "V-99"], "bogus": []}}
+    d["tprm"][0]["questions"][0]["applies_to"] = ["V-98"]
+    e = errors(d)
+    assert any("needs tiers from" in x for x in e)
+    assert any("V-01 must be under 'critical'" in x for x in e)
+    assert any("V-01 listed twice" in x for x in e)
+    assert any("V-99 is not a supplier" in x for x in e)
+    assert any("unknown tier 'bogus'" in x for x in e)
+    assert any("applies_to 'V-98'" in x for x in e)
+
+
+def test_every_high_or_critical_risk_needs_a_roadmap_item():
+    d = copy.deepcopy(BASE)
+    assert d["risks"]
+    d["roadmap"] = [dict(id="RM-01", window=30, action="a", owner="ROLE-CTO", addresses=["R-01"])]
+    e = errors(d)
+    uncovered = [r["id"] for r in core.enrich(d)["risks"] if r["level"] in ("High", "Critical") and r["id"] != "R-01"]
+    assert uncovered and all(any(f"{rid} (" in x for x in e) for rid in uncovered)

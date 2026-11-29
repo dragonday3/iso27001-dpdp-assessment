@@ -213,10 +213,16 @@ def build_xlsx(data: dict, c: dict, path: Path) -> None:
     sheet(wb, "Roadmap", ["ID", "Window (days)", "Action", "Owner", "Addresses"],
           [[i.get("id"), i.get("window"), i.get("action"), i.get("owner"), i.get("addresses")]
            for i in data["roadmap"]], [8, 12, 60, 18, 24])
-    sheet(wb, "TPRM", ["Section", "Title", "Controls", "Question", "Text", "Evidence requested", "Weight"],
+    sheet(wb, "TPRM", ["Section", "Title", "Controls", "Question", "Text", "Evidence requested", "Weight", "Tiers",
+                       "Applies only to"],
           [[s.get("id"), s.get("title"), s.get("controls"), q.get("id"), q.get("text"), q.get("evidence"),
-            q.get("weight")] for s in data["tprm"] for q in s.get("questions") or []],
-          [8, 24, 14, 8, 60, 40, 8])
+            q.get("weight"), q.get("tiers"), q.get("applies_to")] for s in data["tprm"] for q in s.get("questions") or []],
+          [8, 24, 14, 8, 60, 40, 8, 20, 16])
+    meta = data.get("tprm_meta") or {}
+    sheet(wb, "TPRM scoring", ["Item", "Rule (proposal)"],
+          [[k, v] for k, v in (meta.get("scoring") or {}).items()]
+          + [[f"Tier: {t}", ", ".join(vs or [])] for t, vs in (meta.get("vendor_tiers") or {}).items()],
+          [22, 110])
     sheet(wb, "Profile facts", ["ID", "Area", "Fact"],
           [[f["id"], f["area"], f["text"]] for f in p.get("facts") or []], [8, 12, 110])
     sheet(wb, "Legal register", ["ID", "Instrument", "Citation", "Applies", "In force", "Verified on", "Source"],
