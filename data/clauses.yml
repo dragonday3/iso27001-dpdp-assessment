@@ -5,201 +5,201 @@
 clauses:
   - id: "4.1"
     title: "The organisation and its context"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "Leadership knows the main drivers informally: investors want certification before the 2027 round, and the compliance team follows RBI and partner obligations. Acme has not written down an analysis of the internal and external issues that affect its information security."
+    basis: ["P-008", "P-015", "P-022", "P-010"]
+    gap: "Write an analysis of internal and external issues relevant to the ISMS, approve it, and review it on a set cycle and when the business changes, such as the legacy retirement."
+    evidence_expected: "approved context document listing internal and external issues; record of when it was last reviewed; link from issues to the risk assessment and scope"
+    maturity: 1
+    owner: "ROLE-CEO"
   - id: "4.2"
     title: "Interested parties and their requirements"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "The compliance team keeps a register of RBI circulars and lending-partner obligations, but there is no register of IT, cyber-security or data-protection legal requirements. Acme has never checked its own practices against the security and data-storage terms its partners pass down."
+    basis: ["P-022", "P-097"]
+    gap: "List the interested parties relevant to the ISMS with their security requirements, extend the register to cover IT, cyber-security and data-protection law, and decide which requirements the ISMS will address."
+    evidence_expected: "interested-parties list with each party's security requirements; legal and contractual requirements register covering DPDP, CERT-In, IT Act and partner contracts, with owners and review dates"
+    maturity: 1
+    owner: "ROLE-HOC"
   - id: "4.3"
     title: "Scope of the ISMS"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "Acme has decided to aim for certification, and this gap assessment is the first step. No ISMS scope approved by Acme is evidenced."
+    basis: ["P-015"]
+    gap: "Define the ISMS scope, covering both the platform and the legacy environment, with boundaries, interfaces and justified exclusions, and have top management approve it."
+    evidence_expected: "approved ISMS scope statement with boundaries, interfaces to partners and suppliers, and reasons for exclusions; evidence that it is published to staff"
+    maturity: 0
+    owner: "ROLE-CEO"
   - id: "4.4"
     title: "Establishing and running the ISMS"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No ISMS exists yet. The CEO sponsors the decision to build one. Today security rests on a 2023 policy that has not been reviewed, a part-time informal security lead, and decisions the CTO takes case by case, with no steering group."
+    basis: ["P-015", "P-011", "P-013", "P-016", "P-017"]
+    gap: "Set up the ISMS as a managed system: defined processes for risk, documentation, operation, monitoring, audit and review, how they interact, and who runs each one."
+    evidence_expected: "ISMS manual or process map showing the ISMS processes and how they interact; programme plan with owners; records showing the processes are running"
+    maturity: 1
+    owner: "ROLE-CEO"
   - id: "5.1"
     title: "Top management commitment"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "The CEO sponsors the ISMS and approved the 2023 policy. Security is not a standing board item: the board discussed it twice in 2026, both times about the investor request. There is no security budget line, no steering group and no security objectives."
+    basis: ["P-015", "P-016", "P-010", "P-014", "P-013", "P-099"]
+    gap: "Show active leadership: approve the policy and objectives, give the ISMS a budget and staff, make security a regular board item, and review results."
+    evidence_expected: "board and steering minutes showing security on the agenda and decisions taken; approved ISMS budget; signed policy and objectives; management communications about the ISMS"
+    maturity: 1
+    owner: "ROLE-CEO"
   - id: "5.2"
     title: "Information security policy"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "A six-page Information Security Policy v1.0 was approved by the CEO in March 2023 and is linked from the onboarding checklist. It has not been reviewed since, nobody checks that staff follow it, and there are no topic-specific policies under it."
+    basis: ["P-016", "P-017", "P-019", "P-102"]
+    gap: "Revise the policy to fit the ISMS scope and objectives, re-approve it, set a review cycle, communicate it to all staff and contractors, and check that it is followed."
+    evidence_expected: "current approved policy with version history and next review date; record of communication or acknowledgement by staff and contractors; evidence it is available to interested parties where appropriate"
+    maturity: 2
+    owner: "ROLE-CEO"
   - id: "5.3"
     title: "Roles, responsibilities and authorities"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "There is no CISO. The IT Head is treated informally as the security lead alongside IT support. No job description includes privacy or data protection. Security decisions sit with the CTO or the CEO, with no committee."
+    basis: ["P-011", "P-012", "P-013", "P-100"]
+    gap: "Assign and document ISMS roles with authority (security lead, risk and asset owners, privacy lead, reporting line to top management) and communicate them."
+    evidence_expected: "RACI or roles document approved by top management; updated job descriptions; appointment letters; organisation chart showing the security reporting line"
+    maturity: 1
+    owner: "ROLE-CEO"
   - id: "6.1.1"
     title: "Planning for risks and opportunities"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "The compliance team's spreadsheet register is mainly regulatory and partner items, with six security entries added in 2024 that have no scoring and no treatment owners. No planning links security risks to actions."
+    basis: ["P-020", "P-021"]
+    gap: "Plan how the ISMS will address risks and opportunities that come from its context and interested parties, and build those actions into ISMS processes with a way to check that they work."
+    evidence_expected: "ISMS risk and opportunity plan linked to context and interested-party requirements; action list with owners and dates; evidence that actions are reviewed"
+    maturity: 1
+    owner: "ROLE-CTO"
   - id: "6.1.2"
     title: "Risk assessment process"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No method for assessing information security risk is documented. The only record is six unscored security entries in a mainly regulatory spreadsheet."
+    basis: ["P-020", "P-021"]
+    gap: "Document and approve a risk assessment method with risk criteria, acceptance criteria, likelihood and impact scales and named risk owners, so that repeat assessments give comparable results."
+    evidence_expected: "approved risk assessment methodology; risk criteria and acceptance thresholds; risk register entries showing identification, analysis and evaluation with named owners"
+    maturity: 0
+    owner: "ROLE-HOC"
   - id: "6.1.3"
     title: "Risk treatment process and Statement of Applicability"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "The security entries in the register have no treatment owners. No risk treatment plan or Statement of Applicability is evidenced. Security tools are bought case by case rather than chosen to treat assessed risks."
+    basis: ["P-020", "P-021", "P-014"]
+    gap: "Define a treatment process that selects controls for each assessed risk, produce a Statement of Applicability with reasons for inclusion and exclusion, and get risk owners to approve the plan and accept residual risk."
+    evidence_expected: "risk treatment plan with owners and dates; Statement of Applicability with justifications and implementation status; risk owner sign-off of plan and residual risk"
+    maturity: 0
+    owner: "ROLE-CTO"
   - id: "6.2"
     title: "Security objectives and plans to achieve them"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No information security objectives are set. Engineering has uptime and error-rate targets for the platform, but no security goals or plans."
+    basis: ["P-099", "P-103"]
+    gap: "Set measurable security objectives that follow from the policy and risks, with an owner, resources, deadline and a way to measure each, and track them."
+    evidence_expected: "approved list of security objectives with owners, targets and dates; action plans; progress reports to management"
+    maturity: 0
+    owner: "ROLE-CEO"
   - id: "6.3"
     title: "Planning changes to the ISMS"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "Not evidenced in the profile. Acme has only just decided to build an ISMS, so there is no process for planning changes to it."
+    basis: ["P-015"]
+    gap: "Define how changes to the ISMS (scope, roles, processes, resources) are proposed, assessed for impact and approved before they are made."
+    evidence_expected: "ISMS change procedure; change log for ISMS documents and processes; records of impact assessment and approval for past changes"
+    maturity: 0
+    owner: "ROLE-CTO"
   - id: "7.1"
     title: "Resources"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "Security has no budget line; tools are bought from engineering or IT budgets case by case, with budget escalated to the CEO. Security leadership is part of the IT Head's wider job."
+    basis: ["P-014", "P-011", "P-013"]
+    gap: "Decide and approve the people, budget and tools the ISMS needs, including dedicated security leadership time, and review them each year."
+    evidence_expected: "approved ISMS or security budget; resource plan or headcount decision for security roles; management review minutes covering resource adequacy"
+    maturity: 1
+    owner: "ROLE-CEO"
   - id: "7.2"
     title: "Competence"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "Competence requirements for security roles are not defined. The informal security lead has a general IT background with no security qualification or training, and no one at Acme holds a security or privacy certification. There is no role-specific training such as secure coding."
+    basis: ["P-100", "P-030", "P-011"]
+    gap: "Define the competence needed for each security-relevant role, close gaps through training or hiring, and keep records of qualifications and training."
+    evidence_expected: "competence matrix for security roles; training plans and completion records; certificates or CVs showing qualifications; evaluation of training effectiveness"
+    maturity: 0
+    owner: "ROLE-CTO"
   - id: "7.3"
     title: "Awareness"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "New joiners see a 20-minute security slide deck, and the onboarding checklist links to the 2023 policy. There is no annual refresher, no phishing simulation, and no defined way for staff to report security events."
+    basis: ["P-030", "P-016", "P-035"]
+    gap: "Run regular awareness for all staff and contractors covering the current policy, their role in the ISMS, how to report events and what non-compliance means, and record who has done it."
+    evidence_expected: "awareness programme and materials; attendance or completion records for all staff and contractors; phishing simulation results; policy acknowledgements"
+    maturity: 2
+    owner: ROLE-ITH
   - id: "7.4"
     title: "Communication"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No plan says who communicates about security, to whom and when. In practice the CEO speaks to investors and media and the Head of Compliance to partners and regulators. Customers have no published security contact."
+    basis: ["P-101", "P-083"]
+    gap: "Document a communication plan for the ISMS covering topics, audiences, timing, channels and who speaks, including regulators, partners and customers."
+    evidence_expected: "approved ISMS communication plan; examples of internal and external security communications sent under it; published security contact"
+    maturity: 1
+    owner: "ROLE-CEO"
   - id: "7.5"
     title: "Controlling documents and records"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "Documents on the wiki have page history but no owner, version number, approval step or review date, and anyone can edit most pages. The policy PDF records only its v1.0 approval. Runbooks exist for the platform only."
+    basis: ["P-102", "P-018", "P-016"]
+    gap: "Set up document control for ISMS documents and records: identification, owner, version, approval, review date, access rights and retention."
+    evidence_expected: "document control procedure; master list of ISMS documents with owner, version and review date; sample documents showing approval and change history; records retention rules"
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "8.1"
     title: "Planning and controlling operations"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "Platform operations are planned and controlled: CI/CD with review and tests, runbooks, weekly patching and monthly capacity review. The legacy environment has none of these, with hand-deployed changes and no runbooks. Outsourced services are not monitored."
+    basis: ["P-048", "P-018", "P-059", "P-058", "P-079"]
+    gap: "Plan and control security-relevant processes across both environments and over outsourced services, with criteria and records that show they ran as planned."
+    evidence_expected: "operating procedures for both environments; change records; supplier service reviews; records showing processes ran to defined criteria"
+    maturity: 2
+    owner: "ROLE-CTO"
   - id: "8.2"
     title: "Performing risk assessments"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No risk assessment covering information assets has been carried out. The six security entries in the register were added without scoring."
+    basis: ["P-021", "P-020"]
+    gap: "Carry out a full information security risk assessment across the scope using the approved method, repeat it at set intervals and after significant change, and keep the results."
+    evidence_expected: "completed risk assessment results with dates; risk register showing reassessment after changes; schedule of planned assessments"
+    maturity: 0
+    owner: "ROLE-HOC"
   - id: "8.3"
     title: "Performing risk treatment"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No risk treatment plan exists and the register's security entries have no treatment owners. The two security observations from the 2026 NBFC audit sit with owner 'IT' and no due date, and both remain open."
+    basis: ["P-020", "P-105", "P-023"]
+    gap: "Carry out the approved treatment plan, track each action to completion and keep records of what was done and the resulting residual risk."
+    evidence_expected: "treatment plan progress records; evidence of implemented controls; updated residual risk ratings; closure records for treatment actions"
+    maturity: 0
+    owner: "ROLE-CTO"
   - id: "9.1"
     title: "Measuring and evaluating security performance"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No information security metrics are collected or reported. Monitoring covers platform uptime and error rates only."
+    basis: ["P-103", "P-063", "P-099"]
+    gap: "Decide what to measure (controls, objectives, processes), how and when, who analyses results and who receives them, and keep the results."
+    evidence_expected: "measurement plan or KPI definitions; metric reports over several periods; evidence that results were analysed and presented to management"
+    maturity: 0
+    owner: "ROLE-CTO"
   - id: "9.2"
     title: "Internal audit"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No internal audit or compliance check of information security has been done. The only external check is the NBFC's yearly audit of lending operations, and no independent security review has ever been commissioned apart from the pending pentest."
+    basis: ["P-019", "P-023", "P-024"]
+    gap: "Set up an internal audit programme covering the ISMS and Annex A controls, with independent and competent auditors, planned audits, reports and follow-up."
+    evidence_expected: "approved internal audit programme; audit plans and reports; auditor independence and competence records; follow-up of audit findings"
+    maturity: 0
+    owner: "ROLE-HOC"
   - id: "9.3"
     title: "Management review"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "There is no management review of information security. The board discussed security twice in 2026 without defined inputs; the only recorded decision was to commission this assessment."
+    basis: ["P-104", "P-010"]
+    gap: "Hold planned management reviews with set inputs (audit results, metrics, risks, nonconformities, interested-party changes, improvement ideas) and record decisions and actions."
+    evidence_expected: "management review schedule; agenda showing required inputs; minutes with decisions and actions; follow-up of actions from earlier reviews"
+    maturity: 1
+    owner: "ROLE-CEO"
   - id: "10.1"
     title: "Improving the ISMS over time"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "No process improves information security over time. There are no security metrics, no management review and no root-cause analysis of security issues."
+    basis: ["P-103", "P-104", "P-105"]
+    gap: "Use results from audits, metrics, incidents and reviews to identify and carry out improvements to the ISMS, and record them."
+    evidence_expected: "improvement log or register; evidence that improvements came from audit, review or metric results; management review outputs on improvement"
+    maturity: 0
+    owner: "ROLE-CEO"
   - id: "10.2"
     title: "Handling nonconformities and corrective action"
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    current_state: "The two 2026 NBFC audit observations are logged in the compliance spreadsheet but have no due date and remain open; nothing else tracks security issues to closure or looks for root causes. Platform outages get wiki post-mortems, but a 2025 misdirected customer-data email was never logged."
+    basis: ["P-105", "P-023", "P-081", "P-082"]
+    gap: "Define a process to record nonconformities, fix them, find and remove root causes, check that the fix worked, and keep records, covering security issues across both environments."
+    evidence_expected: "nonconformity and corrective action log with root cause, action, owner, due date and effectiveness check; closed examples with evidence"
+    maturity: 1
+    owner: "ROLE-CTO"

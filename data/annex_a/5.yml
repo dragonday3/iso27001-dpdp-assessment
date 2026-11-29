@@ -12,371 +12,574 @@ theme: organisational
 controls:
   - id: "5.1"
     title: "Security policy set, approved and communicated"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme is building an ISMS for certification (P-015) and needs an approved policy set that directs security across both environments and all staff (P-045, P-002)."
+    current_state: >-
+      A six-page Information Security Policy v1.0 was approved by the CEO in March 2023 and is linked
+      from the onboarding checklist, but it has never been reviewed since. There are no topic-specific
+      policies (access control, incidents, suppliers, cryptography, backup, data protection), and no one
+      checks whether the policy is followed.
+    basis: ["P-016", "P-017", "P-019", "P-102"]
+    gap: >-
+      Review and re-approve the top-level policy, write the missing topic-specific policies, give each
+      an owner, version and review date, and communicate them to staff and contractors with acknowledgement.
+    evidence_expected: "Current approved policy and topic-specific policies with owner, version and review date; approval record; staff acknowledgement records; record of the last scheduled review."
+    maturity: 2
+    owner: ROLE-CEO
+
   - id: "5.2"
     title: "Who is responsible for what in security"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme has 200 staff, 18 contractors and two environments whose security duties must be assigned to named roles (P-002, P-045, P-011)."
+    current_state: >-
+      No security role is formally defined. The IT Head is informally treated as security lead on top of
+      IT support, no one holds a privacy role, there is no security committee, and asset ownership is
+      assumed from whichever team built a system.
+    basis: ["P-011", "P-012", "P-013", "P-027"]
+    gap: >-
+      Define and approve security and privacy roles and responsibilities (including an ISMS lead, asset
+      owners and a data-protection contact), write them into job descriptions, and communicate them.
+    evidence_expected: "Approved roles and responsibilities document or RACI; job descriptions for security and privacy roles; appointment records; ISMS organisation chart."
+    maturity: 1
+    owner: ROLE-CEO
+
   - id: "5.3"
     title: "Separation of conflicting duties"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Engineers and administrators can change production systems holding payment, lending and consumer data, so conflicting duties need separating (P-106, P-117, A-05, A-01)."
+    current_state: >-
+      On the platform a second engineer must approve each pull request, but the six cloud administrators
+      can change production outside the pipeline. In the legacy environment the same two engineers write,
+      deploy and administer everything. Outgoing bank payments need two approvers.
+    basis: ["P-106", "P-117", "P-118", "P-054", "P-048"]
+    gap: >-
+      Identify conflicting duties across both environments, separate development, deployment and
+      administration in the legacy environment, and control or log out-of-pipeline production changes,
+      with compensating review where separation is not possible.
+    evidence_expected: "Documented segregation-of-duties matrix; branch protection settings; sample of production changes showing independent approval; records of review of privileged out-of-pipeline changes."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "5.4"
     title: "Management's security responsibilities"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Management must require staff and contractors to apply Acme's security rules, and the CEO is the ISMS sponsor (P-015, P-002)."
+    current_state: >-
+      The CEO sponsors the ISMS programme, but security has not been a standing board item and there is no
+      management review. Employment and contractor agreements do not refer to security responsibilities or
+      the policy, and nobody checks that the policy is followed.
+    basis: ["P-010", "P-015", "P-029", "P-019", "P-104"]
+    gap: >-
+      Management needs to formally require compliance with security policies from all staff and
+      contractors (in contracts, onboarding and briefings) and show it through regular management
+      attention to security.
+    evidence_expected: "Management communication requiring policy compliance; contract and onboarding templates referencing security duties; board or management minutes covering security."
+    maturity: 1
+    owner: ROLE-CEO
+
   - id: "5.5"
     title: "Liaison with authorities"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme is subject to CERT-In directions and the DPDP regime and deals with regulators through its partners, so it needs defined authority contacts (P-083, P-095, P-096)."
+    current_state: >-
+      The Head of Compliance speaks to the partners and regulators and handles regulatory reporting, but no
+      point of contact has been designated for CERT-In and there is no procedure for contacting any
+      authority about a cyber incident.
+    basis: ["P-083", "P-012", "P-101"]
+    gap: >-
+      Designate and register a CERT-In point of contact, keep a list of relevant authorities (CERT-In,
+      Data Protection Board, police cyber cell) with who contacts them and when, and link it to incident
+      handling.
+    evidence_expected: "Authority contact list with owners; CERT-In point-of-contact submission; procedure for when and how authorities are contacted; record of any contact made."
+    maturity: 1
+    owner: ROLE-HOC
+
   - id: "5.6"
     title: "Liaison with special interest groups"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "A fintech handling payment and identity data with a part-time security lead benefits from security forums and professional groups for current knowledge (P-011, P-100)."
+    current_state: >-
+      Not evidenced in the profile. No membership of security forums is recorded, no one holds a security
+      certification, and advisories are not followed in an organised way.
+    basis: ["P-060", "P-100"]
+    gap: >-
+      Choose and join relevant security and industry groups (for example fintech security forums or
+      advisory mailing lists), assign who participates, and record how the input is used.
+    evidence_expected: "List of memberships and subscriptions with named participants; examples of advisories or forum input acted on."
+    maturity: 0
+    owner: ROLE-ITH
+
   - id: "5.7"
     title: "Threat intelligence"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme runs internet-facing payment and consumer services with an unpatched legacy environment, so it needs information on threats relevant to it (P-006, P-059, A-01)."
+    current_state: >-
+      Acme does not subscribe to vendor or CERT-In advisories in any organised way, and nobody monitors
+      security events on either environment.
+    basis: ["P-060", "P-063"]
+    gap: >-
+      Set up an organised intake of threat information (CERT-In and vendor advisories at minimum), assign
+      someone to assess it, and feed relevant items into patching, monitoring and risk assessment.
+    evidence_expected: "List of threat sources subscribed to; log of advisories reviewed with decisions taken; examples where intelligence led to an action."
+    maturity: 0
+    owner: ROLE-ITH
+
   - id: "5.8"
     title: "Security built into projects"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme continually builds and changes products that process payment, lending and consumer data (P-004, P-005, P-006, P-072)."
+    current_state: >-
+      Platform teams note security requirements informally in tickets and the CTO reviews major platform
+      designs informally. No threat modelling or privacy review is done, and legacy changes get no design
+      review.
+    basis: ["P-072", "P-115", "P-093"]
+    gap: >-
+      Add a defined security step to project and product work in both environments: security and privacy
+      requirements at start, risk or threat review for significant changes, and sign-off before release.
+    evidence_expected: "Project methodology showing security checkpoints; samples of project records with security requirements, threat or privacy assessments and sign-off."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.9"
     title: "Inventory of information and assets"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme holds information and systems across cloud, legacy hosts, laptops and SaaS that must be known and owned to be protected (P-025, A-01 to A-15)."
+    current_state: >-
+      There is no consolidated inventory: cloud resources are tagged by team, legacy hosts sit in one
+      engineer's spreadsheet and laptops in an IT spreadsheet. Information assets are not listed and no
+      owners are formally assigned.
+    basis: ["P-025", "P-027", "P-080"]
+    gap: >-
+      Build one maintained inventory of information and supporting assets across both environments,
+      corporate IT and SaaS, with a named owner for each and a periodic review.
+    evidence_expected: "Consolidated asset inventory with owners and classification; evidence of last review; sample reconciliation against cloud, laptop and SaaS records."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "5.10"
     title: "Acceptable use of information and assets"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "All staff and contractors use company laptops, SaaS tools and customer data, so acceptable-use and handling rules are needed (P-002, P-055, P-091)."
+    current_state: >-
+      The HR handbook has an acceptable-use section, but there are no handling rules for information,
+      staff decide individually what to share and where, and compliance is not checked.
+    basis: ["P-017", "P-026", "P-019"]
+    gap: >-
+      Extend acceptable use into rules for handling information by sensitivity (including SaaS, USB and
+      external sharing), have all staff and contractors acknowledge them, and check adherence.
+    evidence_expected: "Current acceptable-use and information-handling rules; signed acknowledgements from staff and contractors; records of any compliance checks."
+    maturity: 1
+    owner: ROLE-HOP
+
   - id: "5.11"
     title: "Return of assets on exit"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Leavers hold company laptops and access to customer data, so assets must be returned on exit (P-032, A-11)."
+    current_state: >-
+      When someone leaves, HR raises an IT ticket to collect the laptop and disable accounts, but there is
+      no target time and no documented procedure or checklist covering other assets or information.
+    basis: ["P-032", "P-025"]
+    gap: >-
+      Document an exit procedure with a checklist and deadline covering laptops, other equipment and
+      company information held by staff and contractors, and keep completion records.
+    evidence_expected: "Documented leaver procedure; sample of recent leaver tickets showing assets returned and dates; reconciliation against the laptop register."
+    maturity: 2
+    owner: ROLE-HOP
+
   - id: "5.12"
     title: "Information classification"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme handles KYC, borrower, card-related and consumer data of very different sensitivity that needs classifying (P-005, P-047, P-098)."
+    current_state: "No classification scheme is defined and staff decide individually what to share and where."
+    basis: ["P-026"]
+    gap: >-
+      Define and approve a classification scheme based on confidentiality, legal and business needs, and
+      apply it to the information in the asset inventory.
+    evidence_expected: "Approved classification policy; inventory showing assigned classifications; evidence staff were briefed."
+    maturity: 0
+    owner: ROLE-CTO
+
   - id: "5.13"
     title: "Information labelling"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Documents and data of different sensitivity are shared by email and links, so labels are needed to guide handling (P-026, P-107)."
+    current_state: "Documents and data are not labelled."
+    basis: ["P-026"]
+    gap: >-
+      Once a classification scheme exists, define labelling rules for documents, email and data stores
+      and apply them, with tool support where practical.
+    evidence_expected: "Labelling procedure; sample of labelled documents and data stores; office-suite label configuration if used."
+    maturity: 0
+    owner: ROLE-CTO
+
   - id: "5.14"
     title: "Information transfer rules"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme sends merchant reports, customer data and loan data to merchants, partners and SaaS tools by email, links and APIs (P-107, P-091, DF-07 to DF-13)."
+    current_state: >-
+      No rules govern external sharing: staff share by office-suite links and email attachments, settlement
+      reports go to merchants as emailed spreadsheets, and support tickets abroad have no content limits.
+      Partner exchanges with V-04, V-05 and V-06 run over their APIs.
+    basis: ["P-107", "P-091", "P-067", "P-068"]
+    gap: >-
+      Set transfer rules for each channel (email, links, APIs, SaaS), including encryption, recipient
+      checks and what may go into tickets, and agree transfer terms with partners.
+    evidence_expected: "Information transfer policy; partner data-exchange agreements; office-suite external sharing settings; sample of merchant report deliveries."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.15"
     title: "Access control rules"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Access to payment, lending and consumer data across both environments must follow defined rules (P-053, P-052, A-04, A-07)."
+    current_state: >-
+      There is no access control policy and no role-based access matrix. Access is granted on a manager's
+      chat or ticket request. Office suite accounts use SSO with MFA, but the legacy environment has no
+      common access standard.
+    basis: ["P-017", "P-053", "P-052", "P-051"]
+    gap: >-
+      Write and approve access control rules (need-to-know, least privilege, role-based access) covering
+      both environments and SaaS. DPDP safeguards for personal data also call for this.
+    evidence_expected: "Approved access control policy; role-based access matrix; sample access grants showing they follow the rules."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.16"
     title: "Identity lifecycle management"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff, contractors and service identities exist across SSO, SaaS, VPN and legacy systems and must be managed through their lifecycle (P-051, P-052, P-110)."
+    current_state: >-
+      The office suite provides SSO identities with MFA and most SaaS tools use it, but some SaaS tools are
+      not connected. Legacy systems use local accounts, some shared, created by the legacy engineers.
+      Leaver accounts are disabled without a target time and some contractor SaaS accounts stayed active
+      for weeks.
+    basis: ["P-051", "P-052", "P-032", "P-080", "P-110"]
+    gap: >-
+      Manage all identities from one lifecycle process (joiner, mover, leaver) covering SSO, SaaS, VPN and
+      legacy systems, remove shared accounts or assign them owners, and disable leavers within a set time.
+    evidence_expected: "Identity management procedure; SSO user list reconciled with HR records; list of shared or service accounts with owners; leaver tickets showing disable times."
+    maturity: 2
+    owner: ROLE-ITH
+
   - id: "5.17"
     title: "Handling of authentication secrets"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Passwords, MFA and root credentials protect access to production and SaaS systems (P-051, P-054, P-110)."
+    current_state: >-
+      A 2022 password guideline exists and MFA is enforced for office suite accounts. The cloud root
+      credentials are in a password vault shared by the CTO and IT Head. The legacy VPN uses
+      username and password only, and some legacy accounts are shared.
+    basis: ["P-017", "P-051", "P-054", "P-110", "P-052"]
+    gap: >-
+      Update the password and authentication rules, enforce MFA on the VPN and legacy access, end shared
+      accounts, and define how secrets are issued, stored and rotated in both environments.
+    evidence_expected: "Current authentication policy; MFA configuration on SSO and VPN; password manager usage and access list; records of credential issue and rotation."
+    maturity: 2
+    owner: ROLE-ITH
+
   - id: "5.18"
     title: "Granting, reviewing and removing access rights"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff and contractors hold access to borrower, payment and consumer data and to all source code, which must be granted, reviewed and removed in a controlled way (P-053, P-076, P-023)."
+    current_state: >-
+      Access is granted on request in chat or tickets with no periodic review on either environment.
+      Legacy database and service account privileges are never reviewed, every engineer can read every
+      repository, and three former contractors kept SaaS access for weeks. The NBFC's 2026 finding on
+      missing access reviews is still open.
+    basis: ["P-053", "P-032", "P-075", "P-076", "P-023", "P-105"]
+    gap: >-
+      Introduce approved access requests, periodic access reviews (starting with borrower data and
+      privileged access) and timely removal for leavers and movers across both environments.
+    evidence_expected: "Access request and approval records; last two access review records with sign-off; leaver removal records with dates; closure evidence for the NBFC observation."
+    maturity: 1
+    owner: ROLE-ITH
+
   - id: "5.19"
     title: "Managing security risk from suppliers"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme depends on critical suppliers for cloud, payments, lending, KYC and support data (V-01, V-04, V-05, V-06, V-09)."
+    current_state: >-
+      Procurement onboards suppliers with a commercial checklist only. The one security check recorded is
+      engineering looking at the cloud provider's certifications in 2022. No list of critical suppliers
+      exists and teams sign up for SaaS tools without IT knowing.
+    basis: ["P-077", "P-079", "P-080"]
+    gap: >-
+      Define a supplier security process: classify suppliers by criticality, carry out security due
+      diligence before onboarding, and keep a supplier register with owners.
+    evidence_expected: "Supplier security policy or procedure; supplier register with criticality; completed due-diligence questionnaires or assurance reports for critical suppliers."
+    maturity: 1
+    owner: ROLE-CFO
+
   - id: "5.20"
     title: "Security terms in supplier agreements"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Suppliers such as the ticketing, analytics, SMS and KYC services process Acme's personal data and need security terms in their contracts (P-091, V-06, V-09, V-11)."
+    current_state: >-
+      Supplier contracts carry standard confidentiality clauses. Only the cloud, payment-partner and NBFC
+      contracts have security or data-protection terms, all on the other party's paper, and no contract
+      gives Acme audit rights. The Rewards development contract had no security clause.
+    basis: ["P-078", "P-074"]
+    gap: >-
+      Set Acme's own security and data-protection clauses (including processor duties, breach notice,
+      audit rights and data location) and put them into contracts with suppliers that handle Acme data.
+      DPDP processor-contract duties also apply.
+    evidence_expected: "Standard supplier security schedule or data processing agreement; sample of signed contracts with critical suppliers showing the terms."
+    maturity: 2
+    owner: ROLE-CFO
+
   - id: "5.21"
     title: "ICT supply chain security"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme's products depend on third-party software and an agency-built application, so ICT supply chain risk applies (P-074, P-048, P-108)."
+    current_state: >-
+      The platform pipeline scans dependencies, but nothing similar exists for the legacy environment.
+      Acme Rewards was accepted from the agency without security testing, and open-source licences are not
+      reviewed. No security due diligence is done on ICT suppliers.
+    basis: ["P-048", "P-060", "P-074", "P-108", "P-077"]
+    gap: >-
+      Define supply chain security requirements for software and ICT services in both environments
+      (component scanning, acceptance testing of delivered software, supplier assurance) and apply them.
+    evidence_expected: "ICT supply chain requirements; dependency scan reports for both environments; acceptance test records for delivered software; supplier assurance evidence."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.22"
     title: "Monitoring and reviewing supplier services"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Critical suppliers hold all production data and payment and borrower data, so their services need ongoing review (V-01, V-04, V-05, P-079)."
+    current_state: "No one monitors suppliers' security or reviews supplier services on a schedule, and no contract gives Acme audit rights."
+    basis: ["P-079", "P-078"]
+    gap: >-
+      Review critical suppliers on a schedule (assurance reports, incidents, service changes) and record
+      the outcome and any follow-up.
+    evidence_expected: "Supplier review schedule; completed review records for critical suppliers; evidence of follow-up on issues found."
+    maturity: 0
+    owner: ROLE-CFO
+
   - id: "5.23"
     title: "Security of cloud service use"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "All production runs on a public cloud provider and staff use many SaaS tools (P-039, P-045, P-080, V-01)."
+    current_state: >-
+      Cloud use has no documented policy. Teams buy SaaS tools with a company card and connect them to SSO
+      only when they remember, and IT found 14 unknown SaaS tools in 2026. The cloud provider's
+      certifications were looked at once in 2022.
+    basis: ["P-080", "P-077", "P-051", "P-054"]
+    gap: >-
+      Write a cloud and SaaS use policy covering approval, shared-responsibility duties, SSO, data location
+      and exit, and keep a register of approved cloud services.
+    evidence_expected: "Cloud service policy; register of approved cloud and SaaS services; shared-responsibility matrix for the cloud provider; approval records for new SaaS tools."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.24"
     title: "Preparing to handle incidents"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme processes data of about 1.3 million consumers and 85,000 borrowers and must be ready to handle and report incidents (P-006, P-005, P-083)."
+    current_state: >-
+      There is no incident management policy, plan or playbook. Platform outages are handled by on-call
+      engineers, but security incidents would simply be escalated to the IT Head and CTO. The NBFC's 2026
+      audit flagged the missing incident response plan.
+    basis: ["P-081", "P-023", "P-083", "P-035"]
+    gap: >-
+      Write and approve an incident management plan with roles, severity levels, escalation and contacts,
+      including CERT-In 6-hour reporting and DPDP breach notice, and train the people involved.
+    evidence_expected: "Approved incident management policy and plan; roles and contact list; training or tabletop exercise records."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.25"
     title: "Triaging security events"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Security events from staff, monitoring and customers need to be assessed to decide whether they are incidents (P-035, P-063)."
+    current_state: >-
+      Staff report events by messaging the IT Head on chat; there are no criteria for deciding what is an
+      incident. Nobody monitors security events, and a 2025 misdirected customer list was not logged as an
+      incident.
+    basis: ["P-035", "P-063", "P-081", "P-082"]
+    gap: >-
+      Define a reporting route and criteria for assessing and classifying events as incidents, and record
+      every assessment.
+    evidence_expected: "Event reporting and triage procedure with classification criteria; event log showing assessments and decisions."
+    maturity: 1
+    owner: ROLE-ITH
+
   - id: "5.26"
     title: "Handling security incidents"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Incidents affecting payment, lending or consumer data must be contained, resolved and reported where required (P-082, P-083)."
+    current_state: "Security incidents have no defined handling. Platform outages are handled by the on-call engineer as an operations matter, not through incident management. The one known data incident, a customer list emailed to the wrong merchant in 2025, was handled by asking the recipient to delete it and was neither logged nor reported outside Acme."
+    basis: ["P-081", "P-082", "P-083"]
+    gap: >-
+      Handle incidents to a documented response procedure (containment, recovery, communication,
+      regulatory notice to CERT-In and under DPDP) and keep incident records.
+    evidence_expected: "Incident response procedure or playbooks; incident register; records for sampled incidents including notifications made."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.27"
     title: "Lessons learned from incidents"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme needs to learn from incidents and audit findings to reduce repeat events (P-081, P-105)."
+    current_state: "No lessons are drawn from security incidents: the 2025 misdirected customer list led to no recorded review. Platform outages get an operational post-mortem in the wiki, but security events and the legacy environment have no equivalent, and no process tracks security issues to closure or looks for root cause."
+    basis: ["P-081", "P-082", "P-105"]
+    gap: >-
+      Extend post-incident review to security incidents and the legacy environment, and track the
+      resulting actions to closure.
+    evidence_expected: "Post-incident review records for security incidents; action tracker showing closure; examples of controls changed as a result."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.28"
     title: "Collecting evidence"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Incidents may lead to legal, regulatory or disciplinary action that needs preserved evidence (P-084, P-083)."
+    current_state: "There is no procedure for collecting and preserving evidence after an incident."
+    basis: ["P-084", "P-062"]
+    gap: >-
+      Define how evidence is identified, collected, preserved and handed over (including chain of
+      custody and log retention), and assign who does it.
+    evidence_expected: "Evidence handling procedure; chain-of-custody form; log retention settings that support investigation."
+    maturity: 0
+    owner: ROLE-CTO
+
   - id: "5.29"
     title: "Keeping security in place during disruption"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme's payment and lending services must keep their security controls during an outage or crisis (P-004, P-005, P-065)."
+    current_state: "There is no business continuity or ICT continuity plan, so nothing defines how security is maintained during disruption."
+    basis: ["P-065", "P-064"]
+    gap: >-
+      Plan how security controls are maintained or restored during disruption, as part of a continuity
+      plan, and test it.
+    evidence_expected: "Continuity plan with security requirements during disruption; test or exercise records."
+    maturity: 0
+    owner: ROLE-CTO
+
   - id: "5.30"
     title: "Keeping ICT services ready to support continuity"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Merchants and borrowers depend on Acme's services being available, and both environments run at one cloud region (P-004, P-065)."
+    current_state: >-
+      Platform services run across several availability zones and databases have daily snapshots. Legacy
+      VMs are single instances in one zone. There is no DR site, no continuity plan, and no backup has ever
+      been test-restored.
+    basis: ["P-065", "P-064", "P-058"]
+    gap: >-
+      Set recovery objectives from a business impact analysis, build and document ICT continuity
+      arrangements for both environments, and test recovery.
+    evidence_expected: "Business impact analysis with recovery objectives; ICT continuity and DR plan; recovery and restore test reports."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "5.31"
     title: "Identifying legal, regulatory and contractual requirements"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme is bound by data-protection, CERT-In and IT Act requirements and by partner contracts passing down RBI rules (P-095, P-096, P-097)."
+    current_state: >-
+      The compliance team tracks RBI circulars and lending-partner obligations in a register, but there is
+      no register of IT, cyber-security or data-protection legal requirements, and Acme has not checked its
+      practices against what its partners pass down.
+    basis: ["P-022", "P-097", "P-012"]
+    gap: >-
+      Extend the register to IT, cyber-security, data-protection and contractual security requirements
+      (DPDP, CERT-In, IT Act and partner contracts), with owners and a periodic review.
+    evidence_expected: "Legal and contractual requirements register with owners and review dates; compliance assessment against partner security requirements."
+    maturity: 1
+    owner: ROLE-HOC
+
   - id: "5.32"
     title: "Respecting intellectual property and software licences"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme uses commercial software and open-source dependencies and develops its own code (P-108, P-029)."
+    current_state: >-
+      Finance tracks commercial software licences for renewal and employment contracts include IP
+      assignment, but open-source licences of code dependencies are not reviewed.
+    basis: ["P-108", "P-029"]
+    gap: >-
+      Define rules for software licence compliance, including open-source licence review in both
+      environments, and keep records.
+    evidence_expected: "IP and licensing procedure; commercial licence register; open-source licence scan or review records."
+    maturity: 2
+    owner: ROLE-CFO
+
   - id: "5.33"
     title: "Protecting records"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme keeps financial, contractual, KYC and compliance records that must be protected and retained correctly (P-109, A-15)."
+    current_state: >-
+      Financial records are kept in an accounting SaaS for the period finance believes tax law requires, and
+      contracts sit in a shared folder. There is no retention schedule for other records, and wiki
+      documents have no owner, version or approval step.
+    basis: ["P-109", "P-102", "P-088"]
+    gap: >-
+      Create a records retention schedule for all record types, with storage, access protection and
+      disposal rules, and assign owners.
+    evidence_expected: "Records retention schedule; access settings on record stores; disposal records."
+    maturity: 2
+    owner: ROLE-CFO
+
   - id: "5.34"
     title: "Privacy and protection of personal data"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme processes personal data of about 1.3 million consumers, 85,000 borrowers and merchants' customers and is a Data Fiduciary for much of it (P-006, P-005, P-091)."
+    current_state: >-
+      A website privacy policy exists but dates from 2023 and lacks a contact, rights or purposes. Nobody
+      has a privacy role, retention is undefined, data-rights requests are handled case by case or not
+      tracked, and no privacy review has been done. Support tickets with personal data are held outside
+      India.
+    basis: ["P-085", "P-086", "P-088", "P-089", "P-091", "P-093", "P-012", "P-098"]
+    gap: >-
+      Appoint a privacy owner, keep a personal data inventory with purposes and retention, update notices
+      and consent, handle data-rights requests through a tracked process, and run privacy impact reviews,
+      to prepare for DPDP duties from May 2027.
+    evidence_expected: "Privacy policy and current notices; personal data inventory; retention schedule; data-rights request log; privacy impact assessments; consent records."
+    maturity: 2
+    owner: ROLE-HOC
+
   - id: "5.35"
     title: "Periodic independent review of security"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme needs independent assurance that its security approach works, and investors require certification (P-008, P-024)."
+    current_state: >-
+      Acme has never commissioned an independent review of its information security. The partner NBFC
+      audits lending operations yearly, and in November 2026 the CTO authorised a one-off penetration test
+      of the legacy environment, with results pending.
+    basis: ["P-024", "P-023", "P-116"]
+    gap: >-
+      Plan independent reviews of the ISMS and its controls at set intervals and on major change, covering
+      both environments, and act on the results.
+    evidence_expected: "Independent review plan; reports of completed reviews; management response and action tracking."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.36"
     title: "Compliance with security policies and standards"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme has security rules that staff and systems must follow, and partners pass down security requirements (P-016, P-097)."
+    current_state: >-
+      Nobody checks whether staff follow the security policy and no internal compliance check has been
+      done. The IT Head's 2026 spot check of leaver accounts was a one-off.
+    basis: ["P-019", "P-032", "P-097", "P-105"]
+    gap: >-
+      Set up regular checks of compliance with security policies and technical standards in both
+      environments, with results reported and non-compliance corrected.
+    evidence_expected: "Compliance check plan; completed compliance review records; corrective action log."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "5.37"
     title: "Written operating procedures for IT activities"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Both environments and corporate IT are run by small teams whose operating knowledge must be written down (P-018, P-045)."
+    current_state: >-
+      Engineering keeps platform runbooks in the wiki for deployments, on-call and database failover. The
+      legacy environment has no runbooks and relies on two long-serving engineers. Wiki pages have no owner,
+      version or approval.
+    basis: ["P-018", "P-102"]
+    gap: >-
+      Write runbooks for the legacy environment and corporate IT, and put all operating procedures under
+      document control with owners and review dates.
+    evidence_expected: "Operating procedures for both environments with owner and review date; sample of procedures checked against practice."
+    maturity: 2
+    owner: ROLE-CTO

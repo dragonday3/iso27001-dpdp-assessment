@@ -12,81 +12,121 @@ theme: people
 controls:
   - id: "6.1"
     title: "Pre-employment screening"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme hires 200 employees and 18 long-term contractors who reach payment, lending and consumer data, so people entering the ISMS scope must be vetted (P-002, P-028)."
+    current_state: >-
+      Every employee is background-checked before joining by a screening vendor (V-07), covering
+      identity, address, education and previous employment. Contractors are not screened by Acme, and
+      their contracts do not oblige the staffing agency to screen them either.
+    basis: ["P-002", "P-028"]
+    gap: >-
+      Screening does not reach the 18 contractors and there is no written screening standard scaled to
+      role sensitivity. Contractor agreements need a screening clause with proof supplied, under a
+      documented procedure applied to every joiner.
+    evidence_expected: "Written screening procedure; V-07 screening reports for a sample of 10 recent joiners; screening confirmations from staffing agencies for a sample of contractors; the contractor agreement template."
+    maturity: 2
+    owner: "ROLE-HOP"
   - id: "6.2"
     title: "Security terms of employment"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "All employees and contractors are in scope and handle personal and financial data, so their contracts must set out security duties (P-002, P-029)."
+    current_state: >-
+      Employment contracts carry confidentiality and IP-assignment clauses, and contractor agreements
+      carry a confidentiality clause. Neither mentions information security responsibilities or the
+      2023 security policy.
+    basis: ["P-029", "P-016"]
+    gap: >-
+      Contracts and contractor agreements say nothing about security duties or policy compliance.
+      Templates need a clause tying staff and contractors to the security policy and stating their
+      responsibilities, signed by everyone in scope.
+    evidence_expected: "Current employment and contractor agreement templates; signed contracts for a sample of 10 employees and 5 contractors showing the security clause; signed acknowledgements of the security policy."
+    maturity: 1
+    owner: "ROLE-HOP"
   - id: "6.3"
     title: "Security awareness and training"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff and contractors across support, engineering and finance handle consumer, borrower and payment data, so they need security awareness and role training (P-002, P-030)."
+    current_state: >-
+      New joiners see a 20-minute security slide deck at onboarding, and the onboarding checklist links
+      to the security policy. There is no annual refresher, no phishing simulation and no role-specific
+      training, and the informal security lead has no formal security training.
+    basis: ["P-030", "P-016", "P-100"]
+    gap: >-
+      Awareness stops at onboarding. An approved programme with annual refreshers for all staff and
+      contractors, role-based modules (secure coding, privacy for support) and completion tracking is
+      needed.
+    evidence_expected: "Awareness programme and training plan; current onboarding deck; completion records for the last 12 months covering employees and contractors; phishing simulation results; role-based training records for developers and support agents."
+    maturity: 2
+    owner: "ROLE-ITH"
   - id: "6.4"
     title: "Disciplinary process for security breaches"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff can breach security rules (as with the 2025 misdirected customer list), so a known disciplinary route for security breaches is needed (P-031, P-082)."
+    current_state: >-
+      The HR handbook has a general disciplinary procedure for misconduct, but it does not name
+      information security breaches. The 2025 misdirected customer list was handled informally and not
+      logged.
+    basis: ["P-031", "P-082"]
+    gap: >-
+      The disciplinary procedure does not cover security breaches explicitly or say how severity is
+      judged. It needs a security breach clause, communication to staff and contractors, and a link to
+      incident handling.
+    evidence_expected: "HR handbook disciplinary section with security breach provisions; evidence it has been communicated to staff and contractors; records of any disciplinary cases arising from security incidents."
+    maturity: 1
+    owner: "ROLE-HOP"
   - id: "6.5"
     title: "Duties continuing after leaving or changing role"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Leavers and movers keep knowledge of customer, merchant and borrower data, so their continuing duties must be defined and communicated (P-002, P-033)."
+    current_state: >-
+      Employment contracts keep confidentiality obligations in force after employment ends. Leavers are
+      not reminded of this at exit, where the process is only an HR ticket to IT for accounts and laptop
+      return. Nothing in the profile covers people changing role.
+    basis: ["P-029", "P-032", "P-033"]
+    gap: >-
+      Continuing duties sit only in the contract and are never communicated. The exit and role-change
+      process needs a step that reminds the person of surviving obligations and records it, for
+      contractors as well as employees.
+    evidence_expected: "Offboarding and role-change checklists including the reminder step; signed exit acknowledgements for a sample of 10 recent leavers incl. contractors; contract clauses on surviving obligations."
+    maturity: 1
+    owner: "ROLE-HOP"
   - id: "6.6"
     title: "Confidentiality agreements"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Employees, contractors and suppliers all access Acme information, so confidentiality agreements are needed for each of them (P-029, P-078)."
+    current_state: "Employment contracts and contractor agreements contain confidentiality clauses, and supplier contracts carry standard confidentiality terms. The terms are generic and are not based on any classification of what needs protecting."
+    basis: ["P-029", "P-078", "P-026"]
+    gap: "There are no defined confidentiality requirements and no evidence that the agreements are reviewed. Acme needs to set what its agreements must cover, review templates on a schedule, and keep a record that everyone in scope has signed."
+    evidence_expected: "Defined confidentiality requirements; NDA and contract templates with review history; signed agreements for a sample of employees, contractors and suppliers (e.g. V-09, V-11)."
+    maturity: 2
+    owner: "ROLE-HOC"
   - id: "6.7"
     title: "Remote working security"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff work hybrid and reach SaaS tools, platform consoles and the legacy environment from home, so remote working must be secured (P-003, P-034)."
+    current_state: >-
+      There is no remote-working policy. Staff use company laptops on home networks; SaaS tools and
+      platform consoles are reached over the internet with SSO and MFA, while legacy access goes through
+      a VPN with password only. About 40% of laptops have no enforced encryption or screen lock.
+    basis: ["P-003", "P-034", "P-051", "P-055", "P-110"]
+    gap: >-
+      No rules for remote work exist and the protections in place are uneven. A remote-working policy
+      is needed (home network, device and screen rules), plus MFA on the legacy VPN and managed laptops
+      for every remote worker.
+    evidence_expected: "Approved remote-working policy and staff acknowledgements; VPN configuration showing MFA; MDM enrolment report covering all laptops; SSO MFA enforcement settings."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "6.8"
     title: "Reporting security events"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Every staff member may spot security events affecting customer data, and timely CERT-In reporting depends on events being raised quickly (P-035, P-083)."
+    current_state: >-
+      There is no defined channel for reporting security events or weaknesses; people message the IT
+      Head on chat. The 2025 misdirected customer list was never logged as an incident.
+    basis: ["P-035", "P-081", "P-082"]
+    gap: >-
+      Reporting depends on one person and leaves no record. A defined reporting channel known to all
+      staff and contractors, with every report logged and triaged, is needed.
+    evidence_expected: "Documented reporting procedure and channel; awareness material telling staff how to report; log of reported events for the last 6 months with triage outcomes."
+    maturity: 1
+    owner: "ROLE-ITH"

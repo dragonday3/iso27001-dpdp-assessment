@@ -151,7 +151,7 @@ finding (F-NN).</p>
   <tr><td class="id">{{ x.id }}</td><td>{{ x.title }}</td>
       <td>{% if x.applicable is sameas true %}Yes{% elif x.applicable is sameas false %}No{% else %}<span class="muted">—</span>{% endif %}</td>
       <td>{{ x.justification or "" }}</td>
-      <td>{% if x.shortfall is not none %}{{ "Yes" if x.shortfall <= 0 else "Partly / no" }}{% endif %}</td></tr>
+      <td>{{ x.implemented or "" }}</td></tr>
   {% endfor %}
 </table>
 

@@ -10,8 +10,17 @@ import validate  # noqa: E402
 BASE = core.enrich(core.load())
 
 
+FIELDS = ["applicable", "justification", "current_state", "basis", "gap", "evidence_expected", "maturity", "owner",
+          "target", "target_reason"]
+
+
 def fresh():
-    return copy.deepcopy(BASE)
+    """Copy of the repo data with every control and clause unassessed, so tests don't depend on the scores."""
+    d = copy.deepcopy(BASE)
+    for item in d["controls"] + d["clauses"]:
+        for f in FIELDS:
+            item.pop(f, None)
+    return core.enrich(d)
 
 
 def errors(d, skeleton=True):
@@ -28,8 +37,8 @@ def assess(c, maturity, **kw):
              gap="y", evidence_expected="z", maturity=maturity, owner="ROLE-CTO", **kw)
 
 
-def test_repo_data_is_valid_in_skeleton_mode():
-    assert validate.validate(BASE, skeleton=True) == []
+def test_repo_data_is_valid_in_strict_mode():
+    assert validate.validate(copy.deepcopy(BASE), skeleton=False) == []
 
 
 def test_severity_rules():
@@ -163,6 +172,6 @@ def test_pentest_snapshot_needs_commit_once_findings_exist():
 def test_readme_counts_block_must_match():
     text = (core.ROOT / "README.md").read_text(encoding="utf-8")
     assert core.readme_counts_block(text).replace("\r\n", "\n") == core.counts_markdown(core.counts(BASE))
-    d = fresh()
-    d["risks"] = [{}]                     # changes a count
+    d = copy.deepcopy(BASE)               # unmodified data, so only the risk count differs
+    d["risks"] = [{}]
     assert any(e.startswith("README.md") for e in validate.validate(core.enrich(d), True))

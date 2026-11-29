@@ -12,141 +12,212 @@ theme: physical
 controls:
   - id: "7.1"
     title: "Defined physical boundaries around facilities"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "The Bengaluru office floor is in scope and holds the network room, the HR/finance NAS (A-12, A-13) and staff laptops; only the cloud data centres are excluded (P-001, P-036, P-038, P-039)."
+    current_state: >-
+      The office is one leased floor in a multi-tenant building. Building management guards the lobby
+      with security staff, CCTV and badge turnstiles, and Acme's floor is entered by badge. Inside, the
+      network room is a separate locked room.
+    basis: ["P-001", "P-036", "P-037", "P-038"]
+    gap: >-
+      The layers exist physically but are not documented as defined perimeters or zones, and Acme has
+      no record of what the landlord provides. A documented perimeter and zone definition (building,
+      floor, network room) with the landlord's responsibilities is needed.
+    evidence_expected: "Floor plan marking the perimeter and secure zones; lease or building-services terms describing landlord security; walkthrough of the floor entry points and network room."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.2"
     title: "Physical entry controls"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Entry to the office floor and network room must be restricted because both give physical reach to the NAS, network gear and laptops (A-11, A-12, A-13; P-037, P-038)."
+    current_state: >-
+      The building runs badge turnstiles in the lobby, and Acme's floor is entered by badge. Visitors
+      sign a paper register and get a visitor badge but walk unescorted once inside. The network room key
+      is held by the admin team and no record is kept of who enters it.
+    basis: ["P-036", "P-037", "P-038"]
+    gap: >-
+      Visitors are not escorted and network room entry is not logged or authorised. A documented entry
+      procedure is needed with visitor escort, an access log or badge reader on the network room, and a
+      periodic review of who holds badges and keys.
+    evidence_expected: "Visitor register for the last month; list of active floor badges reconciled to current staff and contractors; network room access log; key issue register."
+    maturity: 2
+    owner: "ROLE-ITH"
   - id: "7.3"
     title: "Protecting offices and rooms"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "The network room holds the office firewall and the NAS with employee and finance records, so it needs physical protection (A-12, A-13; P-038)."
+    current_state: >-
+      The floor is badge-controlled and the network room is kept locked with a key held by the admin
+      team. There is no access log and no camera on the room, and visitors on the floor are not escorted.
+    basis: ["P-037", "P-038"]
+    gap: >-
+      Protection of the network room rests on one key with no control over its use. Acme needs a
+      documented requirement for securing the room, with controlled keys or badge access and a record of
+      entries.
+    evidence_expected: "Walkthrough of the network room lock; key control register; network room access records; written standard for securing rooms holding sensitive equipment."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.4"
     title: "Watching premises for unauthorised entry"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Unauthorised entry to the office floor or network room would expose the NAS, network gear and laptops, so the premises need monitoring (A-12, A-13; P-036, P-038)."
+    current_state: >-
+      The landlord operates CCTV and guards in the building lobby. Acme itself has no monitoring of its
+      floor that the profile records, and no camera covers the network room.
+    basis: ["P-036", "P-038"]
+    gap: >-
+      Acme has no monitoring of its own floor or network room and no arrangement to obtain the
+      landlord's footage. Monitoring of the network room (CCTV or alarmed badge access) and an agreed
+      process for retrieving building footage are needed.
+    evidence_expected: "CCTV or intrusion alarm coverage map for the floor and network room; footage retention settings; written arrangement with building management for footage access; alarm test records."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.5"
     title: "Physical and environmental hazards"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Fire, overheating or power events in the office could destroy the network room equipment and the NAS (A-12, A-13; P-038, P-040)."
+    current_state: >-
+      The building provides fire detection and suppression. The network room has a UPS but no cooling
+      monitoring, and no assessment of physical or environmental threats to the office has been done.
+    basis: ["P-040", "P-021"]
+    gap: >-
+      Acme relies on the landlord's fire systems and has done nothing of its own to identify or monitor
+      hazards. It needs an assessment of hazards to the network room and office, and controls such as
+      temperature and water monitoring based on it.
+    evidence_expected: "Physical and environmental threat assessment for the office; landlord fire system inspection certificates; network room temperature monitoring and alert records."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.6"
     title: "Rules for work inside secure areas"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "The network room is the one secure area in scope and holds the firewall and HR/finance NAS (A-12, A-13; P-038)."
+    current_state: >-
+      No rules exist for working in the network room. Entry relies on a key held by the admin team with
+      no log, and visitors on the floor are not escorted.
+    basis: ["P-038", "P-037"]
+    gap: >-
+      There are no rules at all for the secure area. Written rules for the network room are needed
+      (who may enter, supervision of contractors and visitors, no unattended third parties, no
+      photography), made known to those with access.
+    evidence_expected: "Written network room rules; list of people authorised to enter; records of supervised third-party visits; staff acknowledgement of the rules."
+    maturity: 0
+    owner: "ROLE-ITH"
   - id: "7.7"
     title: "Clear desk and clear screen"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff in the shared office and at home work with customer, merchant and HR data on paper and screen (P-003, P-041)."
+    current_state: >-
+      There is no clear-desk or clear-screen rule. Screens auto-lock only on the roughly 60% of laptops
+      enrolled in MDM.
+    basis: ["P-041", "P-055"]
+    gap: >-
+      No rule exists and screen locking covers only part of the laptop fleet. A clear-desk and
+      clear-screen rule communicated to all staff, screen lock enforced on every laptop, and periodic
+      checks are needed.
+    evidence_expected: "Approved clear-desk and clear-screen rule; MDM report showing screen-lock policy on all laptops; results of office walk-round checks."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.8"
     title: "Siting and protecting equipment"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "The office firewall, switches, Wi-Fi controller and NAS are on Acme's floor and must be sited and protected (A-12, A-13; P-038)."
+    current_state: >-
+      Network equipment and the NAS sit in a dedicated locked network room with a UPS. The room has no
+      cooling monitoring and no camera, and failed NAS disks are left in a drawer there.
+    basis: ["P-038", "P-040", "P-043", "P-044"]
+    gap: >-
+      Siting was set by the fit-out contractor and protection against heat and tampering is not
+      monitored. A documented siting and protection standard for office equipment, with environmental
+      monitoring, is needed.
+    evidence_expected: "Network room walkthrough; environmental monitoring records; equipment siting standard; photo or inventory of what is stored in the room."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.9"
     title: "Protecting equipment used away from the office"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "About 220 company laptops (A-11) are used at home on hybrid working days and carry personal and company data (P-003, P-034, P-055)."
+    current_state: >-
+      Laptops travel between office and home. Disk encryption and screen lock are enforced only on the
+      roughly 60% enrolled in MDM; the rest have neither, and USB storage is unrestricted. No rules cover
+      handling of equipment off-site.
+    basis: ["P-003", "P-034", "P-042", "P-055"]
+    gap: >-
+      About 40% of laptops leaving the office are unprotected and there are no rules for equipment
+      off-site. All laptops need MDM enrolment with encryption, plus written rules for off-site use and
+      loss reporting.
+    evidence_expected: "MDM enrolment and encryption compliance report for all laptops; laptop register reconciled to MDM; off-site equipment rules; lost or stolen device records."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.10"
     title: "Storage media handling"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Removable media and the NAS disks can carry employee and finance records out of the office (A-13; P-042, P-043)."
+    current_state: >-
+      USB storage is not restricted on laptops and the NAS has no encryption at rest. Failed NAS disks
+      are kept in a drawer in the network room, and there is no classification to guide media handling.
+    basis: ["P-042", "P-043", "P-026"]
+    gap: >-
+      No media handling rules exist. Acme needs a procedure for removable and retired media
+      (restriction or encryption of USB storage, secure storage and disposal of failed disks) applied
+      to all laptops and the NAS.
+    evidence_expected: "Media handling procedure; device control settings on laptops; inventory of stored or retired disks; disposal records for failed NAS disks."
+    maturity: 1
+    owner: "ROLE-ITH"
   - id: "7.11"
     title: "Power and other utilities for equipment"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "The office network, Wi-Fi and NAS depend on power, cooling and the internet link to serve staff (A-12, A-13; P-040, P-113)."
+    current_state: >-
+      A UPS gives about 30 minutes of power to the network room and is maintained under an annual
+      contract. There is no cooling monitoring, and the office relies on a single internet link from one
+      ISP.
+    basis: ["P-040", "P-113"]
+    gap: >-
+      Only power is covered; cooling is unmonitored and the internet link has no redundancy or agreed
+      requirements. Acme needs defined utility requirements for the network room, cooling monitoring, and
+      a decision on link resilience.
+    evidence_expected: "UPS maintenance contract and last service report; UPS load and runtime test; network room temperature records; ISP contract terms."
+    maturity: 2
+    owner: "ROLE-ITH"
   - id: "7.12"
     title: "Protecting network and power cables"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Office cabling carries traffic to the firewall, switches and NAS in the network room (A-12; P-038, P-044)."
+    current_state: "Not evidenced in the profile. Office cabling and the network room were installed by the building fit-out contractor, and no protection, labelling or inspection of cabling by Acme is recorded."
+    basis: ["P-044"]
+    gap: >-
+      Acme has no view of how its cabling is routed or protected. It needs cabling documentation, a
+      check that cables and patch points are protected from tampering and damage, and inclusion in
+      maintenance.
+    evidence_expected: "Cabling diagram or as-built drawings from fit-out; walkthrough of cable routes and patch panels; inspection record."
+    maturity: 0
+    owner: "ROLE-ITH"
   - id: "7.13"
     title: "Keeping equipment properly maintained"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "The office firewall, switches, UPS and NAS need maintenance to keep the office network and HR/finance files available (A-12, A-13; P-040, P-044)."
+    current_state: >-
+      The UPS is maintained under an annual contract. Other network equipment is maintained by the IT
+      team only when something fails, with no planned schedule.
+    basis: ["P-040", "P-044"]
+    gap: >-
+      Planned maintenance exists only for the UPS. A maintenance schedule for all office equipment
+      (firewall, switches, NAS), with records of the work done, is needed.
+    evidence_expected: "Maintenance schedule for office equipment; UPS service reports; maintenance and repair log for network equipment and the NAS over the last 12 months."
+    maturity: 2
+    owner: "ROLE-ITH"
   - id: "7.14"
     title: "Wiping or destroying equipment before disposal or reuse"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Retired laptops and failed NAS disks can hold personal and finance data (A-11, A-13; P-043)."
+    current_state: >-
+      IT wipes old laptops with a factory reset before resale or recycling, and no certificate of
+      destruction is kept. Failed NAS disks are kept in a drawer rather than wiped or destroyed.
+    basis: ["P-043", "P-042"]
+    gap: >-
+      The wipe method is unverified, there are no records, and NAS disks are not handled at all. A
+      documented disposal procedure with a verified wipe or destruction method and records per asset is
+      needed.
+    evidence_expected: "Disposal and reuse procedure; wipe or destruction records for laptops retired in the last 12 months; certificates from a disposal vendor; status of the retained NAS disks."
+    maturity: 1
+    owner: "ROLE-ITH"

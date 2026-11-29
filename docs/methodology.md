@@ -125,3 +125,37 @@ Each obligation records the section and/or rule number, the official source URL,
 | Date | Change | Reason |
 |---|---|---|
 | 2026-11-29 | v1, fixed before assessment | — |
+| 2026-11-29 | Interpretation notes for §2, added during Phase 3, after the first scoring pass (see below). Level definitions and rules 1–4 are unchanged. | The first pass showed cases the level wording did not name. The notes say how they were scored, so they are scored the same way everywhere. |
+
+### Interpretation notes for §2 (2026-11-29, Phase 3)
+
+Written after the first scoring pass, then applied to every control and clause. Each note either narrows a level or settles a tie downwards, in line with rule 1. None of them adds a new way to reach a higher level.
+
+1. **Partial coverage is wider than environments.** Covering only part of the ISMS scope counts as partial under rule 3, so the item scores 2 at most. Part of the scope can mean part of the environments, the people (for example, employees but not contractors), the sites, or the kinds of assets and devices (for example, laptops in MDM, or the UPS but not other equipment). A practice that covers the whole scope but leaves out part of what the control requires is not partial scope. Rule 1 applies to it.
+2. **Side effects score 1.** A measure that exists only as a by-product of another control, with no rule of its own, scores 1. Examples: a screen lock that exists only where MDM pushes it, or dependency scanning that comes with the CI pipeline.
+3. **Defaults and third-party measures score 1.** This covers measures Acme relies on but does not manage: provider or operating-system default settings (for example, default log retention or default time sources) and landlord facilities such as lobby CCTV. Higher levels depend on what Acme itself sets and runs.
+
+A draft of these notes had two more. One gave level 2 to documents whose content falls short, and to consistent practice that is not written down. The other counted platform outage handling as incident management. Both were dropped in review. The first added a way to reach level 2 that the scale does not have, and the second was not applied evenly. The items they affected were re-scored with rule 1. A later draft of note 1 brought the first case back as "part of what a control requires". That wording was removed too.
+
+**Scores changed after the first pass.** There are 16 changes, 2 up and 14 down. The last two rows are listed only for traceability. All other items keep their first-pass score.
+
+| Item | First pass | Final | Severity effect | Reason |
+|---|---|---|---|---|
+| 5.9 | 1 | 2 | Medium → Low | §2 level 2 wording: partial asset lists exist (spreadsheets, cloud tags) |
+| 5.34 | 1 | 2 | High → Medium (legal driver) | §2 level 2 wording: a privacy notice exists but is out of date (2023) |
+| 5.27 | 2 | 1 | Low → Medium | Outage post-mortems are operations, not learning from security incidents; rule 1 |
+| 6.2 | 2 | 1 | Low → Medium | Contracts exist but omit security duties; not partial scope or out of date, so rule 1 |
+| 6.4 | 2 | 1 | Low → Medium | Disciplinary procedure exists but does not cover security breaches; rule 1 |
+| 5.10 | 2 | 1 | Low → Medium | Acceptable-use section covers all staff but has no handling rules; not partial scope; rule 1 |
+| 5.31 | 2 | 1 | Low → Medium | Register covers regulatory and partner items but not IT or data-protection law; not partial scope; rule 1 |
+| 6.5 | 2 | 1 | Low → Medium | Contract clause survives exit, but leavers are not reminded and role changes are not covered; rule 1 |
+| 7.1 | 2 | 1 | Low → Medium | Consistent badge and lock practice with nothing written down is not partial scope; rule 1 |
+| 7.3 | 2 | 1 | Low → Medium | Same reasoning as 7.1 |
+| 7.8 | 2 | 1 | Low → Medium | Equipment is sited in a locked room, but there is no cooling monitoring and failed disks are kept there; not partial scope; rule 1 |
+| 7.12 | 1 | 0 | Medium → High | Not evidenced (§1) |
+| 8.15 | 2 | 1 | Medium → High (legal driver) | Note 3: provider and OS default retention, nothing Acme set |
+| 8.17 | 2 | 1 | Medium → High (legal driver) | Note 3: default time sources |
+| Clause 4.2 | 2 | 1 | Low → Medium | Same register as 5.31; rule 1 |
+| Clause 6.1.2 | 1 | 0 | Medium → High | No method exists; the six unscored entries are not a process; rule 1 |
+| Clause 8.2 | 0 | 0 | — | Unchanged (listed because it was checked against 6.1.2) |
+| 5.21, 5.26 | 1 | 1 | — | Raised in the draft, returned to the first-pass score in review |

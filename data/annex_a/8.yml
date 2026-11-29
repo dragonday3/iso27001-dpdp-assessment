@@ -12,341 +12,496 @@ theme: technological
 controls:
   - id: "8.1"
     title: "Laptops and other endpoint devices"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "About 220 company laptops (A-11) and personal phones with mail and chat apps handle Acme information (P-055, P-057)."
+    current_state: >-
+      About 60% of laptops are in MDM, which enforces disk encryption, screen lock and OS updates;
+      the other 40% have none of these. Users are local administrators, USB storage is open, and
+      personal phones reading company mail and chat have no device or app protection.
+    basis: ["P-055", "P-056", "P-057", "P-042", "P-041", "P-017"]
+    gap: >-
+      No endpoint policy or baseline, and MDM does not cover every laptop or any phone. Enrol all
+      laptops, enforce a defined baseline (encryption, lock, updates, admin rights, USB), and apply
+      app protection to personal phones that reach company data.
+    evidence_expected: "Endpoint security policy; MDM enrolment report against the laptop register showing full coverage; MDM compliance profile settings; app protection policy for mobile mail and chat."
+    maturity: 2
+    owner: ROLE-ITH
+
   - id: "8.2"
     title: "Managing privileged access"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Privileged accounts exist on the cloud account (A-08) and on all legacy hosts (A-02 to A-04) (P-054, P-112)."
+    current_state: >-
+      Six engineers hold cloud administrator access through SSO with MFA; the root credentials sit in
+      a vault shared by the CTO and IT Head. Privileged actions are not approved or recorded beyond the
+      provider's default trail, admins can change production outside the pipeline, and legacy engineers
+      have full admin shell on every VM, partly through shared or unreviewed accounts.
+    basis: ["P-054", "P-106", "P-112", "P-052", "P-075", "P-053"]
+    gap: >-
+      No defined process for granting, approving, reviewing and revoking privileged rights in either
+      environment. Needs named individual admin accounts, approval for privileged use, break-glass
+      handling of root, and periodic review of all admin and service accounts.
+    evidence_expected: "Privileged access procedure; list of all admin and service accounts in both environments with owners; approval records for a sample of grants; latest privileged access review; root account usage log."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.3"
     title: "Restricting access to information"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme holds personal, financial and borrower data across A-01 to A-07 and A-13 to A-15 that must be limited to those who need it (P-053, P-023)."
+    current_state: >-
+      Access is granted when a manager asks in chat or a ticket; there is no role matrix and no periodic
+      review on the platform or the legacy environment. Legacy systems each have their own local accounts,
+      some shared, and the NBFC audit flagged the lack of an access review for borrower data.
+    basis: ["P-053", "P-052", "P-023", "P-105", "P-051"]
+    gap: >-
+      Need an access control rule set with role-based access per system and data set, a recorded
+      request and approval flow, and periodic access reviews across both environments and SaaS tools.
+      DPDP Rule 6 names access control as a required safeguard.
+    evidence_expected: "Access control policy; role/access matrix for key systems; access request tickets for a sample of joiners; completed access review for borrower-data systems with actions closed."
+    maturity: 1
+    owner: ROLE-ITH
+
   - id: "8.4"
     title: "Who can read and change source code"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme develops and maintains code for both environments in a hosted Git service (A-09, P-076)."
+    current_state: >-
+      Repositories sit in a hosted Git service behind SSO, but all 78 engineers and the contract
+      developers can read every repository. Platform merges need a second engineer's approval; legacy
+      code has no review step, and CI secrets are readable by repository administrators.
+    basis: ["P-076", "P-106", "P-048", "P-117", "P-114"]
+    gap: >-
+      No rule on who may read or write which repository. Restrict access per team and need, apply
+      branch protection to legacy repositories, and review repository and admin membership regularly.
+    evidence_expected: "Source code access rule; repository permission export showing team-based access; branch protection settings for platform and legacy repos; last review of repository admins."
+    maturity: 1
+    owner: ROLE-HOE-PLATFORM
+
   - id: "8.5"
     title: "Strong authentication"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff, admins and VPN users authenticate to systems holding customer data across both environments (P-051, P-110)."
+    current_state: >-
+      The office suite enforces MFA for every account and most SaaS tools use its SSO, including the cloud
+      console and Git. The legacy environment has no SSO: the VPN uses username and password only, and
+      legacy systems use local, sometimes shared, accounts. Some SaaS tools are not connected to SSO.
+    basis: ["P-051", "P-054", "P-110", "P-052", "P-080", "P-017"]
+    gap: >-
+      MFA and individual accounts do not reach the legacy environment or all SaaS tools. Enable MFA on the
+      legacy VPN, remove shared accounts, connect every SaaS tool to SSO, and document an authentication
+      standard to replace the 2022 password guideline.
+    evidence_expected: "Authentication standard; SSO MFA enforcement settings; list of SaaS apps showing SSO status; legacy VPN configuration showing MFA; list of legacy accounts showing none shared."
+    maturity: 2
+    owner: ROLE-ITH
+
   - id: "8.6"
     title: "Capacity management"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Both environments run customer-facing services whose availability depends on capacity (P-045, P-058)."
+    current_state: >-
+      The platform autoscales on managed Kubernetes and the platform team reviews capacity monthly.
+      Legacy VMs have fixed sizes and no capacity monitoring.
+    basis: ["P-058", "P-063"]
+    gap: "Legacy hosts (including Acme Rewards) have no capacity monitoring or planning. Extend monitoring and periodic capacity review to the legacy environment and record it."
+    evidence_expected: "Monthly platform capacity review records; capacity alerts and thresholds for legacy VMs; capacity plan covering both environments."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.7"
     title: "Anti-malware protection"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Laptops (A-11) used on home networks and with unrestricted software install are exposed to malware (P-056, P-034)."
+    current_state: >-
+      Laptops rely only on the operating system's built-in anti-malware, with no EDR and no central view.
+      Users can install any software, USB storage is open and web browsing is unfiltered. Server-side
+      malware protection is not evidenced.
+    basis: ["P-056", "P-042", "P-067", "P-055"]
+    gap: >-
+      No defined anti-malware approach or central monitoring. Deploy managed endpoint protection on all
+      laptops and relevant servers, monitor its status centrally, and limit local admin and USB use.
+    evidence_expected: "Anti-malware standard; endpoint protection console report showing coverage and up-to-date status for all laptops and servers; sample of malware alerts and how they were handled."
+    maturity: 1
+    owner: ROLE-ITH
+
   - id: "8.8"
     title: "Technical vulnerability management"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Internet-facing services in both environments run software that needs patching (P-045, P-047, P-059)."
+    current_state: >-
+      Platform container images are rebuilt weekly with dependency updates and the pipeline scans
+      dependencies. Legacy VMs and their Tomcat, Redis and MariaDB are patched only when something breaks,
+      no host or web application scanning is done, and advisories are not followed in an organised way.
+      A first pentest of the legacy environment was commissioned in November 2026.
+    basis: ["P-059", "P-060", "P-048", "P-024", "P-055"]
+    gap: >-
+      No vulnerability management process covering the legacy environment and endpoints. Needs advisory
+      intake (vendor and CERT-In), regular scanning of hosts and web apps, risk-based patch timelines, and
+      tracking of fixes to closure.
+    evidence_expected: "Vulnerability management procedure with patch timelines; recent scan reports for both environments; patch records for legacy middleware; advisory subscription records; remediation tracker."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.9"
     title: "Configuration management"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Servers, middleware and cloud services in both environments need controlled, secure configurations (P-061)."
+    current_state: >-
+      Platform infrastructure is defined as code, including network security groups. Legacy hosts are
+      configured by hand. No hardening baseline or secure configuration standard exists for any server,
+      middleware or cloud service.
+    basis: ["P-061", "P-070"]
+    gap: >-
+      No secure baselines, and legacy configuration is undocumented and uncontrolled. Define hardening
+      baselines per technology, apply them in both environments, and check for drift.
+    evidence_expected: "Approved hardening baselines (OS, Tomcat, Redis, MariaDB, Kubernetes, cloud); infrastructure-as-code repository; configuration drift or compliance report for a sample of hosts."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.10"
     title: "Deleting information"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme holds large volumes of personal data, including 1.3 million Rewards accounts, that must be deleted when no longer needed (P-088, P-089)."
+    current_state: >-
+      No retention periods are defined; the CRM keeps every Rewards account since 2021 and support tickets
+      are kept indefinitely. Erasure requests from the Rewards page are not owned or tracked, and email
+      requests are handled case by case. Old laptops get a factory reset with no record, and failed NAS
+      disks are kept in a drawer.
+    basis: ["P-088", "P-089", "P-043", "P-109"]
+    gap: >-
+      Needs a retention schedule, a tracked erasure process for Data Principal requests, routine deletion of
+      expired data across systems and SaaS, and recorded secure wiping or destruction of media. DPDP s.8(7)
+      and Rule 8 require erasure once the purpose is served.
+    evidence_expected: "Retention schedule; erasure request log with completion evidence for a sample; deletion job records; media destruction certificates or wipe logs for disposed laptops and disks."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.11"
     title: "Data masking"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Personal and payment data is copied into staging and sent to third parties where masking or pseudonymisation is needed (P-050, P-091)."
+    current_state: >-
+      On Acme Pay, card numbers are tokenised by the payment partner and Acme keeps only token and last
+      four digits, and Rewards sends only pseudonymous IDs to the analytics tool. Production copies restored
+      to staging are not masked, and how Rewards stores saved cards has not been reviewed.
+    basis: ["P-071", "P-091", "P-050", "P-098"]
+    gap: >-
+      No masking rule says which data must be masked where. Define masking and pseudonymisation
+      requirements, mask production data before non-production use, and confirm Rewards saved-card storage.
+      DPDP Rule 6 lists masking among reasonable safeguards.
+    evidence_expected: "Data masking standard; masking scripts or tooling used for staging refreshes; sample staging data showing masked fields; review of Rewards saved-card storage."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.12"
     title: "Data leakage prevention"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff handle customer, merchant and payer data by email, links, tickets and USB, and a misdirected customer list occurred in 2025 (P-082, P-107)."
+    current_state: >-
+      No data loss prevention tooling is used and there are no rules on sharing information outside Acme or
+      on what goes into support tickets. USB storage is unrestricted.
+    basis: ["P-067", "P-107", "P-091", "P-042", "P-082"]
+    gap: "Nothing is in place. Identify the data and channels that leak most (email, sharing links, tickets, USB), set rules, and apply technical controls and monitoring to them."
+    evidence_expected: "Data leakage risk assessment; DLP or sharing-restriction settings in the office suite; USB control settings; DLP alerts and their handling."
+    maturity: 0
+    owner: ROLE-ITH
+
   - id: "8.13"
     title: "Information backup"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Customer, transaction and CRM data in both environments and HR/finance files on the NAS must be recoverable (P-064, A-13)."
+    current_state: "Platform managed databases take automatic daily snapshots kept 7 days. The legacy CRM database is dumped nightly by a script and copied to object storage. No backup has ever been test-restored, and backup of the NAS and the Rewards application datastore is not evidenced. The platform snapshots are the managed service's automatic backups, so the level-2 score rests on the legacy dump, which Acme set up itself."
+    basis: ["P-064", "P-038"]
+    gap: >-
+      No backup policy, no restore testing and unclear coverage. Define what is backed up, how often and for
+      how long, cover all key data stores, and test restores on a schedule. DPDP Rule 6 includes backups.
+    evidence_expected: "Backup policy; backup job configuration and success logs for platform, legacy CRM, Rewards and NAS; records of recent restore tests with results."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.14"
     title: "Redundancy of processing facilities"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme Pay, Acme Later and Acme Rewards must stay available to merchants and consumers (P-004, P-006, P-065)."
+    current_state: >-
+      Platform services run across several availability zones in Mumbai. Legacy VMs are single instances in
+      one zone, the office has one internet link, and there is no disaster recovery site.
+    basis: ["P-065", "P-113"]
+    gap: "Availability needs are not set, and the legacy environment has no redundancy. Define availability requirements per service and add redundancy or a tested recovery option for legacy services."
+    evidence_expected: "Availability requirements per service; architecture showing redundancy for platform and legacy; failover test records."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.15"
     title: "Logging"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Both environments, the cloud account and SaaS tools generate the event records needed to detect and investigate incidents (P-062, P-111)."
+    current_state: "Cloud audit logs run at the provider's default settings (90 days) and platform application logs go to the provider's log service with 30-day retention, both in the India region. Legacy hosts keep logs locally, rotated weekly. There is no SIEM and no central log review. Ticketing and analytics SaaS keep their own logs outside India. No system is shown to keep logs for 180 days in India."
+    basis: ["P-062", "P-111"]
+    gap: >-
+      No logging standard, legacy logs are not centralised or protected, and retention is short. Define what
+      is logged, centralise and protect logs, and keep them at least 180 days in India for CERT-In and one
+      year for DPDP Rule 6.
+    evidence_expected: "Logging standard; log retention settings for a sample of systems in both environments; evidence logs are kept 180 days in India and one year where DPDP applies; log access controls; central log collection configuration."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.16"
     title: "Watching for abnormal behaviour"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Internet-facing services holding personal and payment data need monitoring to spot attacks and misuse (P-063)."
+    current_state: "This assessment counts availability monitoring as part of 8.16, since it watches for abnormal system behaviour. The platform has uptime and error-rate alerts to an on-call rota, and the legacy environment has only a public uptime check on Acme Rewards. Nobody monitors security events in either environment."
+    basis: ["P-063", "P-062"]
+    gap: >-
+      No security monitoring. Define the events and thresholds that matter, collect them centrally, alert on
+      them and assign someone to respond. DPDP Rule 6 includes monitoring for unauthorised access.
+    evidence_expected: "Security monitoring use cases; alert rules; on-call or SOC rota for security alerts; sample of security alerts with triage records."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.17"
     title: "Clock synchronisation"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Consistent timestamps are needed to correlate logs across both environments (P-066)."
+    current_state: "Platform services use the cloud provider's time service (which CERT-In's FAQ accepts for cloud customers) and legacy VMs use their operating system's default public NTP pool. No time source has been chosen or set by Acme, and nobody has checked that clocks agree across systems."
+    basis: ["P-066"]
+    gap: >-
+      No time source standard and no check of consistency. Point legacy hosts and office devices to an
+      approved source (provider time service or NIC/NPL-traceable servers, as CERT-In requires) and monitor drift.
+    evidence_expected: "Time synchronisation standard; NTP configuration from a sample of legacy and platform hosts; drift check results."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.18"
     title: "Restricting powerful system utilities"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Legacy engineers have full admin shell on all VMs and staff are local admins on laptops, so system utilities are widely available (P-112, P-056)."
+    current_state: >-
+      Legacy engineers have full administrator shell access on every legacy VM, and use of system utilities is
+      neither restricted nor logged beyond default OS logs. Laptop users are local administrators.
+    basis: ["P-112", "P-056"]
+    gap: "Nothing restricts utility use. Limit admin utilities to named people who need them, log their use, and remove local admin rights from ordinary laptop users."
+    evidence_expected: "Rule on use of privileged utilities; sudo or equivalent configuration on a sample of legacy hosts; command logs; laptop admin rights report."
+    maturity: 0
+    owner: ROLE-CTO
+
   - id: "8.19"
     title: "Installing software on operational systems"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Software is installed and updated on production systems in both environments (P-048)."
+    current_state: >-
+      Platform software reaches production through the CI/CD pipeline, though cloud admins can change
+      production outside it. Legacy software is installed by hand by two engineers with no review or record.
+      Laptop users can install any software.
+    basis: ["P-048", "P-106", "P-112", "P-056"]
+    gap: "No controlled install process for legacy production or laptops. Route all production installs through a reviewed, recorded process and restrict installs on laptops to approved software."
+    evidence_expected: "Software installation rule; deployment records for a sample of legacy and platform changes; approved software list; laptop install restrictions."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.20"
     title: "Securing networks and network devices"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme runs cloud networks for both environments and an office network (A-12) (P-070, P-113)."
+    current_state: >-
+      Platform networks are defined in code with namespaces and security groups. Legacy security groups date
+      from 2021 and were never reviewed, office firewall rules have not been reviewed since fit-out, network
+      gear is fixed only when it fails, and the legacy VPN uses passwords only.
+    basis: ["P-070", "P-113", "P-044", "P-110", "P-068"]
+    gap: "No network security standard or rule review. Document network design, review legacy and office firewall rules, and maintain network devices on a schedule."
+    evidence_expected: "Network security standard and diagrams; firewall and security group rule reviews with dates; network device maintenance and firmware records."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.21"
     title: "Securing network services from providers"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme depends on network services from its ISP (V-13) and cloud provider (V-01) (P-113, P-078)."
+    current_state: >-
+      No security requirements are agreed with the office ISP. The cloud provider contract has security
+      terms on the provider's standard paper, and engineering looked at its certifications once in 2022.
+      No one monitors these services.
+    basis: ["P-113", "P-078", "P-077", "P-079"]
+    gap: "Security needs for network services are not defined or monitored. Set requirements for ISP and cloud network services and review provider performance against them."
+    evidence_expected: "Network service security requirements; ISP and cloud contracts or SLAs with security terms; provider review records."
+    maturity: 1
+    owner: ROLE-ITH
+
   - id: "8.22"
     title: "Network segregation"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Legacy DMZ and internal segments and the platform network hold data of different sensitivity (P-045, P-046)."
+    current_state: >-
+      The legacy environment is on a separate network with a DMZ and an internal segment; Rewards has no
+      link to the internal segment, but the intranet server is connected to both. The platform is segmented by
+      namespaces and security groups in code, with separate dev, staging and production accounts. Legacy
+      segmentation rules date from 2021 and have not been reviewed.
+    basis: ["P-045", "P-046", "P-070", "P-049"]
+    gap: "Segregation is not documented or reviewed. Document the intended zones and allowed flows, review legacy rules against them, and justify the dual-homed intranet server."
+    evidence_expected: "Network zone diagram with allowed flows; legacy security group review; justification or redesign for the dual-homed server."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.23"
     title: "Web filtering"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Staff browse the web on company laptops from the office and home (P-067, P-034)."
+    current_state: "Web browsing is not filtered on laptops or on the office network."
+    basis: ["P-067"]
+    gap: "Nothing is in place. Decide which sites to block and apply filtering that also works off the office network."
+    evidence_expected: "Web filtering rule; filtering configuration on endpoints or proxy; block logs for a sample period."
+    maturity: 0
+    owner: ROLE-ITH
+
   - id: "8.24"
     title: "Cryptography and key management"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme stores and transmits personal, financial and card data across both environments (P-068, P-069, P-098)."
+    current_state: >-
+      Public endpoints use HTTPS with provider-managed certificates, and platform databases and storage are
+      encrypted at rest with provider keys. Legacy internal traffic and legacy disks and CRM database are not
+      encrypted, the NAS is unencrypted, 40% of laptops lack enforced disk encryption, and there is no
+      cryptography or key-management policy.
+    basis: ["P-068", "P-069", "P-071", "P-042", "P-055", "P-114"]
+    gap: >-
+      Encryption covers the platform but not legacy, NAS or all laptops, and nothing defines algorithms or key
+      handling. Write a crypto and key policy and apply encryption in transit and at rest across the scope, as
+      DPDP Rule 6 expects.
+    evidence_expected: "Cryptography and key management policy; encryption settings for legacy disks, CRM database and NAS; TLS configuration for internal legacy traffic; key inventory and rotation records."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.25"
     title: "Security across the development lifecycle"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme develops and maintains its own software in both environments with 78 engineers (P-002, P-072)."
+    current_state: >-
+      There is no documented secure development lifecycle. Platform teams note security needs informally in
+      tickets, code is peer reviewed and dependencies are scanned, but there is no threat modelling. Legacy
+      code gets no review, and developers have no secure coding training.
+    basis: ["P-072", "P-073", "P-048", "P-030"]
+    gap: "Needs a documented secure development lifecycle covering both environments, with security activities at each stage and records that they happen."
+    evidence_expected: "Secure development lifecycle document; records of security activities (requirements, threat models, reviews, tests) for a sample of recent releases in both environments."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.26"
     title: "Security requirements for applications"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme builds and buys applications that process payment, lending and consumer data (P-072, P-074)."
+    current_state: >-
+      Platform teams write security requirements informally in tickets. Acme Rewards was accepted from the
+      agency with no security requirements in the contract, and its saved-card feature has not been reviewed.
+    basis: ["P-072", "P-074", "P-098"]
+    gap: "No method for setting and approving security requirements. Define how requirements are identified and agreed for new features and acquired applications, and record them."
+    evidence_expected: "Application security requirements procedure; security requirements recorded for a sample of recent features; requirements for any acquired application."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.27"
     title: "Secure design principles for systems"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme designs and runs its own systems across two environments (P-045, P-115)."
+    current_state: "No secure architecture or engineering principles are documented. The CTO reviews major platform designs informally, and legacy changes get no design review."
+    basis: ["P-115"]
+    gap: "Document secure design principles and apply a recorded design review to significant changes in both environments."
+    evidence_expected: "Secure architecture principles document; design review records for a sample of platform and legacy changes."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.28"
     title: "Secure coding"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme engineers and contract developers write the code for both environments (P-002, P-073)."
+    current_state: >-
+      Platform code is peer reviewed in pull requests and dependencies are scanned, but there is no secure
+      coding standard, no static analysis, and no secure coding training. Legacy code gets no review, and
+      open-source licences are not checked.
+    basis: ["P-073", "P-048", "P-030", "P-108"]
+    gap: "Adopt a secure coding standard, train developers on it, add static analysis, and extend code review to legacy code."
+    evidence_expected: "Secure coding standard; developer training records; SAST configuration and results; pull request reviews for a sample of platform and legacy changes."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.29"
     title: "Security testing before release"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme releases its own code and took over Acme Rewards from an agency, so code must be security tested before going live (P-073, P-074)."
+    current_state: >-
+      The platform pipeline runs automated tests and dependency scanning, but no SAST or DAST. Acme Rewards
+      was accepted without security testing, and legacy changes are tried directly in production. The first
+      pentest of the legacy environment was commissioned in November 2026.
+    basis: ["P-073", "P-048", "P-074", "P-049", "P-024"]
+    gap: "Define security test and acceptance criteria per release in both environments, and run SAST, DAST or manual testing with recorded results before go-live."
+    evidence_expected: "Security testing procedure and acceptance criteria; pipeline security test results for a sample of releases; pentest reports and remediation records."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.30"
     title: "Overseeing outsourced development"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme uses contract developers (P-002) and runs Acme Rewards, which an external agency built and handed over (P-007, P-074)."
+    current_state: >-
+      Acme Rewards was accepted from the agency with no security clause and no security testing. Contract
+      developers are not screened by Acme, their agreements have only a confidentiality clause, and they can
+      read every repository; their platform code passes the same pull-request approval as staff code.
+    basis: ["P-007", "P-074", "P-002", "P-028", "P-029", "P-076", "P-106"]
+    gap: "No outsourcing-specific oversight. Put security requirements, screening and testing rights in development contracts, limit contractor access, and security test outsourced code before acceptance."
+    evidence_expected: "Contract template for outsourced development with security terms; contractor screening evidence; acceptance test records for outsourced deliverables."
+    maturity: 1
+    owner: ROLE-CTO
+
   - id: "8.31"
     title: "Separate development, test and production environments"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme develops and changes software in both environments (P-049)."
+    current_state: >-
+      The platform has separate development, staging and production accounts. The legacy environment has no
+      test or staging environment, so changes are tried in production.
+    basis: ["P-049", "P-106"]
+    gap: "Create a separate test environment for legacy systems and control who can change production in both environments."
+    evidence_expected: "Environment diagram for both environments; access lists per environment; legacy test environment and change records showing testing before production."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.32"
     title: "Change management"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Both environments change regularly through deployments and configuration updates (P-048)."
+    current_state: >-
+      Platform deployments go through CI/CD with pull-request review and automated tests, although cloud admins
+      can change production outside the pipeline. Legacy changes are deployed by hand by two engineers, with no
+      review step and no change record.
+    basis: ["P-048", "P-106", "P-117"]
+    gap: "No change management process for the legacy environment, and platform bypasses are not controlled. Define a change process with approval and records for both environments, including emergency changes."
+    evidence_expected: "Change management procedure; change records for a sample of legacy and platform changes; logs of any production changes made outside the pipeline with approvals."
+    maturity: 2
+    owner: ROLE-CTO
+
   - id: "8.33"
     title: "Protecting data used for testing"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Production personal data is copied into platform staging for debugging (P-050)."
+    current_state: >-
+      Production copies are sometimes restored to platform staging with no masking, and legacy changes are
+      tested on live data. The 2026 pentest was run on an isolated replica so that it could not touch real
+      customer data.
+    basis: ["P-050", "P-049", "P-116"]
+    gap: "No rule on test data. Require approval for any use of production data in testing, mask or synthesise personal data, and delete it after use."
+    evidence_expected: "Test data rule; approval records for staging refreshes; evidence of masking; deletion records after debugging."
+    maturity: 1
+    owner: ROLE-HOE-PLATFORM
+
   - id: "8.34"
     title: "Limiting the impact of audit testing on live systems"
-    applicable:
-    justification:
-    current_state:
-    basis: []
-    gap:
-    evidence_expected:
-    maturity:
-    owner:
+    applicable: true
+    justification: "Acme undergoes partner audits and commissioned a pentest of its systems (P-023, P-116)."
+    current_state: >-
+      The November 2026 pentest was authorised in writing by the CTO with a defined scope and runs on an
+      isolated replica, not production. No general procedure exists for planning audits and tests that touch
+      live systems; how the NBFC's annual audit accesses systems is not recorded.
+    basis: ["P-116", "P-024", "P-023"]
+    gap: "Good practice was applied once for the legacy pentest. Make it a procedure for all audits and technical tests: written authorisation, agreed scope, read-only access where possible, and timing that avoids disruption."
+    evidence_expected: "Audit and test planning procedure; authorisation and scope documents for the pentest and the NBFC audit; access granted to auditors and its removal afterwards."
+    maturity: 2
+    owner: ROLE-CTO

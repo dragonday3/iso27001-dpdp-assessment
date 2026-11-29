@@ -56,6 +56,8 @@ def render_html(data: dict, c: dict) -> str:
     # select_autoescape would not recognise. Data text is never marked safe.
     env = Environment(loader=FileSystemLoader(str(HERE / "templates")), autoescape=True)
     env.filters["nl2br"] = lambda s: Markup("<br>").join(escape(s or "").splitlines())
+    for x in data["controls"]:
+        x["implemented"] = implemented(x)
     themes = [(num, name, [x for x in data["controls"] if x["theme"] == name])
               for num, (name, _) in core.THEMES.items()]
     return env.get_template("report.html.j2").render(
@@ -115,6 +117,13 @@ def sheet(wb: Workbook, title: str, header: list[str], rows: list[list], widths:
     return ws
 
 
+def implemented(x: dict) -> str | None:
+    """SoA status: Yes at or above target, Partly at maturity 2, No below that."""
+    if x.get("shortfall") is None:
+        return None
+    return "Yes" if x["shortfall"] <= 0 else ("Partly" if x["maturity"] == 2 else "No")
+
+
 def build_xlsx(data: dict, c: dict, path: Path) -> None:
     wb = Workbook()
     ws = wb.active
@@ -146,10 +155,11 @@ def build_xlsx(data: dict, c: dict, path: Path) -> None:
             x.get("gap"), x.get("evidence_expected"), x.get("maturity"), x["target_eff"],
             x["legal_driver"], x.get("severity"), x.get("owner")] for x in ctl],
           [8, 14, 32, 10, 50, 16, 40, 40, 9, 8, 10, 10, 18])
-    sheet(wb, "SoA", ["Control", "Title", "Applicable", "Justification", "Implemented (maturity >= target)"],
-          [[x["id"], x["title"], x.get("applicable"), x.get("justification"),
-            None if x.get("shortfall") is None else x["shortfall"] <= 0] for x in ctl],
-          [8, 36, 10, 70, 14])
+    sheet(wb, "SoA", ["Control", "Title", "Applicable", "Justification", "Implemented",
+                      "Maturity / target"],
+          [[x["id"], x["title"], x.get("applicable"), x.get("justification"), implemented(x),
+            None if x.get("maturity") is None else f'{x["maturity"]} / {x["target_eff"]}'] for x in ctl],
+          [8, 36, 10, 70, 12, 12])
     sheet(wb, "Risks", ["Risk", "Title", "Assets", "Threat", "Vulnerability", "Source", "Basis", "L", "I",
                         "Score", "Level", "Owner", "Treatment", "Controls", "Plan", "Residual L",
                         "Residual I", "Residual score", "Residual level"],
