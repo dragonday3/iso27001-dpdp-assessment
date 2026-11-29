@@ -11,7 +11,7 @@
 # in the legacy environment come from the penetration test (F-NN), not from this file.
 
 meta:
-  version: 1
+  version: 1.1
   date: 2026-11-29
   label: "Fictional organisation. Portfolio exercise. Not a certification audit."
 
@@ -797,7 +797,7 @@ interested_parties:
     requirements: "Payment service is available, accurate and secure; their KYC and settlement data is protected."
   - party: "Payment partner (V-04), RBI-authorised payment aggregator"
     requirements: "Partner security requirements; payment data stored only in India; support for the partner's audits (P-095)."
-    legal: [L-03, L-04, L-05]
+    legal: [L-03, L-04, L-05, L-08, L-09]
   - party: "Partner NBFC (V-05)"
     requirements: "Outsourcing-contract security and audit requirements; borrower data protection; incident notification (P-023, P-096)."
     legal: [L-06]
@@ -805,7 +805,7 @@ interested_parties:
     requirements: "ISO/IEC 27001 certification by end of 2027; no material security incidents."
   - party: "Regulators and government authorities (Data Protection Board of India, CERT-In; RBI indirectly through partners)"
     requirements: "Compliance with applicable law."
-    legal: [L-01, L-02, L-03, L-04, L-05, L-06, L-07]
+    legal: [L-01, L-02, L-03, L-04, L-05, L-06, L-07, L-08]
   - party: "Employees and contractors"
     requirements: "Clear security responsibilities and training; protection of their own personal data."
   - party: "Critical suppliers (V-01, V-02, V-04, V-05)"
@@ -921,3 +921,31 @@ legal:
       - "The Rules text was read from a copy of the Gazette notification on prsindia.org, because the MeitY copy would not load. The G.S.R. number and date are confirmed by the official PIB press note."
       - "Whether the SPDI Rules survive 13 May 2027 is not settled by the Act text. This assessment treats DPDP as the successor and does not rely on the Rules after that date."
     controls: ["5.34"]
+  - id: L-08
+    instrument: "RBI Digital Payments – Card-based transaction Directions, 2026 (card-on-file tokenisation and the ban on storing card data)"
+    citation: "RBI/DPSS/2026-27/477, 27 November 2026, which consolidates and repeals 25 earlier circulars, including the card-on-file tokenisation (CoFT) circular RBI/2021-22/96, CO.DPSS.POLC.No.S-516/02-14-003/2021-22 of 7 September 2021, and its extensions. The storage ban took effect on 1 October 2022 (RBI/2022-2023/95, 28 July 2022)."
+    source_url: "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13760"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/coft-pci.md
+    applies: contract
+    in_force: "Yes. The storage ban has applied since 1 October 2022 and is restated in the 2026 Directions (para N), now framed for card-not-present transactions."
+    key_points:
+      - "Only card issuers and card networks may store actual card data. Other entities in the card transaction chain may keep only the last four digits and the issuer name, for tracking and reconciliation."
+      - "The Directions are issued under the Payment and Settlement Systems Act, 2007 to payment system providers and participants. Card networks are responsible for compliance. They reach a merchant such as Acme through the card networks, acquirers and the payment partner (V-04)."
+      - "Relevant to Acme Rewards, which lets users save payment cards outside the partner's tokenisation (P-098). The 2026 text invites 'alternate mechanisms' for loyalty and reward use cases but does not permit storing card data."
+    open_points:
+      - "Whether a merchant-run marketplace such as Acme Rewards is 'in the card transaction chain' in the legal sense needs counsel. This assessment treats the ban as reaching Acme through the card networks and V-04 (contract), in line with the scope decision that RBI is context only."
+      - "The 2022 guest-checkout interim arrangement is not in the 2026 text. Its current status is unclear."
+  - id: L-09
+    instrument: "PCI DSS (Payment Card Industry Data Security Standard) v4.0.1"
+    citation: "PCI Security Standards Council, PCI DSS v4.0.1, published 11 June 2024. v4.0 retired 31 December 2024. Requirements that v4.0 marked as future-dated became mandatory on 31 March 2025."
+    source_url: "https://www.pcisecuritystandards.org/standards/pci-dss/"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/coft-pci.md
+    applies: contract
+    in_force: "Yes, as an industry standard. It is not law. Card brands and acquirers decide who must comply and how, and they enforce it through contracts. The RBI PA Directions also require payment aggregators to obtain PCI DSS reports and to review merchants at onboarding (L-04)."
+    key_points:
+      - "A merchant that stores primary account numbers needs a business reason and must make them unreadable. Sensitive authentication data, such as the card verification code, must never be kept after authorisation. Storing no card data takes these requirements out of scope."
+      - "Relevant to Acme Rewards' saved cards (P-098). For Acme Pay, card data is entered in the payment partner's hosted fields and Acme keeps only tokens and the last four digits (P-071, DF-06)."
+    open_points:
+      - "Requirement-level wording was read from an older PCI SSC fact sheet, not from the v4.0.1 document itself. Sub-requirement numbers are not cited."

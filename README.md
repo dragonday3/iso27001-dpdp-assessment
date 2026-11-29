@@ -12,17 +12,19 @@ A gap assessment of a fictional Indian fintech SaaS company (merchant payments a
 
 It will also include a risk register with a treatment plan, short policies, a vendor-risk questionnaire, a 30/60/90-day roadmap and a board-level executive summary. The assessment, risk register, DPDP mapping and roadmap will be generated from data files in this repo into a PDF report and an Excel workbook.
 
-The assessed "current state" of every control will trace back either to a fact in the Acme profile or to a finding from the companion penetration test. The profile is committed before any assessment, and CI will check that every reference resolves.
+The assessed "current state" of every control traces back either to a fact in the Acme profile or to a finding from the companion penetration test. The profile was committed before any assessment, and CI checks that every reference resolves.
+
+**This is a pre-ISMS baseline.** Acme has decided to build an information security management system (ISMS) and aims for certification by the end of 2027. This assessment is its first step. Nothing has been built against the standard yet, so every control and clause falling short of the target maturity of 3 is the expected result for a company at this stage, not a padded count. The [methodology](docs/methodology.md) fixed the scoring rules before any control was scored, and it lists every score that changed after the first scoring pass.
 
 ISO/IEC 27001 is copyrighted. This repo uses ISO's control numbers with short descriptive titles written for this repo; common terms of art (such as Logging or Data masking) match the standard's naming. It does not reproduce text from the standard.
 
 ## Status
 
-Work in progress. Planned contents, in build order:
+Work in progress. Contents, in build order:
 
-1. Acme profile and ISMS scope
-2. Data model, validator, CI and build pipeline
-3. Gap assessment (clauses 4–10, 93 Annex A controls) and Statement of Applicability
+1. Acme profile and ISMS scope (done)
+2. Data model, validator, CI and build pipeline (done)
+3. Gap assessment (clauses 4–10, 93 Annex A controls) and Statement of Applicability (done)
 4. Risk register and treatment plan
 5. DPDP Act and Rules obligation mapping
 6. Policies, vendor-risk questionnaire, remediation roadmap
