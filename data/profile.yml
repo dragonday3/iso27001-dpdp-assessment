@@ -11,7 +11,7 @@
 # in the legacy environment come from the penetration test (F-NN), not from this file.
 
 meta:
-  version: 1.1
+  version: 1.2
   date: 2026-11-29
   label: "Fictional organisation. Portfolio exercise. Not a certification audit."
 
@@ -829,9 +829,10 @@ legal:
       - "Acme decides the purpose of PD-01 to PD-03 and PD-06 to PD-09, so it is the Data Fiduciary for them. The obligation-by-obligation mapping is in data/dpdp.yml (Phase 5)."
       - "Significant Data Fiduciary status comes only by Central Government notification under s.10(1). None found on official sources as of 2026-11-29 (P-094)."
     open_points:
-      - "Acme's role for PD-04 (loans sourced and serviced on the NBFC's behalf, P-005) and PD-05 (payments processed for V-04 and merchants, P-095) may be Data Processor rather than Data Fiduciary, or mixed. Settled in Phase 5."
+      - "Role for PD-04 and PD-05 (assessed in the DPDP mapping, D-22): Acme acts mainly as a Data Processor. It sources and services loans on the NBFC's behalf under the outsourcing contract (P-005, P-096), and it processes payer data as a technology provider for the payment partner and merchants (P-095). The NBFC, V-04 or the merchant is the Data Fiduciary, with Acme bound by contract (Act s.2(i), s.2(k), s.8(1), s.8(2)). If Acme used that data for its own purposes, it would become a Fiduciary for that use; no profile fact says it does. Counsel should confirm."
       - "Press reports mention a proposal to shorten the 18-month phase; no official notification found as of 2026-11-29. Re-check before sign-off."
-      - "Full section and rule mapping, including retention, breach timelines and cross-border rules, is verified in Phase 5."
+      - "Section 16(2) keeps any Indian law that gives more protection or restricts transfers by a Data Fiduciary. Whether that covers the RBI storage rule (L-03) was not researched. L-03 binds Acme through the V-04 contract either way (P-095)."
+      - "The obligation-by-obligation mapping, with section and rule citations, time limits and commencement dates, is in data/dpdp.yml."
     # Fixed from the Act and Rules text before any control was scored: s.8(5) and Rule 6 (safeguards:
     # access control, encryption/masking, logs and monitoring, backups, processor contracts),
     # s.8(6) and Rule 7 (breach intimation), s.8(7) and Rule 8 (retention and erasure), ss.5-6 (notice, consent).

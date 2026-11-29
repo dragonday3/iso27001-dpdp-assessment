@@ -244,7 +244,8 @@ risks:
   # ---------------- DPDP readiness (duties in force from 13 May 2027, L-01) ----------------
   - id: R-09
     title: "DPDP: notice and consent not ready"
-    assets: [A-01, A-05]
+    # A-05 dropped: for Acme Pay payer data (PD-05) Acme acts mainly as Data Processor, so notice and consent are the Fiduciaries' (dpdp.yml D-22).
+    assets: [A-01]
     threat: >-
       From 13 May 2027, Data Principal complaints or a Data Protection Board inquiry about personal
       data processed without a proper notice or consent, notably marketing.
@@ -276,26 +277,31 @@ risks:
     assets: [A-01, A-05, A-06, A-14]
     threat: >-
       From 13 May 2027, a Data Principal whose access, correction or erasure request is lost or
-      ignored complains, and the Data Protection Board takes it up.
+      ignored complains, and the Data Protection Board takes it up; or a Fiduciary partner (V-04,
+      V-05) finds that Acme cannot support the rights requests it has to answer.
     vulnerability: >-
       Rewards has export and erasure request pages built by the agency, but no one owns them and the
-      requests are not tracked; Acme Pay and Acme Later offer no route at all; about 30 requests
-      arrived by email in 2026 and were handled case by case (P-089). The lending grievance officer
-      covers lending complaints only, not data protection (P-090), and no one has a privacy role
-      (P-012). The DPDP Act gives Data Principals rights of access, correction, erasure and grievance
-      redress (L-01).
+      requests are not tracked; about 30 requests arrived by email in 2026 and were handled case by
+      case (P-089). For Acme Pay payer data and Acme Later borrower data, Acme acts mainly as a Data
+      Processor, so the Fiduciaries (V-04 and merchants, V-05) answer rights requests and Acme must
+      support them under contract (dpdp.yml D-22; P-095, P-096); Acme has no process to find, export,
+      correct or erase a person's data on a Fiduciary's instruction, and Acme Pay and Acme Later offer
+      no request route (P-089). The lending grievance officer covers lending complaints only, not data
+      protection (P-090), and no one has a privacy role (P-012). The DPDP Act gives Data Principals
+      rights of access, correction, erasure and grievance redress (L-01).
     source: profile
-    basis: ["P-089", "P-090", "P-012", "P-085"]
+    basis: ["P-089", "P-090", "P-012", "P-085", "P-095", "P-096"]
     likelihood: 3
     impact: 4
-    impact_rationale: "Regulatory: a rights complaint upheld by the Data Protection Board means an inquiry with a likely penalty → 4."
+    impact_rationale: "Regulatory: a rights complaint about Rewards, where Acme is the Fiduciary, upheld by the Data Protection Board means an inquiry with a likely penalty → 4. For Acme Pay and Acme Later the exposure is contractual (a Fiduciary partner's finding), which does not exceed this band."
     owner: ROLE-HOC
     treatment: modify
     controls: ["5.34", "8.10"]
     plan: >-
       Name an owner for data-rights requests, route every channel (Rewards pages, email, support) into
-      one tracked queue with response deadlines, add a request route for Acme Pay and Acme Later, and
-      extend the grievance contact to data protection.
+      one tracked queue with response deadlines, and extend the grievance contact to data protection.
+      For Acme Pay and Acme Later, agree with V-04 and V-05 how their rights requests reach Acme and
+      the turnaround, and build the lookup, export, correction and erasure steps to carry them out.
     residual_likelihood: 1
     residual_impact: 4
 
@@ -361,9 +367,13 @@ risks:
       logged or reported outside Acme (P-082). There is no incident plan (P-081), no reporting route
       for staff (P-035) and no privacy role to decide what must be notified (P-012). The DPDP Act and
       Rules require intimation of every personal data breach to the Board and each affected Data
-      Principal, with a detailed report within 72 hours (L-01).
+      Principal, with a detailed report within 72 hours (L-01). That duty is Acme's own for the data it
+      is Fiduciary for (Rewards, merchant, support, employee data). For Acme Pay payer data (PD-05) and
+      Acme Later borrower data (PD-04), Acme acts mainly as a Data Processor: it does not intimate the
+      Board itself, but must tell the Fiduciary (V-04 or merchants, V-05) promptly so the Fiduciary can
+      meet Rule 7 (dpdp.yml D-22), and it has no procedure to do so (P-081, P-095, P-096).
     source: profile
-    basis: ["P-082", "P-081", "P-035", "P-012"]
+    basis: ["P-082", "P-081", "P-035", "P-012", "P-095", "P-096"]
     likelihood: 3
     impact: 4
     impact_rationale: "Regulatory: an unreported breach is a Board inquiry with a likely penalty → 4."
@@ -372,7 +382,8 @@ risks:
     controls: ["5.24", "5.26", "5.34", "6.8"]
     plan: >-
       Add a personal-data breach step to the incident plan (R-08): who assesses, the Board and Data
-      Principal intimation templates, the 72-hour report and a breach log. Train support and
+      Principal intimation templates, the 72-hour report and a breach log, plus a prompt-notice route
+      to V-04, merchants and V-05 for breaches of PD-04 and PD-05 data. Train support and
       operations staff to report misdirected data at once.
     residual_likelihood: 2
     residual_impact: 4

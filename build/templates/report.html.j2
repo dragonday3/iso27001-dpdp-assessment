@@ -179,11 +179,16 @@ Acme has no risk acceptance process yet, so no residual risk is recorded as acce
 
 <h2>6. DPDP Act 2023 and Rules: readiness mapping</h2>
 {% if d.dpdp %}
+<p class="sub">This is a readiness assessment. Apart from the consent-manager provisions (in force since 13 November 2026),
+the duties below apply from 13 May 2027. Citations were read in the official Gazette text. Rows marked unverified
+say why.</p>
 <table>
   <tr><th>ID</th><th>Obligation</th><th>Citation</th><th>Commencement</th><th>Status</th><th>Acme gap</th><th>Controls</th></tr>
   {% for o in d.dpdp %}
   <tr><td class="id">{{ o.id }}</td><td>{{ o.obligation }}{% if o.applies_if %}<br><span class="sub">Applies {{ o.applies_if }}</span>{% endif %}</td>
-      <td>{{ o.citation }}</td><td>{{ o.commencement }}</td><td>{{ o.status }}</td><td>{{ o.acme_gap }}</td><td class="id">{{ o.controls | join(", ") }}</td></tr>
+      <td>{{ o.citation }}</td><td>{{ o.commencement }}</td><td>{{ o.status }}</td>
+      <td>{{ o.acme_gap }} <span class="sub">({{ o.basis | join(", ") }})</span>{% if o.note %}<br><span class="sub">Note: {{ o.note }}</span>{% endif %}</td>
+      <td class="id">{{ o.controls | join(", ") }}</td></tr>
   {% endfor %}
 </table>
 {% else %}<p class="muted">Not mapped yet.</p>{% endif %}

@@ -9,4 +9,259 @@
 #   applies_if: optional condition, e.g. "if notified as a Significant Data Fiduciary"
 #   acme_gap: what Acme lacks today   basis: [P-NNN | F-NN, ...]
 #   controls: ["5.34", ...]
-obligations: []
+#   note: optional; uncertainties, interactions with other law
+#
+# Source for every citation, time limit and date: research/notes/phase5-dpdp/obligations.md.
+# source_url: the Rules PDF where a Rule is cited, otherwise the Act PDF (both MeitY copies of the Gazette).
+# Role: Acme is the Data Fiduciary for PD-01 to PD-03 and PD-06 to PD-09, and D-01 to D-21 are written
+# for those. For PD-04 and PD-05 Acme acts mainly as a Data Processor; see D-22.
+obligations:
+  - id: D-01
+    obligation: "Before or when asking for consent, give each Data Principal a stand-alone notice in plain language that itemises the personal data, states each purpose and the service it enables, and explains how to withdraw consent, use her rights and complain to the Board. The notice must be available in English or an Eighth Schedule language of her choice."
+    citation: "Act s.5(1), s.5(3); Rule 3"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "for any processing based on consent"
+    acme_gap: "The only notice is a 2023 website privacy policy written in general terms, with no per-category purposes, no rights section and no withdrawal route for non-marketing processing (only a marketing opt-out link and a Rewards erasure page exist). Rewards folds it into acceptance of the terms of use instead of presenting it on its own."
+    basis: ["P-085", "P-086", "P-089"]
+    controls: ["5.34", "5.31"]
+  - id: D-02
+    obligation: "Where consent was given before commencement, send those Data Principals a notice with the same content as D-01 as soon as reasonably practicable. Processing may continue until the person withdraws consent."
+    citation: "Act s.5(2)"
+    source_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    verified_on: 2026-11-29
+    status: unverified
+    commencement: "13 May 2027 (phase 3; not yet in force); the trigger date for 'before commencement' is not settled"
+    applies_if: "for personal data held on consent obtained before commencement"
+    acme_gap: "About 1.3 million Rewards accounts, held since 2021, rest on acceptance of the terms and the 2023 policy. Acme keeps no record of which notice version each person saw, so it cannot tell who needs a fresh notice or prove it was sent."
+    basis: ["P-006", "P-086", "P-088"]
+    controls: ["5.34"]
+    note: "Unverified because the trigger is ambiguous. The Act commences in phases and s.5 itself starts on 13 May 2027, so that is the most likely trigger, but no official text says so. The Act and Rules set no fixed deadline, only 'as soon as reasonably practicable'."
+  - id: D-03
+    obligation: "Consent must be free, specific, informed, unconditional and unambiguous, given by a clear affirmative act, and limited to the data needed for the stated purpose. Any term that conflicts with the Act is void to that extent. Each request must be in plain language, offered in English or an Eighth Schedule language, and give a contact person."
+    citation: "Act s.6(1)-(3)"
+    source_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "where consent is the ground for processing"
+    acme_gap: "Rewards consent is bundled into accepting the terms, so it is neither specific nor unconditional. Marketing SMS and email go to every account holder on an opt-out basis, with no affirmative act. There is no record that any consent request names a contact person or is offered in an Eighth Schedule language."
+    basis: ["P-085", "P-086"]
+    controls: ["5.34"]
+  - id: D-04
+    obligation: "Let Data Principals withdraw consent at any time, as easily as they gave it. On withdrawal, stop processing within a reasonable time and make processors stop too, unless the law requires or allows the processing. Processing done before the withdrawal stays lawful."
+    citation: "Act s.6(4)-(6)"
+    source_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "where consent is the ground for processing"
+    acme_gap: "The only withdrawal route is the opt-out link in marketing messages. There is no general way to withdraw consent for Rewards processing, and no process to pass a withdrawal on to the processors that hold the data (V-09, V-10, V-11)."
+    basis: ["P-086", "P-089", "P-091"]
+    controls: ["5.34", "5.20"]
+    note: "No fixed time limit: the Act says 'a reasonable time'."
+  - id: D-05
+    obligation: "Be able to prove, in any proceeding, that notice was given and consent obtained as the Act and Rules require. In practice this means keeping a record of each notice version and each consent and withdrawal."
+    citation: "Act s.6(10)"
+    source_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "where consent is the ground for processing"
+    acme_gap: "Acme records neither which notice version a person saw nor when or how they consented, so the burden of proof could not be met for any product."
+    basis: ["P-086"]
+    controls: ["5.34", "5.33"]
+  - id: D-06
+    obligation: "A Data Principal may give, review or withdraw consent through a Consent Manager registered with the Board. Acme does not have to join a Consent Manager platform, but it must be able to accept and act on consent and withdrawals that reach it that way."
+    citation: "Act s.6(7)-(9); Rule 4; First Schedule"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "s.6(9) and Rule 4 (registration): 13 Nov 2026 (in force); s.6(7)-(8) (use by Data Principals): 13 May 2027 (phase 3; not yet in force)"
+    applies_if: "if a Data Principal chooses to use a Consent Manager (optional for her; not mandatory for Acme)"
+    acme_gap: "Acme holds no consent state per person and no consent records, so it has nothing to update when a consent or withdrawal arrives from a Consent Manager."
+    basis: ["P-086", "P-089"]
+    controls: ["5.34"]
+    note: "The note found no section or rule that obliges a Data Fiduciary to use a Consent Manager; the registration duty in s.6(9) and Rule 4 falls on Consent Managers. The 'must be able to act on it' point is a reading of s.6(7). The RBI Account Aggregator framework is a separate regime and was not researched."
+  - id: D-07
+    obligation: "Processing without consent is lawful only under a listed legitimate use. For Acme the relevant ones are data a person volunteered for a purpose she has not objected to (s.7(a)), legal duties to disclose to the State (s.7(d)), court orders (s.7(e)) and employment (s.7(i)). There is no contract or legitimate-interest ground, so fraud checks need consent, one of these clauses or the s.17(1)(c) offence-prevention exemption, and analytics needs consent."
+    citation: "Act s.7(a), (d), (e), (i); s.17(1)"
+    source_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "where Acme processes without consent"
+    acme_gap: "Acme has not mapped a lawful ground to each data category. Support tickets (PD-07) and product analytics (PD-09) have no stated ground, and no privacy review has been done for any product. Employee data (PD-08) can rest on s.7(i), but this is not documented."
+    basis: ["P-085", "P-091", "P-093", "P-028"]
+    controls: ["5.34", "5.31"]
+    note: "s.17(1)(f) disapplies most of Chapter II and III (but not s.8(1) or s.8(5)) when ascertaining the finances of a loan defaulter of a 'financial institution' (IBC meaning). For PD-04 that exemption would mainly matter to the NBFC as Fiduciary (see D-22). Whether the NBFC or Acme fits the IBC definition was not assessed."
+  - id: D-08
+    obligation: "Engage a processor only under a valid contract, and include security-safeguard terms in it. Acme stays responsible for what its processors do on its behalf, whatever the contract says."
+    citation: "Act s.8(1), (2); Rule 6(1)(f)"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "for every processor that handles personal data Acme is Fiduciary for"
+    acme_gap: "Processors handling Acme's data, among them V-09 (tickets), V-10 (analytics), V-11 (SMS and email), V-02 (office suite), V-07 (screening) and V-12 (accounting), are on confidentiality clauses only; only V-01 has data-protection terms, on its own paper. Acme does no supplier due diligence, has no audit rights over any supplier, and found 14 SaaS tools it did not know about."
+    basis: ["P-077", "P-078", "P-079", "P-080", "P-091"]
+    controls: ["5.19", "5.20", "5.21", "5.22", "5.23", "5.34"]
+    note: "V-06 (KYC) handles PD-04 data, where Acme itself acts mainly as processor for the NBFC (D-22). Its contract also needs safeguard terms, but these must follow the NBFC's flow-down rather than Acme's own choices."
+  - id: D-09
+    obligation: "Where personal data is likely to be used for a decision that affects the Data Principal, or is shared with another Data Fiduciary, make sure it is complete, accurate and consistent."
+    citation: "Act s.8(3)"
+    source_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "where data feeds a decision about the person or is disclosed to another Data Fiduciary"
+    acme_gap: "No data-quality check is recorded. The Rewards CRM customer summary (PD-02) is a nightly copy that back-office apps can edit, with nothing to reconcile it with the source, and Acme Pay gives merchants (PD-06) no route to correct their data. For payer data (PD-05) the duty is the Fiduciary's, supported by Acme under contract (D-22)."
+    basis: ["P-047", "P-089"]
+    controls: ["5.34", "8.10"]
+    note: "s.17(3) lets the Government exempt notified classes (including startups) from s.8(3). A secondary source says none is notified; this was not checked against the Gazette."
+  - id: D-10
+    obligation: "Put in place reasonable security safeguards, including over processors, to prevent personal data breaches. Rule 6 sets the minimum: encryption, masking or tokens; access control; logging and monitoring that can detect and investigate unauthorised access; backups so processing can continue; keeping those logs for one year; and other technical and organisational measures. Processor contract terms (Rule 6(1)(f)) are covered in D-08 and D-22."
+    citation: "Act s.8(4), (5); Rule 6"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "Legacy disks, the CRM database and internal legacy traffic are unencrypted, 40% of laptops lack enforced encryption, and production data is copied unmasked into staging. There is no access review, legacy accounts are shared and the VPN has no MFA. Logs are kept for 30 to 90 days on the platform and a week on legacy hosts, nobody monitors security events, and backups have never been test-restored."
+    basis: ["P-050", "P-052", "P-053", "P-055", "P-062", "P-063", "P-064", "P-068", "P-069", "P-098", "P-110"]
+    controls: ["5.15", "8.2", "8.3", "8.5", "8.11", "8.13", "8.15", "8.16", "8.24", "5.34"]
+    note: "Penalty cap for breach of s.8(5): up to INR 250 crore. Saved cards in Rewards (P-098) have not been reviewed and sit outside the payment partner's tokenisation."
+  - id: D-11
+    obligation: "On becoming aware of any personal data breach, tell each affected Data Principal without delay, in plain language, what happened, the likely consequences, the mitigation and what she can do. Tell the Board without delay too, then send it a detailed report within 72 hours covering facts, causes, mitigation, who caused it, remediation and the notices sent."
+    citation: "Act s.8(6); Rule 7"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "Acme has no incident plan, no procedure for reporting to any authority, no evidence-handling procedure and no security monitoring to detect a breach. The 2025 customer list emailed to the wrong merchant was never logged or reported; under Rule 7 that would have needed both notices."
+    basis: ["P-063", "P-081", "P-082", "P-083", "P-084"]
+    controls: ["5.24", "5.25", "5.26", "5.27", "5.28", "5.5", "6.8"]
+    note: "The text has no materiality threshold: any personal data breach triggers both notices. The Board may allow more than 72 hours on written request. The s.2(u) definition of 'personal data breach' includes accidental disclosure, so a misdirected email counts. Penalty cap for s.8(6): up to INR 200 crore. CERT-In reporting (L-02) runs separately."
+  - id: D-12
+    obligation: "Erase personal data, and make processors erase it, once consent is withdrawn or the purpose is no longer served, whichever comes first, unless the law requires it to be kept. Set retention periods to match."
+    citation: "Act s.8(7), (8); Rule 8(1), (2); Third Schedule"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "No retention period is defined for any personal data. The CRM keeps every Rewards account since 2021, dormant ones included, support tickets are kept forever, analytics retention at V-10 is not recorded, and there is no evidence that erasure is passed on to processors."
+    basis: ["P-088", "P-091", "P-109"]
+    controls: ["8.10", "5.33", "5.34"]
+    note: "The only prescribed inactivity period (three years, Third Schedule) and its 48-hour pre-erasure notice (Rule 8(2)) apply to large e-commerce entities, online gaming intermediaries and social media intermediaries. A fintech is not one of these classes, and even if Rewards counted as e-commerce its 1.3 million accounts are below the 2 crore threshold. Acme still has to decide for itself when a purpose is no longer served. Erasure is limited by Rule 8(3) (D-13): some data, such as order records and processing logs, must be kept for at least one year from processing even after an account is deleted."
+  - id: D-13
+    obligation: "Whatever else applies, keep personal data, related traffic data and processing logs, including those held by processors, for at least one year from processing, then erase them unless another law needs longer. The Government may call for this information for Seventh Schedule purposes."
+    citation: "Rule 8(3); Seventh Schedule; Rule 23"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "Logs are kept for 90 days (cloud audit), 30 days (platform application) or a week (legacy hosts). The retention of the V-09 and V-10 logs, held outside India, is not recorded, and there is no schedule that keeps data for one year and then erases it."
+    basis: ["P-062", "P-111", "P-088"]
+    controls: ["8.15", "5.33", "8.10"]
+    note: "The text is clear; how the 'Seventh Schedule purposes' link (State uses) relates to the one-year log duty in Rule 6(1)(e) is not. Both point to one year, so both are treated as applying."
+  - id: D-14
+    obligation: "Publish, prominently on the website and app, the business contact details of a person who can answer questions about Acme's processing (a DPO only where one is required), and include them in every reply to a rights request."
+    citation: "Act s.8(9); Rule 9"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "The privacy policy names no data-protection contact, the Acme Later grievance officer covers lending complaints only, and no one has a privacy role; queries go to compliance ad hoc."
+    basis: ["P-012", "P-085", "P-090", "P-101"]
+    controls: ["5.34", "5.2"]
+  - id: D-15
+    obligation: "Run an effective grievance mechanism for Data Principals. Publish how to raise a grievance and the response period, which must be reasonable and no more than 90 days, and have the means to meet it. Principals must use this route before going to the Board."
+    citation: "Act s.8(10), s.13; Rule 14(3)"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: unverified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "There is no data-protection grievance route and no published response period. The only named grievance officer handles lending complaints, and the roughly 30 privacy requests emailed in 2026 were handled case by case without tracking."
+    basis: ["P-012", "P-089", "P-090"]
+    controls: ["5.34", "5.37"]
+    note: "Unverified because the 90-day point is the note's interpretive reading: Rule 14(3) caps the response period the Fiduciary publishes; it may not be a fixed deadline for each grievance."
+  - id: D-16
+    obligation: "Before processing a child's data, or the data of a person with a disability who has a lawful guardian, get verifiable consent from the parent or guardian and check that the parent is an identifiable adult. Do not process children's data in ways likely to harm their well-being, and do not track, behaviourally monitor or target ads at them."
+    citation: "Act s.9; Rules 10, 11, 12; Fourth Schedule"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    applies_if: "where Acme processes the data of a child or of a person with a disability under a lawful guardian (possible on Rewards: PD-01 to PD-03, PD-07, PD-09)"
+    acme_gap: "Rewards terms say users must be 18 or over, but sign-up neither asks for age nor checks it. Any child who signs up is sent marketing and tracked in analytics like everyone else. Acme Later verifies date of birth through KYC, so it is not affected."
+    basis: ["P-086", "P-087", "P-091"]
+    controls: ["5.34", "8.26"]
+    note: "Under s.2(f) a child is an individual under 18. No fintech class is exempt under the Fourth Schedule; the only item an onboarding flow could use is the Part B purpose of confirming the person is not a child. Penalty cap for s.9: up to INR 200 crore."
+  - id: D-17
+    obligation: "On request, give a Data Principal a summary of her personal data and how it is processed, and the identities of the other Fiduciaries and processors it was shared with, along with what was shared. Publish how to make a request and which identifier is needed."
+    citation: "Act s.11; Rule 14(1), (2)"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "Rewards (PD-01 to PD-03) has an export page that no one owns or tracks, and Acme Pay has no access route for merchants (PD-06); for payers (PD-05) the request is the Fiduciary's to answer, with Acme's support under D-22. Acme keeps no list of the processors and recipients it shares data with, and teams use SaaS tools IT does not know about, so a complete answer is not possible."
+    basis: ["P-079", "P-080", "P-089"]
+    controls: ["5.34", "5.9"]
+    note: "Neither the Act nor the Rules set a response time for access requests; only the grievance route has a published period (D-15)."
+  - id: D-18
+    obligation: "On request, correct inaccurate or misleading data, complete or update it, and erase data no longer needed for the purpose unless the law requires it to be kept."
+    citation: "Act s.12; Rule 14(1), (2)"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "The Rewards erasure page is untracked and there is no correction route. Email deletion requests (most of the roughly 30 in 2026) are handled case by case, and nothing makes sure an erasure reaches the CRM copy, backups or the processors (V-09, V-10, V-11)."
+    basis: ["P-047", "P-064", "P-089", "P-091"]
+    controls: ["5.34", "8.10"]
+    note: "An erasure request does not override Rule 8(3) (D-13): data such as order records and processing logs must be kept for at least one year from processing, then erased."
+  - id: D-19
+    obligation: "Let a Data Principal nominate another person to exercise her rights if she dies or becomes incapable, in line with the terms of service and applicable law."
+    citation: "Act s.14; Rule 14(4)"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "There is no record that any product offers a way to nominate someone; the rights routes Acme has (P-089) do not include one, and no record shows the Rewards terms address nomination."
+    basis: ["P-086", "P-089"]
+    controls: ["5.34"]
+  - id: D-20
+    obligation: "A Data Fiduciary may transfer personal data outside India unless the Government has restricted transfers to that country, and subject to any order on making data available to a foreign State. Any stricter Indian law on transfers continues to apply."
+    citation: "Act s.16; Rule 15"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: unverified
+    commencement: "13 May 2027 (phase 3; not yet in force)"
+    acme_gap: "Support tickets (PD-07, V-09) and product analytics (PD-09, V-10) are held outside India, along with both tools' logs, and the hosting location of V-11 and V-02 is not recorded. No DPDP restriction applies to these transfers today, but Acme has no list of its transfers and no one watches for a s.16(1) notification or Rule 15 order."
+    basis: ["P-091", "P-111"]
+    controls: ["5.14", "5.23", "5.31", "5.34"]
+    note: "Unverified because the absence of restrictions rests on searches with no hits: no s.16(1) country notification or Rule 15 order was found as of 2026-11-29 (medium confidence). s.16(2) keeps stricter Indian law. Whether it covers the RBI storage rule was not researched. L-03 binds Acme through the V-04 contract regardless. Payer data pasted into tickets (PD-05, P-091) is tracked under R-15 and D-22: for PD-05 it is a V-04 contract and RBI issue, not Acme's own s.16 duty, because s.16 restricts transfer 'by a Data Fiduciary'."
+  - id: D-21
+    obligation: "A Significant Data Fiduciary must appoint an India-based DPO who answers to the board, appoint an independent data auditor, carry out a DPIA and audit every 12 months with a report of significant findings to the Board, check that its algorithmic software does not put rights at risk, and keep in India any data the Government specifies."
+    citation: "Act s.10; Rule 13"
+    source_url: "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    verified_on: 2026-11-29
+    status: verified
+    commencement: "13 May 2027 (phase 3; not yet in force); the 12-month cycle runs from the date of notification"
+    applies_if: "if notified as a Significant Data Fiduciary (not notified, P-094)"
+    acme_gap: "If Acme were notified, it would have no DPO, no data auditor and no DPIA history: no privacy review has ever been done and no one has a privacy role."
+    basis: ["P-012", "P-093", "P-094"]
+    controls: ["5.34", "5.35", "5.2", "5.31"]
+    note: "No SDF notification and no Rule 13(4) localisation specification found as of 2026-11-29; this is based on searches with no hits. Penalty cap for s.10: up to INR 150 crore."
+  - id: D-22
+    obligation: "Role determination (not itself an obligation): for PD-04 (loans sourced and serviced for the NBFC V-05) and PD-05 (payer data handled as technology provider to V-04 and merchants), Acme acts mainly as a Data Processor and those parties are the Data Fiduciaries. Acme's duties there come through the contract, which must include safeguards, and the Fiduciary stays responsible. If Acme used that data for its own purposes it would become a Fiduciary for that use; no fact shows it does, but Rewards accounts are created by people who paid through Acme Pay (P-006), so any link between payer data and Rewards accounts may be such a use and needs checking. Because Acme brands Acme Later, chooses the KYC provider V-06 (DF-08) and holds PD-04 on its own platform, it may also decide purpose and means 'in conjunction with' the NBFC, which would make it a joint Fiduciary under s.2(i). Counsel should confirm the role."
+    citation: "Act s.2(i), (k); s.8(1), (2); Rule 6(1)(f)"
+    source_url: "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
+    verified_on: 2026-11-29
+    status: unverified
+    commencement: "s.2 definitions: 13 Nov 2025 (in force); s.8 and Rule 6: 13 May 2027 (phase 3; not yet in force)"
+    applies_if: "for PD-04 and PD-05, while Acme processes them only on the NBFC's, V-04's or merchants' behalf"
+    acme_gap: "Acme has not checked its practices against what V-04 and V-05 pass down. The NBFC's 2026 audit findings (no incident plan, no access review of borrower data) are still open, and payer data leaves India in support tickets despite the V-04 India-only term. Acme has no procedure to alert the Fiduciaries quickly to a breach so they can meet Rule 7."
+    basis: ["P-005", "P-006", "P-023", "P-081", "P-091", "P-095", "P-096", "P-097", "P-105"]
+    controls: ["5.19", "5.20", "5.31", "5.34"]
+    note: "Unverified because the note did not check every section for a direct statutory duty on Data Processors; none of the sections it read names one. Duties to expect by contract: safeguards (s.8(5), Rule 6(1)(f)), stopping on withdrawal (s.6(6)), erasure on instruction (s.8(7)), one-year logs (Rule 8(3), whose illustration names processors) and breach information for the Fiduciary's Rule 7 notices. The role decision itself is a factual judgement for counsel."

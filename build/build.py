@@ -205,11 +205,11 @@ def build_xlsx(data: dict, c: dict, path: Path) -> None:
             r.get("residual_score"), r.get("residual_level"), r.get("acceptance")] for r in data["risks"]],
           [7, 28, 12, 30, 30, 9, 14, 5, 5, 30, 7, 9, 16, 10, 24, 14, 40, 6, 6, 8, 9, 22])
     sheet(wb, "DPDP", ["ID", "Obligation", "Citation", "Commencement", "Applies if", "Status", "Verified on",
-                       "Source", "Acme gap", "Basis", "Controls"],
+                       "Source", "Acme gap", "Basis", "Controls", "Note"],
           [[o.get("id"), o.get("obligation"), o.get("citation"), cell(o.get("commencement")),
             o.get("applies_if"), o.get("status"), str(o.get("verified_on") or ""), o.get("source_url"),
-            o.get("acme_gap"), o.get("basis"), o.get("controls")] for o in data["dpdp"]],
-          [7, 40, 18, 14, 18, 11, 11, 30, 40, 14, 14])
+            o.get("acme_gap"), o.get("basis"), o.get("controls"), o.get("note")] for o in data["dpdp"]],
+          [7, 40, 18, 14, 18, 11, 11, 30, 40, 14, 14, 40])
     sheet(wb, "Roadmap", ["ID", "Window (days)", "Action", "Owner", "Addresses"],
           [[i.get("id"), i.get("window"), i.get("action"), i.get("owner"), i.get("addresses")]
            for i in data["roadmap"]], [8, 12, 60, 18, 24])
