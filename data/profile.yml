@@ -1,0 +1,923 @@
+# Acme Corp company profile and ISMS scope, v1 (pre-assessment).
+#
+# FICTIONAL ORGANISATION. PORTFOLIO EXERCISE. NOT A CERTIFICATION AUDIT.
+#
+# Facts (P-NNN) stand in for what an assessor would learn at a real client from interviews,
+# document review and walkthroughs. Every assessed "current state" in the gap assessment must
+# cite one or more of these IDs (or a pentest finding F-NN). This file was committed before
+# any control was assessed. Later changes are logged in docs/profile-changelog.md.
+#
+# Facts are written at the organisation and process level. Specific technical vulnerabilities
+# in the legacy environment come from the penetration test (F-NN), not from this file.
+
+meta:
+  version: 1
+  date: 2026-11-29
+  label: "Fictional organisation. Portfolio exercise. Not a certification audit."
+
+company:
+  name: "Acme Corp Payments Private Limited (fictional), trading as Acme Corp"
+  hq: "Bengaluru, Karnataka, India (fictional address)"
+  founded: 2019
+  employees: 200
+  contractors: 18
+
+facts:
+  # ---------------- Company and business ----------------
+  - id: P-001
+    area: company
+    text: "Acme Corp is a private limited company incorporated in India in 2019, headquartered in a leased office in Bengaluru. It has no other offices."
+  - id: P-002
+    area: company
+    text: "Acme has 200 employees and 18 long-term contractors (contract developers and support agents). Headcount by function: engineering 78, customer support and operations 36, sales and merchant success 32, product and design 14, finance 11, risk/compliance/legal 9, people (HR) and admin 9, IT 6, leadership 5."
+  - id: P-003
+    area: company
+    text: "Staff work hybrid: office attendance is expected 3 days a week; the rest is remote from home within India."
+  - id: P-004
+    area: company
+    text: "Product 'Acme Pay': payment-acceptance technology (API, hosted checkout, merchant dashboard) used by about 4,100 Indian online merchants to accept card, UPI and net-banking payments. Funds are collected and settled by Acme's payment partner (V-04), an RBI-authorised payment aggregator. Acme provides the technology and merchant support and never holds merchant funds."
+  - id: P-005
+    area: company
+    text: "Product 'Acme Later': a buy-now-pay-later option offered at Acme Pay checkout. The credit is extended by a partner NBFC (V-05); Acme sources and services the loans on the lender's behalf. About 85,000 consumers have an active BNPL plan."
+  - id: P-006
+    area: company
+    text: "Product 'Acme Rewards': a consumer points marketplace where people who have paid through Acme Pay create an account, collect points and redeem them for products and vouchers. About 1.3 million consumer accounts exist. In the companion penetration-test lab it is represented by OWASP Juice Shop (branded 'Acme Shop'); this assessment calls it Acme Rewards."
+  - id: P-007
+    area: company
+    text: "Acme Rewards was built in 2021 by an external development agency (V-08) and handed over to Acme. Since then a 4-person Acme team maintains it. The agency is no longer engaged."
+  - id: P-008
+    area: company
+    text: "Revenue comes from merchant discount fees (Acme Pay), a sourcing fee from the partner NBFC (Acme Later), and merchant-funded promotions on Acme Rewards. The company is venture funded and plans a Series C round in 2027; investors have asked for ISO/IEC 27001 certification as a condition."
+  - id: P-009
+    area: company
+    text: "Acme's customers and merchants are all in India. Acme does not offer services to people outside India."
+
+  # ---------------- Governance and roles ----------------
+  - id: P-010
+    area: governance
+    text: "The board has five directors: the two founders (CEO and CTO), two investor nominees and one independent director. The board meets quarterly. Information security has not been a standing board agenda item; it was discussed twice in 2026, both times about the investor certification request."
+  - id: P-011
+    area: governance
+    text: "There is no CISO. The IT Head reports to the CTO and is informally treated as the security lead, alongside running IT support and office infrastructure."
+  - id: P-012
+    area: governance
+    text: "The Head of Compliance reports to the CEO, leads a 9-person risk/compliance/legal team, and handles regulatory reporting, merchant KYC policy and lending-partner compliance. Privacy questions are routed to this team ad hoc; no one has a privacy or data-protection role in their job description."
+  - id: P-013
+    area: governance
+    text: "No information security committee or ISMS steering group exists. Security decisions are taken by the CTO, or escalated to the CEO when they need budget."
+  - id: P-014
+    area: governance
+    text: "Security spending has no separate budget line. Security tools are bought out of the engineering or IT budget case by case."
+  - id: P-015
+    area: governance
+    text: "Acme has decided to implement an ISMS aiming at ISO/IEC 27001:2022 certification by the end of 2027. This gap assessment is the first step. The CEO is the sponsor."
+
+  # ---------------- Policies and documentation ----------------
+  - id: P-016
+    area: policy
+    text: "An 'Information Security Policy' v1.0 (6 pages) was approved by the CEO in March 2023. It has not been reviewed or updated since. It is stored on the intranet and linked from the onboarding checklist."
+  - id: P-017
+    area: policy
+    text: "Apart from the 2023 Information Security Policy, the only security-related documents are an acceptable-use section in the HR handbook and a password guideline from 2022. There are no topic-specific policies for access control, incident management, supplier security, cryptography, backup or data protection."
+  - id: P-018
+    area: policy
+    text: "Engineering keeps runbooks for the Acme Pay platform in the company wiki (deployments, on-call, database failover). The legacy environment has no runbooks; knowledge sits with two long-serving engineers."
+  - id: P-019
+    area: policy
+    text: "Nobody checks whether staff follow the security policy. No internal audit or compliance check of information security has been done."
+
+  # ---------------- Risk management and compliance ----------------
+  - id: P-020
+    area: risk
+    text: "The compliance team keeps a spreadsheet risk register, mainly of regulatory and partner-contract items (about 40 rows). It contains six information security entries, added in 2024, with no likelihood/impact scoring method and no treatment owners."
+  - id: P-021
+    area: risk
+    text: "No information security risk assessment method is documented. No risk assessment covering information assets has been carried out."
+  - id: P-022
+    area: risk
+    text: "The compliance team tracks RBI circulars and lending-partner obligations in a register. There is no register of IT, cyber-security or data-protection legal requirements."
+  - id: P-023
+    area: risk
+    text: "The partner NBFC (V-05) audits Acme's lending-service operations once a year against its outsourcing contract. The 2026 audit raised two information security observations: no documented incident response plan, and no access review for staff who can see borrower data."
+  - id: P-024
+    area: risk
+    text: "Acme has never commissioned an independent review of its information security. In November 2026 it commissioned a penetration test of the legacy environment (the companion project); results are pending at the time of this profile."
+
+  # ---------------- Assets and classification ----------------
+  - id: P-025
+    area: assets
+    text: "No consolidated information asset inventory exists. Cloud resources on the Acme Pay platform are tagged by team. Legacy environment hosts are listed in an engineer's spreadsheet. Laptops are tracked by IT in a separate spreadsheet."
+  - id: P-026
+    area: assets
+    text: "No information classification scheme is defined. Documents and data are not labelled. Staff decide individually what to share and where."
+  - id: P-027
+    area: assets
+    text: "Asset ownership is not assigned formally. In practice the team that built a system is treated as its owner."
+
+  # ---------------- People ----------------
+  - id: P-028
+    area: people
+    text: "All employees go through background verification by a screening vendor (V-07) before joining: identity, address, education and previous employment. Contractors are not screened by Acme; their staffing agency is assumed to have done it, but contracts do not require it."
+  - id: P-029
+    area: people
+    text: "Employment contracts include confidentiality and IP-assignment clauses. Contractor agreements include a confidentiality clause. Neither refers to information security responsibilities or to the security policy."
+  - id: P-030
+    area: people
+    text: "New joiners get a 20-minute security slide deck at onboarding. There is no annual security awareness training, no phishing simulation, and no role-specific training (for example, secure coding for developers or privacy for support staff)."
+  - id: P-031
+    area: people
+    text: "The HR handbook has a disciplinary procedure for misconduct. It does not mention information security breaches by name."
+  - id: P-032
+    area: people
+    text: "When someone leaves, HR raises an IT ticket to disable accounts and collect the laptop. There is no target time for this. A 2026 spot check by the IT Head found three former contractors whose SaaS accounts were still active weeks after leaving."
+  - id: P-033
+    area: people
+    text: "Confidentiality obligations continue after employment under the contract. Leavers are not reminded of this at exit."
+  - id: P-034
+    area: people
+    text: "There is no remote-working policy. Remote staff use company laptops on home networks. Access to the legacy environment from outside the office goes through a VPN; the Acme Pay platform consoles and SaaS tools are reached directly over the internet with SSO."
+  - id: P-035
+    area: people
+    text: "There is no defined way for staff to report security events or weaknesses. In practice people message the IT Head on chat."
+
+  # ---------------- Physical ----------------
+  - id: P-036
+    area: physical
+    text: "The Bengaluru office is one leased floor in a multi-tenant commercial building. Building management controls the lobby with security guards, lobby CCTV and badge turnstiles."
+  - id: P-037
+    area: physical
+    text: "Entry to Acme's floor is by badge. Visitors sign a paper register at Acme's reception and are given a visitor badge, but are not escorted once inside."
+  - id: P-038
+    area: physical
+    text: "A small network room on the floor holds the office firewall, switches, Wi-Fi controller, a UPS and a NAS used by HR and finance for file storage. The room is locked with a key held by the admin team. There is no access log and no CCTV covering it."
+  - id: P-039
+    area: physical
+    text: "No production systems are hosted in the office. Production runs at the cloud provider (V-01) in its India data centres."
+  - id: P-040
+    area: physical
+    text: "The building provides fire detection and suppression. The network room has a UPS (about 30 minutes) maintained under an annual contract, and no separate cooling monitoring."
+  - id: P-041
+    area: physical
+    text: "There is no clear-desk or clear-screen rule. Laptops auto-lock only where MDM pushes the setting (see P-055)."
+  - id: P-042
+    area: physical
+    text: "USB storage devices are not restricted on laptops. The NAS has no encryption at rest."
+  - id: P-043
+    area: physical
+    text: "Old laptops are wiped by IT with a factory reset before resale or recycling. No certificate of destruction is kept. Failed NAS disks are kept in a drawer in the network room."
+  - id: P-044
+    area: physical
+    text: "Office cabling and the network room were set up by the building fit-out contractor. Network equipment maintenance is done by the IT team when something fails."
+
+  # ---------------- Environments and architecture ----------------
+  - id: P-045
+    area: technology
+    text: "Acme runs two environments. (1) The 'platform': Acme Pay and Acme Later, built since 2022 on the cloud provider's managed Kubernetes and managed database services in its Mumbai region. (2) The 'legacy environment': Acme Rewards and internal back-office systems on self-managed virtual machines in a separate network at the same provider. The legacy environment predates the platform and is planned for retirement, but no date is set."
+  - id: P-046
+    area: technology
+    text: "The legacy environment has two network segments. A DMZ holds the internet-facing Acme Rewards web application and the intranet application server. An internal segment holds the session cache and the CRM database. The intranet server is connected to both segments. Acme Rewards has no connection to the internal segment."
+  - id: P-047
+    area: technology
+    text: "The intranet application server runs Apache Tomcat 8.0.43. Acme's back-office web apps (merchant onboarding queue, rewards catalogue admin, support lookups) are deployed to it. The session cache runs Redis 4.0.14 and is used by the back-office apps. The CRM database runs MariaDB 10.11 and holds a customer summary for Acme Rewards (name, city, card last four digits, lifetime purchase value), loaded nightly from Acme Rewards by a back-office job on the intranet server."
+  - id: P-048
+    area: technology
+    text: "Platform deployments run through a CI/CD pipeline with pull-request review, automated tests and dependency scanning. Legacy environment changes are deployed by hand by the two legacy engineers, with no review step and no change record."
+  - id: P-049
+    area: technology
+    text: "The legacy environment has no separate test or staging environment; changes are tried directly in production. The platform has separate development, staging and production accounts."
+  - id: P-050
+    area: technology
+    text: "Copies of production data are sometimes restored to platform staging to debug customer issues. Nothing masks or removes personal data in those copies."
+
+  # ---------------- Identity and access ----------------
+  - id: P-051
+    area: access
+    text: "Staff use a cloud office suite (V-02) for email, documents and single sign-on (SSO). MFA is enforced for all suite accounts. Most SaaS tools are connected to SSO."
+  - id: P-052
+    area: access
+    text: "The legacy environment does not use SSO. Each system there has its own access control, set up by the legacy engineers with no common standard. Where accounts exist they are local accounts created on request, and some are shared between team members."
+  - id: P-053
+    area: access
+    text: "Access is granted when a manager asks for it in chat or a ticket. There is no role-based access matrix and no periodic access review, on the platform or in the legacy environment."
+  - id: P-054
+    area: access
+    text: "Administrator access to the cloud provider account is held by 6 engineers through SSO with MFA. The cloud root account credentials are in a password manager vault shared by the CTO and the IT Head. Privileged actions are not separately approved or recorded beyond the provider's default audit trail."
+  - id: P-075
+    area: access
+    text: "Database and service accounts in the legacy environment are created by the legacy engineers when needed. Their privileges are not reviewed."
+  - id: P-076
+    area: access
+    text: "Source code for both environments is held in a hosted Git service (V-03), connected to SSO. All 78 engineers and the contract developers have read access to every repository."
+
+  # ---------------- Endpoints ----------------
+  - id: P-055
+    area: endpoint
+    text: "Staff use company laptops (Windows and macOS). Laptops issued since January 2025 (about 60%) are enrolled in MDM, which enforces disk encryption, a screen lock and OS updates. The other ~40% are not enrolled and have none of these enforced."
+  - id: P-056
+    area: endpoint
+    text: "Users are local administrators on their laptops and can install any software. Laptops run only the operating system's built-in anti-malware; there is no EDR."
+  - id: P-057
+    area: endpoint
+    text: "Staff may read email and chat on personal phones through the suite's mobile apps. No mobile device management or app protection policy is applied to personal phones."
+
+  # ---------------- Operations ----------------
+  - id: P-058
+    area: operations
+    text: "The platform scales automatically on the managed Kubernetes service, and the platform team reviews capacity monthly. Legacy VMs have fixed sizes and no capacity monitoring."
+  - id: P-059
+    area: operations
+    text: "Patching: platform container images are rebuilt weekly with dependency updates. Legacy VMs and their middleware (Tomcat, Redis, MariaDB) have no patch schedule; they are updated only when something breaks."
+  - id: P-060
+    area: operations
+    text: "No vulnerability scanning of hosts or web applications is done apart from the platform pipeline's dependency scanning. Acme does not subscribe to vendor or CERT-In advisories in any organised way."
+  - id: P-061
+    area: operations
+    text: "No hardening baseline or secure configuration standard exists for servers, middleware or cloud services. Platform infrastructure is defined as code; legacy hosts are configured by hand."
+  - id: P-062
+    area: operations
+    text: "Logging: the cloud provider's audit logs are on at default settings (90-day retention). Platform application logs go to the provider's log service with 30-day retention. Legacy hosts keep logs locally, rotated weekly. There is no SIEM and no central log review."
+  - id: P-063
+    area: operations
+    text: "Monitoring: the platform has uptime and error-rate alerts to an on-call rota. Nobody monitors security events on either environment. The legacy environment has no monitoring apart from a public uptime check on Acme Rewards."
+  - id: P-064
+    area: operations
+    text: "Backups: platform managed databases have automatic daily snapshots kept for 7 days. The legacy CRM database is dumped nightly by a script on the session-cache host to its local disk, then copied to object storage. Neither backup has ever been test-restored."
+  - id: P-065
+    area: operations
+    text: "Platform services run across multiple availability zones in the Mumbai region. Legacy environment VMs are single instances in one zone. There is no disaster recovery site and no business continuity or ICT continuity plan."
+  - id: P-066
+    area: operations
+    text: "Time synchronisation: platform services use the cloud provider's time service. Legacy VMs use their operating system's default public NTP pool. No one has checked clock consistency across systems."
+  - id: P-067
+    area: operations
+    text: "No data loss prevention tooling is used. Web browsing is not filtered on laptops or the office network."
+
+  # ---------------- Network and cryptography ----------------
+  - id: P-068
+    area: network
+    text: "Public endpoints of the platform and of Acme Rewards use HTTPS with certificates managed by the cloud provider. Traffic inside the legacy environment (application to cache and database) is not encrypted."
+  - id: P-069
+    area: network
+    text: "Platform databases and object storage are encrypted at rest with provider-managed keys. Legacy VM disks and the CRM database are not encrypted at rest."
+  - id: P-070
+    area: network
+    text: "Network access between legacy segments is controlled by cloud security groups set up in 2021 and not reviewed since. The platform network is segmented by Kubernetes namespaces and security groups defined in code."
+  - id: P-071
+    area: network
+    text: "There is no cryptography or key-management policy. On Acme Pay, card numbers are never stored by Acme: card data is tokenised by the payment partner (V-04), and Acme keeps only the token and the last four digits."
+
+  # ---------------- Development ----------------
+  - id: P-072
+    area: development
+    text: "There is no documented secure development lifecycle. Platform teams write security requirements informally in tickets. No threat modelling is done."
+  - id: P-073
+    area: development
+    text: "Platform code goes through peer review in pull requests, but there is no secure coding standard and no static analysis (SAST) or dynamic testing (DAST) in the pipeline. Legacy code has no review."
+  - id: P-074
+    area: development
+    text: "Acme Rewards was accepted from the agency (V-08) in 2021 without security testing or a security clause in the development contract."
+
+  # ---------------- Suppliers and cloud ----------------
+  - id: P-077
+    area: suppliers
+    text: "Suppliers are onboarded by procurement with a commercial checklist (pricing, legal entity, GST). No security due diligence is done, except that engineering looked at the cloud provider's published certifications in 2022."
+  - id: P-078
+    area: suppliers
+    text: "Supplier contracts include standard confidentiality clauses. Only three contracts have security or data-protection terms, all on the other party's standard paper: the cloud provider (V-01), the payment partner (V-04) and the partner NBFC (V-05). In the V-04 and V-05 contracts the obligations and audit rights run towards Acme (P-095, P-096, P-023). No contract gives Acme audit rights over a supplier."
+  - id: P-079
+    area: suppliers
+    text: "No one monitors suppliers' security or reviews supplier services on a schedule. No list of critical suppliers exists."
+  - id: P-080
+    area: suppliers
+    text: "Cloud use has no documented policy. Teams sign up for SaaS tools with a company card and connect them to SSO when they remember to. IT found 14 SaaS tools in use that it did not know about during a 2026 expense review."
+
+  # ---------------- Incidents and continuity ----------------
+  - id: P-081
+    area: incident
+    text: "There is no incident management policy, plan or playbook. Platform outages are handled by the on-call engineer, with a post-mortem in the wiki. Security incidents have no defined handling; they would be escalated to the IT Head and the CTO."
+  - id: P-082
+    area: incident
+    text: "Acme has had no security incident it knows of. In 2025 a support agent emailed a customer list to the wrong merchant. It was handled by asking the recipient to delete it. It was not logged as an incident and was not reported outside Acme."
+  - id: P-083
+    area: incident
+    text: "Acme has not designated a point of contact for CERT-In and has no procedure for reporting cyber incidents to CERT-In or any other authority."
+  - id: P-084
+    area: incident
+    text: "There is no procedure for collecting and preserving evidence after an incident."
+
+  # ---------------- Personal data and privacy ----------------
+  - id: P-085
+    area: privacy
+    text: "The website privacy policy was last updated in 2023. It describes data collected in general terms. It does not name a contact for data-protection queries, describe Data Principal rights or list the purposes for each category of data."
+  - id: P-086
+    area: privacy
+    text: "Acme Rewards terms of use state that creating an account means accepting the terms and the privacy policy. There is no separate consent for marketing: SMS and email marketing go to all account holders, with an opt-out link. No record is kept of which notice version a person saw."
+  - id: P-087
+    area: privacy
+    text: "Acme Rewards terms say users must be 18 or older. Sign-up does not ask for age or check it. Acme Later applicants are adults by design, because KYC (V-06) verifies the date of birth."
+  - id: P-088
+    area: privacy
+    text: "No retention periods are defined for personal data. The CRM database holds every Acme Rewards account created since 2021, including dormant ones. Support tickets are kept indefinitely."
+  - id: P-089
+    area: privacy
+    text: "Acme Rewards has self-service 'request data export' and 'request data erasure' pages, built by the agency (V-08). No one at Acme owns the handling of these requests and they are not tracked. Acme Pay and Acme Later have no such route. Other requests arrive by email to support and are handled case by case; about 30 arrived that way in 2026, mostly deletion requests."
+  - id: P-090
+    area: privacy
+    text: "For Acme Later, a grievance redressal officer is named on the website and in the app, as the lending partner requires. This role covers lending complaints only, not data-protection requests."
+  - id: P-091
+    area: privacy
+    text: "Customer support uses a ticketing SaaS (V-09) whose data is hosted outside India. Consumer tickets contain names, email addresses, phone numbers and order details. Merchant tickets contain merchant contact details and often transaction references and payer names that agents paste in while investigating payments. No rule limits what goes into a ticket. A product analytics SaaS (V-10), also hosted outside India, receives pseudonymous user IDs and in-app events from Acme Rewards."
+  - id: P-092
+    area: privacy
+    text: "The platform stores payment transaction data and card tokens only in the cloud provider's India region and at the payment partner (V-04). Support tickets (P-091) are outside this arrangement."
+  - id: P-093
+    area: privacy
+    text: "No data protection impact assessment or privacy review has been done for any product."
+  - id: P-095
+    area: regulatory
+    text: "Acme is not itself authorised by RBI as a payment aggregator. For Acme Pay it acts as a technology provider (payment gateway, no handling of funds) to the payment partner V-04, which holds the RBI authorisation. The partner contract requires Acme to follow the partner's security requirements, to store payment data only in India, and to support the partner's audits."
+  - id: P-096
+    area: regulatory
+    text: "For Acme Later, Acme acts as a lending service provider (LSP) for the partner NBFC (V-05). RBI's digital lending rules reach Acme through the NBFC outsourcing contract, which requires borrower data to be stored in India, collected only with consent, and limited to what the lender needs."
+  - id: P-097
+    area: regulatory
+    text: "Acme has not checked its own practices against the security and data-storage requirements that the payment partner (V-04) and the NBFC (V-05) pass down to it. The NBFC's 2026 audit (P-023) is the only external check so far."
+  - id: P-094
+    area: privacy
+    text: "Acme has not been notified by the Central Government as a Significant Data Fiduciary. This assessment assumes Acme is not one. Obligations that apply only to Significant Data Fiduciaries are assessed as 'if notified'."
+
+  - id: P-098
+    area: privacy
+    text: "Acme Rewards lets account holders save payment cards for checkout, a feature built by the agency (V-08). How saved cards are stored has not been reviewed since handover, and Rewards is not covered by the payment partner's card tokenisation (P-071)."
+  - id: P-099
+    area: governance
+    text: "No information security objectives are set. Engineering has platform reliability targets (uptime and error-rate goals) but no security goals or plans to reach them."
+  - id: P-100
+    area: people
+    text: "The IT Head has a general IT administration background and no security qualification or formal security training. No one at Acme holds a security or privacy certification. Competence requirements for security roles are not defined."
+  - id: P-101
+    area: governance
+    text: "No plan says who communicates about information security, to whom and when. The CEO speaks to investors and media; the Head of Compliance speaks to the partners (V-04, V-05) and regulators. Customers have no published security contact."
+  - id: P-102
+    area: policy
+    text: "The wiki keeps page history, but documents have no owner, version number, approval step or review date. The 2023 policy is a PDF on the intranet that records only its v1.0 approval. Anyone in the company can edit most wiki pages."
+  - id: P-103
+    area: governance
+    text: "No information security metrics are collected or reported."
+  - id: P-104
+    area: governance
+    text: "There is no management review of information security. The two 2026 board discussions (P-010) had no defined inputs, and the only recorded decision was to commission this assessment."
+  - id: P-105
+    area: risk
+    text: "The two 2026 NBFC audit observations (P-023) are recorded in the compliance spreadsheet with owner 'IT' and no due date; both were open at the time of this profile. No other process tracks security issues to closure or looks for their root cause."
+  - id: P-106
+    area: access
+    text: "On the platform, a pull request needs approval from a second engineer before merge, but the 6 cloud administrators (P-054) can change production outside the pipeline."
+  - id: P-117
+    area: access
+    text: "In the legacy environment the same two engineers write, deploy and administer everything (P-048); no duty is separated."
+  - id: P-118
+    area: operations
+    text: "Outgoing bank payments need two approvers in the bank's portal."
+  - id: P-107
+    area: operations
+    text: "No rules govern how information is shared outside Acme. Staff share files by office-suite links and email attachments. Merchant settlement reports are emailed to merchants as spreadsheets. Data exchanges with V-04, V-05 and V-06 run over their APIs."
+  - id: P-108
+    area: policy
+    text: "Finance tracks commercial software licences for renewal. Open-source licences of code dependencies are not reviewed."
+  - id: P-109
+    area: policy
+    text: "Finance keeps financial records in an accounting SaaS (V-12) for the period it understands tax law to require. Contracts are kept in a shared office-suite folder. There is no retention schedule for other records."
+  - id: P-110
+    area: access
+    text: "The legacy environment VPN uses individual accounts with a username and password only; MFA is not enabled. VPN accounts are created by the legacy engineers."
+  - id: P-111
+    area: operations
+    text: "Cloud audit logs and platform application logs are stored in the cloud provider's India region. Legacy host logs stay on the hosts (P-062). The ticketing and analytics SaaS tools (V-09, V-10) keep their own logs outside India."
+  - id: P-112
+    area: access
+    text: "Engineers on the legacy team have shell access with full administrator rights on all legacy VMs. Use of system utilities is not restricted or logged beyond default operating-system logs."
+  - id: P-113
+    area: network
+    text: "The office has a single internet link from one ISP (V-13). Office firewall rules were set up at fit-out and have not been reviewed. No security requirements are agreed with the ISP."
+  - id: P-114
+    area: development
+    text: "Platform application secrets are kept in the cloud provider's secrets manager. CI pipeline secrets are stored in the Git service's (V-03) pipeline settings, readable by repository administrators. The legacy environment has no secrets-management tool."
+  - id: P-115
+    area: development
+    text: "No secure architecture or engineering principles are documented. The CTO reviews major platform designs informally; legacy changes get no design review."
+  - id: P-116
+    area: risk
+    text: "The November 2026 penetration test (P-024) was authorised in writing by the CTO with a defined scope. It runs against an isolated replica of the legacy environment, not against production, so testing cannot disrupt live services or touch real customer data."
+
+# ---------------- Roles ----------------
+roles:
+  - id: ROLE-CEO
+    title: "Chief Executive Officer"
+    notes: "Co-founder. ISMS sponsor (P-015). Approves policies today (P-016)."
+  - id: ROLE-CTO
+    title: "Chief Technology Officer"
+    notes: "Co-founder. Owns engineering and IT. Takes security decisions (P-013)."
+  - id: ROLE-ITH
+    title: "IT Head"
+    notes: "Reports to the CTO. Informal security lead (P-011). Runs IT support and office infrastructure."
+  - id: ROLE-HOC
+    title: "Head of Compliance"
+    notes: "Reports to the CEO. Regulatory reporting, KYC policy, lending-partner compliance. Privacy queries routed here ad hoc (P-012)."
+  - id: ROLE-HOE-PLATFORM
+    title: "Engineering Manager, Platform"
+    notes: "Owns Acme Pay / Acme Later engineering, CI/CD and on-call."
+  - id: ROLE-HOE-LEGACY
+    title: "Engineering Lead, Legacy and Rewards"
+    notes: "Leads the 4-person team that maintains Acme Rewards and the legacy environment (P-007)."
+  - id: ROLE-HOOPS
+    title: "Head of Support and Operations"
+    notes: "Owns customer support (36 staff) and the ticketing SaaS."
+  - id: ROLE-HOP
+    title: "Head of People"
+    notes: "Owns HR processes: screening, onboarding, offboarding, disciplinary."
+  - id: ROLE-CFO
+    title: "Chief Financial Officer"
+    notes: "Owns procurement and finance systems."
+  - id: ROLE-GRO
+    title: "Grievance Redressal Officer (lending)"
+    notes: "Named for Acme Later lending complaints only (P-090). Sits in the compliance team."
+
+# ---------------- Assets ----------------
+# owner = accountable role. lab_host = matching host in the companion pentest lab, if any.
+assets:
+  - id: A-01
+    name: "Acme Rewards web application"
+    type: application
+    environment: legacy
+    owner: ROLE-HOE-LEGACY
+    lab_host: shop
+    personal_data: true
+    description: "Internet-facing consumer points marketplace and its REST API, in the legacy DMZ. Keeps its own embedded datastore for accounts, orders, addresses and saved payment cards."
+    facts: [P-006, P-007, P-046, P-074, P-089, P-098]
+  - id: A-02
+    name: "Intranet application server"
+    type: server
+    environment: legacy
+    owner: ROLE-HOE-LEGACY
+    lab_host: intranet
+    personal_data: true
+    description: "Apache Tomcat 8.0.43 hosting internal back-office apps; connected to both the DMZ and the internal segment."
+    facts: [P-046, P-047, P-052]
+  - id: A-03
+    name: "Session cache"
+    type: server
+    environment: legacy
+    owner: ROLE-HOE-LEGACY
+    lab_host: cache
+    personal_data: true
+    description: "Redis 4.0.14 cache used by the intranet back-office apps, in the internal segment. The nightly CRM backup script runs on this host."
+    facts: [P-046, P-047, P-064, P-075]
+  - id: A-04
+    name: "CRM database"
+    type: database
+    environment: legacy
+    owner: ROLE-HOE-LEGACY
+    lab_host: db
+    personal_data: true
+    description: "MariaDB 10.11 holding a customer summary for Acme Rewards (name, city, card last four digits, lifetime purchase value), in the internal segment."
+    facts: [P-047, P-069, P-075, P-088]
+  - id: A-05
+    name: "Acme Pay platform"
+    type: application
+    environment: platform
+    owner: ROLE-HOE-PLATFORM
+    personal_data: true
+    description: "Payment-acceptance API, hosted checkout and merchant dashboard on managed Kubernetes."
+    facts: [P-004, P-045, P-048]
+  - id: A-06
+    name: "Acme Later lending module"
+    type: application
+    environment: platform
+    owner: ROLE-HOE-PLATFORM
+    personal_data: true
+    description: "BNPL application flow, KYC integration, loan servicing data exchanged with the partner NBFC."
+    facts: [P-005, P-045]
+  - id: A-07
+    name: "Platform databases and object storage"
+    type: database
+    environment: platform
+    owner: ROLE-HOE-PLATFORM
+    personal_data: true
+    description: "Managed databases holding merchant, transaction, card-token and borrower data; object storage for KYC documents and legacy backups."
+    facts: [P-045, P-064, P-069, P-092]
+  - id: A-08
+    name: "Cloud provider account and consoles"
+    type: service
+    environment: both
+    owner: ROLE-CTO
+    personal_data: false
+    description: "Administrative control plane for both environments."
+    facts: [P-054, P-062]
+  - id: A-09
+    name: "Source code repositories and CI/CD"
+    type: service
+    environment: both
+    owner: ROLE-HOE-PLATFORM
+    personal_data: false
+    description: "Hosted Git service and pipelines for both environments."
+    facts: [P-048, P-076]
+  - id: A-10
+    name: "Office suite and SSO identity provider"
+    type: service
+    environment: corporate
+    owner: ROLE-ITH
+    personal_data: true
+    description: "Email, documents, chat and SSO for all staff."
+    facts: [P-051]
+  - id: A-11
+    name: "Staff laptops"
+    type: endpoint
+    environment: corporate
+    owner: ROLE-ITH
+    personal_data: true
+    description: "About 220 company laptops (Windows and macOS)."
+    facts: [P-055, P-056]
+  - id: A-12
+    name: "Office network and network room"
+    type: facility
+    environment: corporate
+    owner: ROLE-ITH
+    personal_data: false
+    description: "Firewall, switches, Wi-Fi, UPS in the Bengaluru office."
+    facts: [P-036, P-038, P-040]
+  - id: A-13
+    name: "HR and finance file store (NAS)"
+    type: storage
+    environment: corporate
+    owner: ROLE-HOP
+    personal_data: true
+    description: "On-premises NAS in the network room holding employee records and finance files."
+    facts: [P-038, P-042]
+  - id: A-14
+    name: "Customer support ticketing"
+    type: service
+    environment: corporate
+    owner: ROLE-HOOPS
+    personal_data: true
+    description: "SaaS ticketing system hosted outside India (V-09)."
+    facts: [P-088, P-091]
+  - id: A-15
+    name: "Compliance and risk records"
+    type: information
+    environment: corporate
+    owner: ROLE-HOC
+    personal_data: true
+    description: "Merchant KYC policy records, regulatory submissions, the risk register spreadsheet."
+    facts: [P-020, P-022]
+
+# ---------------- Data flows ----------------
+data_flows:
+  - {id: DF-01, from: "Consumer browser / app", to: A-01, data: "Account sign-up and login, profile, orders, points, saved cards", transport: "HTTPS"}
+  - {id: DF-02, from: A-02, to: A-01, data: "Nightly back-office job pulls the customer summary from Acme Rewards", transport: "Unencrypted, within the DMZ"}
+  - {id: DF-03, from: A-02, to: A-04, data: "Load of the customer summary; back-office lookups and edits", transport: "Unencrypted, internal segment"}
+  - {id: DF-04, from: A-02, to: A-03, data: "Back-office session and cache data", transport: "Unencrypted, internal segment"}
+  - {id: DF-05, from: A-03, to: A-07, data: "Nightly CRM database dump", transport: "Provider API over TLS"}
+  - {id: DF-06, from: "Merchant checkout", to: A-05, data: "Payment requests; card data goes to the payment partner's hosted fields, not to Acme", transport: "HTTPS"}
+  - {id: DF-07, from: A-05, to: V-04, data: "Payment authorisation; tokens and last four digits returned", transport: "HTTPS / API"}
+  - {id: DF-08, from: A-06, to: V-06, data: "Applicant identity details and documents for verification", transport: "HTTPS / API"}
+  - {id: DF-09, from: A-06, to: V-05, data: "Loan applications, KYC results, repayment data", transport: "HTTPS / API"}
+  - {id: DF-10, from: "Consumers, merchants and support staff", to: A-14, data: "Ticket contents: contact details, order details, and in merchant tickets transaction references and payer names (P-091). Hosted outside India.", transport: "HTTPS"}
+  - {id: DF-11, from: A-01, to: V-10, data: "Pseudonymous user ID and in-app events. Hosted outside India.", transport: "HTTPS"}
+  - {id: DF-12, from: A-05, to: V-11, data: "Mobile numbers and email addresses; OTPs and transaction alerts", transport: "HTTPS / API"}
+  - {id: DF-13, from: A-01, to: V-11, data: "Mobile numbers and email addresses; OTPs and marketing messages", transport: "HTTPS / API"}
+
+# ---------------- Personal data inventory ----------------
+# basis_claimed: the ground Acme relies on today, as stated by Acme. Whether it holds under the
+# DPDP Act is assessed in the DPDP mapping, not here. location: where the data is stored.
+personal_data:
+  - id: PD-01
+    category: "Rewards account data: name, email, mobile number, password hash, delivery address"
+    principals: "Consumers (about 1.3 million accounts)"
+    purpose: "Account management, order fulfilment"
+    basis_claimed: "Acceptance of terms and privacy policy at sign-up (P-086)"
+    assets: [A-01]
+    location: "India (legacy environment, cloud India region)"
+    retention: "Not defined (P-088)"
+    children_possible: true
+    facts: [P-006, P-086, P-087, P-088]
+  - id: PD-02
+    category: "Rewards order history, points balance and saved payment cards (A-01); CRM customer summary: name, city, card last four digits, lifetime purchase value (A-04)"
+    principals: "Consumers"
+    purpose: "Rewards operation, promotions, back-office support"
+    basis_claimed: "Acceptance of terms and privacy policy at sign-up (P-086)"
+    assets: [A-01, A-04]
+    location: "India (legacy environment, cloud India region)"
+    retention: "Not defined (P-088)"
+    children_possible: true
+    facts: [P-047, P-088, P-098]
+  - id: PD-03
+    category: "Marketing contact data: mobile number, email, preferences"
+    principals: "Consumers"
+    purpose: "Marketing SMS and email"
+    basis_claimed: "Opt-out only (P-086)"
+    assets: [A-01]
+    location: "India; shared with the SMS/email gateway V-11 (its hosting location is not recorded)"
+    retention: "Not defined"
+    children_possible: true
+    facts: [P-086]
+  - id: PD-04
+    category: "BNPL applicant and borrower data: name, PAN, date of birth, address, income declared, KYC result, repayment history"
+    principals: "BNPL applicants and borrowers (about 85,000 active)"
+    purpose: "Loan sourcing and servicing for the partner NBFC"
+    basis_claimed: "Consent in the application flow"
+    assets: [A-06, A-07]
+    location: "India (platform, cloud India region); shared with V-05 and V-06"
+    retention: "Per lending-partner contract; not defined by Acme"
+    children_possible: false
+    facts: [P-005, P-087, P-096]
+  - id: PD-05
+    category: "Payer transaction data: payer name, contact, transaction amount, card token and last four digits, UPI ID"
+    principals: "Customers of Acme's merchants"
+    purpose: "Payment processing, dispute handling"
+    basis_claimed: "Necessary for the payment the person asked for"
+    assets: [A-05, A-07]
+    location: "India (platform, cloud India region) and V-04; payer names and transaction references also end up in support tickets outside India (P-091)"
+    retention: "Not defined"
+    children_possible: true
+    facts: [P-071, P-091, P-092, P-095]
+  - id: PD-06
+    category: "Merchant KYC: business documents, director/proprietor names, PAN, bank account details"
+    principals: "Merchant proprietors and directors"
+    purpose: "Merchant onboarding and due diligence"
+    basis_claimed: "Required for onboarding"
+    assets: [A-07, A-02, A-15]
+    location: "India (platform storage, back-office apps, compliance records)"
+    retention: "Not defined"
+    children_possible: false
+    facts: [P-004, P-047]
+  - id: PD-07
+    category: "Support ticket contents: name, email, phone, order details, free-text messages; in merchant tickets also payer names and transaction references"
+    principals: "Consumers, merchants, merchants' customers"
+    purpose: "Customer support"
+    basis_claimed: "Not stated"
+    assets: [A-14]
+    location: "Outside India (V-09)"
+    retention: "Indefinite (P-088)"
+    children_possible: true
+    facts: [P-088, P-091]
+  - id: PD-08
+    category: "Employee and contractor records: identity, address, background check results, bank details, payroll"
+    principals: "Employees, contractors, candidates"
+    purpose: "Employment"
+    basis_claimed: "Employment"
+    assets: [A-13, A-10]
+    location: "Office NAS in Bengaluru; office suite V-02 (its hosting location is not recorded)"
+    retention: "Not defined"
+    children_possible: false
+    facts: [P-028, P-038]
+  - id: PD-09
+    category: "Product analytics events linked to a pseudonymous user ID"
+    principals: "Consumers"
+    purpose: "Product analytics"
+    basis_claimed: "Not stated"
+    assets: [A-01]
+    location: "Outside India (V-10)"
+    retention: "Set by the vendor's default; not reviewed"
+    children_possible: true
+    facts: [P-091]
+
+# ---------------- Suppliers ----------------
+# Generic descriptions only. No real company is named or implied.
+vendors:
+  - id: V-01
+    service: "Public cloud provider (IaaS, managed Kubernetes, databases, storage), India region"
+    data: "All production data"
+    criticality: critical
+  - id: V-02
+    service: "Cloud office suite and SSO identity provider"
+    data: "Staff identities, email, documents"
+    criticality: critical
+  - id: V-03
+    service: "Hosted Git and CI service"
+    data: "Source code, pipeline secrets"
+    criticality: high
+  - id: V-04
+    service: "Payment partner: RBI-authorised payment aggregator, card processing and tokenisation (P-095)"
+    data: "Card data and merchant funds (for Acme Pay, Acme holds only tokens and last four digits, P-071)"
+    criticality: critical
+  - id: V-05
+    service: "Partner NBFC (lender for Acme Later)"
+    data: "Borrower data"
+    criticality: critical
+  - id: V-06
+    service: "KYC verification provider"
+    data: "Applicant identity details and documents"
+    criticality: high
+  - id: V-07
+    service: "Employee background screening provider"
+    data: "Candidate identity, address, education, employment history"
+    criticality: medium
+  - id: V-08
+    service: "Software development agency (built Acme Rewards in 2021; no longer engaged)"
+    data: "Had access to the Acme Rewards code and data during development"
+    criticality: low
+  - id: V-09
+    service: "Customer support ticketing SaaS (hosted outside India)"
+    data: "Support tickets with customer contact details"
+    criticality: high
+  - id: V-10
+    service: "Product analytics SaaS (hosted outside India)"
+    data: "Pseudonymous user IDs and in-app events"
+    criticality: medium
+  - id: V-11
+    service: "SMS and email gateway"
+    data: "Mobile numbers, email addresses, message content"
+    criticality: high
+  - id: V-12
+    service: "Accounting SaaS"
+    data: "Financial records (P-109)"
+    criticality: medium
+  - id: V-13
+    service: "Office internet service provider"
+    data: "Office network traffic in transit (P-113)"
+    criticality: medium
+
+# ---------------- ISMS scope (clause 4.3) ----------------
+scope:
+  statement: >-
+    The information security management system of Acme Corp covers the design, development,
+    operation and support of the Acme Pay payment-acceptance platform, the Acme Later
+    buy-now-pay-later service and the Acme Rewards consumer marketplace, including the cloud
+    platform and legacy environments that host them, the corporate IT services that support them,
+    the Bengaluru office, and all employees and contractors, in line with the Statement of
+    Applicability.
+  includes:
+    - "Both environments: platform and legacy (P-045)"
+    - "Corporate IT: office suite and SSO, laptops, office network, HR/finance NAS (A-10 to A-13)"
+    - "The Bengaluru office (P-001, P-036)"
+    - "All employees and contractors (P-002)"
+    - "Suppliers, as far as their services handle Acme information (V-01 to V-13)"
+  excludes:
+    - item: "The partner NBFC's own lending systems and credit decisions"
+      reason: "Operated and controlled by the NBFC (V-05). Acme's interface to it (DF-09) and the data Acme holds are in scope."
+    - item: "The payment partner's own systems: hosted card fields, card processing, tokenisation and settlement"
+      reason: "Operated and controlled by V-04 under its RBI authorisation. Acme's interfaces to it (DF-06, DF-07) and the tokens and data Acme holds are in scope."
+    - item: "Physical security of the cloud provider's data centres"
+      reason: "Operated by the provider (V-01) under shared responsibility. Acme's oversight of the provider stays in scope."
+  interfaces:
+    - "Payment partner API (DF-07)"
+    - "KYC provider API (DF-08)"
+    - "Partner NBFC API (DF-09)"
+    - "Ticketing and analytics SaaS outside India (DF-10, DF-11)"
+    - "SMS and email gateway (DF-12, DF-13)"
+
+# ---------------- Context (clause 4.1) ----------------
+context:
+  internal_issues:
+    - text: "Two environments with very different maturity: a newer platform with CI/CD and infrastructure as code, and a hand-run legacy environment with no retirement date."
+      facts: [P-045, P-048, P-059]
+    - text: "Security leadership is part-time and informal; no budget line."
+      facts: [P-011, P-013, P-014]
+    - text: "Rapid growth since 2019; documentation has not kept up."
+      facts: [P-016, P-017, P-018]
+    - text: "Investor requirement for ISO/IEC 27001 certification before the 2027 funding round."
+      facts: [P-008, P-015]
+  external_issues:
+    - text: "Regulated sector: payments and digital lending are subject to RBI regulation; obligations reach Acme through the payment partner and the partner NBFC."
+      facts: [P-004, P-005, P-023, P-095, P-096]
+    - text: "India's data-protection law (DPDP Act 2023 and Rules) is coming into force in phases."
+      facts: [P-085, P-086, P-089]
+    - text: "Fintechs handling payment and identity data are common targets of fraud and credential-stuffing attacks."
+      facts: [P-006]
+    - text: "Dependence on a small number of critical suppliers (cloud, payment partner, lender, KYC)."
+      facts: [P-077, P-079]
+
+# ---------------- Interested parties (clause 4.2) ----------------
+# legal: L-NN entries are added in the legal section below once verified against official sources.
+interested_parties:
+  - party: "Consumers (Rewards account holders, payers, BNPL borrowers)"
+    requirements: "Their personal data is protected and used fairly; they can exercise their data rights; services are available."
+  - party: "Merchants"
+    requirements: "Payment service is available, accurate and secure; their KYC and settlement data is protected."
+  - party: "Payment partner (V-04), RBI-authorised payment aggregator"
+    requirements: "Partner security requirements; payment data stored only in India; support for the partner's audits (P-095)."
+    legal: [L-03, L-04, L-05]
+  - party: "Partner NBFC (V-05)"
+    requirements: "Outsourcing-contract security and audit requirements; borrower data protection; incident notification (P-023, P-096)."
+    legal: [L-06]
+  - party: "Investors and board"
+    requirements: "ISO/IEC 27001 certification by end of 2027; no material security incidents."
+  - party: "Regulators and government authorities (Data Protection Board of India, CERT-In; RBI indirectly through partners)"
+    requirements: "Compliance with applicable law."
+    legal: [L-01, L-02, L-03, L-04, L-05, L-06, L-07]
+  - party: "Employees and contractors"
+    requirements: "Clear security responsibilities and training; protection of their own personal data."
+  - party: "Critical suppliers (V-01, V-02, V-04, V-05)"
+    requirements: "Use of their services within contract terms; shared-responsibility duties met."
+
+# ---------------- Legal and regulatory requirements (clause 4.2) ----------------
+# Every entry was checked against an official source on verified_on, except where its open_points say otherwise. source_note points to the
+# research note that holds the exact paragraph references and any open uncertainty.
+# applies: how the requirement reaches Acme. direct = binds Acme itself; contract = binds a
+# partner, which passes it to Acme by contract (RBI is context only in this assessment).
+legal:
+  - id: L-01
+    instrument: "Digital Personal Data Protection Act, 2023 (No. 22 of 2023) and Digital Personal Data Protection Rules, 2025"
+    citation: "Act: Gazette of India Extraordinary, 11 August 2023. Rules: G.S.R. 846(E), 13 November 2025 (corrigendum G.S.R. 892(E), 10 December 2025). Commencement: G.S.R. 843(E), 13 November 2025."
+    source_url: "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/dpdp-basics.md
+    applies: direct
+    in_force: "Phased. 13 Nov 2025: definitions and the Data Protection Board provisions (Rules 1, 2, 17-21). 13 Nov 2026: consent managers (Act s.6(9), s.27(1)(d), Rule 4). 13 May 2027: the substantive Data Fiduciary duties, Data Principal rights and penalties (Act ss.3-17 except s.6(9), s.27 except (1)(d), ss.28-34, 36, 37, s.44(2); Rules 3, 5-16, 22, 23). As of 2026-11-29 the duties that bind Acme are NOT yet in force, so this assessment measures readiness for 13 May 2027."
+    key_points:
+      - "Acme decides the purpose of PD-01 to PD-03 and PD-06 to PD-09, so it is the Data Fiduciary for them. The obligation-by-obligation mapping is in data/dpdp.yml (Phase 5)."
+      - "Significant Data Fiduciary status comes only by Central Government notification under s.10(1). None found on official sources as of 2026-11-29 (P-094)."
+    open_points:
+      - "Acme's role for PD-04 (loans sourced and serviced on the NBFC's behalf, P-005) and PD-05 (payments processed for V-04 and merchants, P-095) may be Data Processor rather than Data Fiduciary, or mixed. Settled in Phase 5."
+      - "Press reports mention a proposal to shorten the 18-month phase; no official notification found as of 2026-11-29. Re-check before sign-off."
+      - "Full section and rule mapping, including retention, breach timelines and cross-border rules, is verified in Phase 5."
+    # Fixed from the Act and Rules text before any control was scored: s.8(5) and Rule 6 (safeguards:
+    # access control, encryption/masking, logs and monitoring, backups, processor contracts),
+    # s.8(6) and Rule 7 (breach intimation), s.8(7) and Rule 8 (retention and erasure), ss.5-6 (notice, consent).
+    controls: ["5.15", "5.20", "5.24", "5.26", "5.34", "8.3", "8.10", "8.11", "8.13", "8.15", "8.16", "8.24"]
+  - id: L-02
+    instrument: "CERT-In Directions under section 70B(6) of the Information Technology Act, 2000"
+    citation: "CERT-In No. 20(3)/2022-CERT-In, 28 April 2022; FAQs May 2022; MSME extension notice 27 June 2022"
+    source_url: "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/cert-in.md
+    applies: direct
+    in_force: "Yes. Effective 60 days after issue (27 June 2022 by calculation; the text gives no calendar date). For MSMEs, 25 September 2022. No amendment found on cert-in.org.in as of 2026-11-29."
+    key_points:
+      - "Report listed cyber incidents (Annexure I) to CERT-In within 6 hours of noticing them or being told of them (direction (ii)). The FAQs say this duty cannot be moved to a vendor by contract (Q13)."
+      - "Designate a point of contact and send the details to CERT-In in the Annexure II format (direction (iii))."
+      - "Synchronise ICT system clocks to NIC or NPL NTP servers, or to servers traceable to them (direction (i)). The FAQs allow cloud customers to use the provider's native time service (Q42)."
+      - "Keep logs of all ICT systems for a rolling 180 days within the Indian jurisdiction (direction (iv))."
+    controls: ["5.5", "5.24", "5.26", "8.15", "8.17"]
+    open_points:
+      - "Log location: the Directions say 'within the Indian jurisdiction', but FAQ Q35 allows storage outside India if logs can be produced in reasonable time, while FAQ Q36 requires financial-transaction logs to be in India. The FAQs say they are not a legal document. This assessment takes the stricter reading: logs stay in India."
+  - id: L-03
+    instrument: "RBI Storage of Payment System Data"
+    citation: "RBI/2017-18/153, DPSS.CO.OD No.2785/06.08.005/2017-2018, 6 April 2018; FAQs 26 June 2019"
+    source_url: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11244&Mode=0"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/rbi.md
+    applies: contract
+    in_force: "Yes. Still referred to by the 2025 PA Directions as updated in November 2026. No amendment found."
+    key_points:
+      - "Circular: the entire data relating to payment systems is stored only in India."
+      - "FAQs: if processing is done abroad, the data is deleted abroad and brought back within one business day or 24 hours, whichever is earlier."
+      - "FAQs: the requirement covers service providers and payment gateways engaged by a payment system operator; the operator stays responsible. Reaches Acme through V-04 (P-095)."
+      - "Circular: compliance was to be confirmed by a system audit report from a CERT-In empanelled auditor. Whether the partner contract asks Acme for a recurring audit is not recorded (P-097)."
+  - id: L-04
+    instrument: "RBI (Regulation of Payment Aggregators) Directions, 2025"
+    citation: "RBI/DPSS/2025-26/141, CO.DPSS.POLC.No.S-633/02-14-008/2025-26, 15 September 2025 (page shows updated 11 November 2026)"
+    source_url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/rbi.md
+    applies: contract
+    in_force: "Yes. Replaces the 2020 PA/PG Guidelines and the 2021 clarification."
+    key_points:
+      - "Binds the authorised payment aggregator (V-04), not Acme. A payment gateway that does not handle funds is outside its scope but is encouraged to adopt the baseline security controls in Annexure 1 (para 10(g))."
+      - "Annexure 1 baseline controls (access, encryption, incident reporting, audits, outsourcing with audit rights, data sovereignty) are what V-04 can be expected to pass to Acme by contract."
+    open_points:
+      - "What the 11 November 2026 update changed was not read."
+  - id: L-05
+    instrument: "RBI Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators"
+    citation: "RBI/DPSS/2026-27/475, CO.DPSS.CSD.No.S825/01-01-078/2026-2027, 5 November 2026"
+    source_url: "https://rbi.org.in/scripts/NotificationUser.aspx?Id=13751&fn=9&Mode=0"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/rbi.md
+    applies: contract
+    in_force: "Yes, from 5 November 2026 for large and medium operators (payment aggregators are listed as large); small operators from 1 April 2028. Revises the 30 July 2024 Master Directions."
+    key_points:
+      - "Binds V-04. Para 5 requires the operator to make sure linked unregulated entities such as payment gateways and vendors follow it, subject to agreement. Reaches Acme through the V-04 contract."
+      - "Includes 6-hour incident reporting to RBI (in addition to CERT-In), a cyber crisis management plan and annual system audits for the operator."
+    open_points:
+      - "The 2026 text calls itself revised but its repeal table does not list the 2024 version; treated as superseding it."
+  - id: L-06
+    instrument: "RBI (Digital Lending) Directions, 2025"
+    citation: "RBI/2025-26/36, DOR.STR.REC.19/21.07.001/2025-26, 8 May 2025"
+    source_url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12848"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/rbi.md
+    applies: contract
+    in_force: "Yes. Repeals the 2 September 2022 Guidelines on Digital Lending."
+    key_points:
+      - "Binds the lender (V-05), which must pass the obligations to its LSP (Acme, P-096) by contract. Deferred-payment credit on a merchant platform (the BNPL case) is expressly covered."
+      - "Borrower data: collected only as needed, with prior explicit consent and an audit trail; LSPs keep only minimal data; data stored on servers in India; public privacy policy; named grievance officer."
+    open_points:
+      - "Amendments after 8 May 2025 not checked."
+  - id: L-07
+    instrument: "Information Technology Act, 2000, sections 43A and 72A, and the Information Technology (Reasonable security practices and procedures and sensitive personal data or information) Rules, 2011 (SPDI Rules)"
+    citation: "IT Act ss.43A and 72A, inserted by the IT (Amendment) Act, 2008 (10 of 2009), in force 27 October 2009. SPDI Rules: G.S.R. 313(E), 11 April 2011. MeitY press note on the SPDI Rules, 24 August 2011 (published by PIB)."
+    source_url: "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
+    verified_on: 2026-11-29
+    source_note: research/notes/phase1-legal-context/it-act-spdi.md
+    applies: direct
+    in_force: "Yes, today. DPDP Act s.44(2)(a) omits s.43A, and s.44(2)(c) omits the rule-making power the SPDI Rules were made under, both from 13 May 2027 (L-01). The DPDP Act says nothing about whether the SPDI Rules lapse."
+    key_points:
+      - "s.43A: a body corporate that handles sensitive personal data and is negligent in keeping reasonable security practices, causing wrongful loss or gain, is liable to pay compensation."
+      - "s.72A: disclosing personal information obtained under a lawful contract, without consent and with intent to cause wrongful loss or gain, is an offence."
+      - "SPDI Rules 4 to 8: privacy policy, consent and purpose limits for collecting sensitive data, a grievance officer, limits on disclosure and transfer, and reasonable security practices. Rule 8 names IS/ISO/IEC 27001 as one acceptable standard, with an independent audit at least once a year or on a significant upgrade."
+      - "Passwords and payment-instrument details (financial information) are sensitive personal data under the Rules, which covers PD-01 (password hashes), PD-02 (saved payment cards), and PD-06 and PD-08 (bank account details)."
+    open_points:
+      - "The Rules text was read from a copy of the Gazette notification on prsindia.org, because the MeitY copy would not load. The G.S.R. number and date are confirmed by the official PIB press note."
+      - "Whether the SPDI Rules survive 13 May 2027 is not settled by the Act text. This assessment treats DPDP as the successor and does not rely on the Rules after that date."
+    controls: ["5.34"]
