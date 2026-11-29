@@ -55,6 +55,43 @@ def update_readme(c: dict, readme: Path = core.ROOT / "README.md") -> bool:
 LEVEL_FILL = {"Critical": "#b3123a", "High": "#d9534f", "Medium": "#c98f00", "Low": "#5a9bd4"}
 
 
+def maturity_rows(data: dict) -> list[tuple[str, float, int]]:
+    """Average maturity per Annex A theme and for clauses 4-10 (label, average, item count)."""
+    rows = []
+    for num, (name, _) in core.THEMES.items():
+        xs = [c["maturity"] for c in data["controls"]
+              if c["theme"] == name and c.get("applicable") is not False and core.is_int(c.get("maturity"))]
+        if xs:
+            rows.append((f"Theme {num} {name}", sum(xs) / len(xs), len(xs)))
+    xs = [c["maturity"] for c in data["clauses"] if core.is_int(c.get("maturity"))]
+    if xs:
+        rows.append(("Clauses 4-10", sum(xs) / len(xs), len(xs)))
+    return rows
+
+
+def maturity_chart_svg(rows: list[tuple[str, float, int]]) -> str:
+    """Horizontal bars of average maturity (0-5) with the target of 3 marked. Inline SVG."""
+    lw, bw, bh, gap, top = 170, 300, 18, 10, 18
+    unit = bw / 5
+    h = top + len(rows) * (bh + gap) + 24
+    parts = []
+    for i, (label, avg, n) in enumerate(rows):
+        y = top + i * (bh + gap)
+        parts.append(f'<text x="{lw - 8}" y="{y + bh - 5}" text-anchor="end" class="ml">{escape(label)} ({n})</text>'
+                     f'<rect x="{lw}" y="{y}" width="{bw}" height="{bh}" fill="#eef1f5"/>'
+                     f'<rect x="{lw}" y="{y}" width="{avg * unit:.1f}" height="{bh}" fill="#1f3a5f"/>'
+                     f'<text x="{lw + avg * unit + 6:.1f}" y="{y + bh - 5}" class="mv">{avg:.1f}</text>')
+    tx = lw + core.DEFAULT_TARGET * unit
+    parts.append(f'<line x1="{tx}" y1="{top - 6}" x2="{tx}" y2="{h - 18}" stroke="#b3123a" stroke-dasharray="4 3"/>'
+                 f'<text x="{tx}" y="{top - 8}" text-anchor="middle" class="mt">target {core.DEFAULT_TARGET}</text>')
+    for v in range(6):
+        parts.append(f'<text x="{lw + v * unit}" y="{h - 4}" text-anchor="middle" class="ml">{v}</text>')
+    w = lw + bw + 40
+    return Markup(f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Average maturity by area">'
+                  '<style>.ml{font:10px sans-serif;fill:#444}.mv{font:700 10px sans-serif;fill:#1f3a5f}'
+                  '.mt{font:700 9px sans-serif;fill:#b3123a}</style>' + "".join(parts) + "</svg>")
+
+
 def heatmap_svg(risks: list[dict], lk: str, ik: str, title: str) -> str:
     """5x5 likelihood x impact grid with the number of risks in each cell. Inline SVG, no plotting library."""
     cell, pad = 46, 34
@@ -92,10 +129,19 @@ def render_html(data: dict, c: dict) -> str:
         x["implemented"] = implemented(x)
     themes = [(num, name, [x for x in data["controls"] if x["theme"] == name])
               for num, (name, _) in core.THEMES.items()]
+    rows = maturity_rows(data)
+    summary = {
+        "maturity_chart": maturity_chart_svg(rows),
+        "top_risks": sorted(data["risks"], key=lambda r: (-(r.get("score") or 0), r.get("id", "")))[:10],
+        "roles": {r["id"]: r["title"] for r in data["profile"].get("roles") or []},
+        "target": core.DEFAULT_TARGET,
+        "residual_high": [r for r in data["risks"] if r.get("residual_level") in ("High", "Critical")],
+        "windows": {w: [i for i in data["roadmap"] if i.get("window") == w] for w in (30, 60, 90)},
+    }
     heat = (heatmap_svg(data["risks"], "likelihood", "impact", "Inherent risk"),
             heatmap_svg(data["risks"], "residual_likelihood", "residual_impact", "Residual risk (after treatment)"))
     return env.get_template("report.html.j2").render(
-        d=data, p=data["profile"], c=c, labels=core.COUNT_LABELS, themes=themes, label=LABEL, heat=heat,
+        d=data, p=data["profile"], c=c, labels=core.COUNT_LABELS, themes=themes, label=LABEL, heat=heat, ex=summary,
         built=datetime.date.today().isoformat())
 
 

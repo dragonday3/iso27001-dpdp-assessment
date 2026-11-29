@@ -35,6 +35,51 @@ performed by a certified auditor, and it is not legal advice. ISO/IEC 27001 is c
 ISO's. Titles are short descriptions written for this report, with common terms of art (for example Logging)
 matching the standard's naming. No text from the standard is reproduced.</p>
 
+<h2>Executive summary for the board</h2>
+<p><b>Where Acme stands.</b> Acme has decided to build an information security management system (ISMS) and aims for
+ISO/IEC 27001 certification by the end of 2027. This assessment is its first step: a <b>pre-ISMS baseline</b>.
+{% if c.control_gaps == c.annex_a_controls and c.clause_gaps == c.clauses %}None of the {{ c.annex_a_controls }} Annex A
+controls or {{ c.clauses }} management-system clauses yet reaches the target maturity of {{ ex.target }}. That is the
+expected result for a company that has not started building against the standard. It is not a padded count.
+{% else %}{{ c.control_gaps }} of the {{ c.annex_a_controls }} Annex A controls and {{ c.clause_gaps }} of the
+{{ c.clauses }} management-system clauses are below the target maturity of {{ ex.target }}.{% endif %} The scoring rules were fixed before any control was scored (<code>docs/methodology.md</code>).</p>
+<div style="margin:6pt 0 10pt">{{ ex.maturity_chart }}</div>
+<p>Control gaps by severity: {{ c.control_gaps_critical }} Critical, {{ c.control_gaps_high }} High,
+{{ c.control_gaps_medium }} Medium, {{ c.control_gaps_low }} Low. Severity is raised one level where a law that binds
+Acme directly names the control (DPDP Act, CERT-In Directions, IT Act and SPDI Rules).</p>
+
+<p><b>Top risks.</b> {{ c.risks }} risks are in the register: {{ c.risks_critical }} Critical, {{ c.risks_high }} High,
+{{ c.risks_medium }} Medium and {{ c.risks_low }} Low before treatment. The ten highest:</p>
+<table>
+  <tr><th>Risk</th><th>Scenario</th><th>Before treatment</th><th>After treatment</th><th>Owner</th></tr>
+  {% for r in ex.top_risks %}<tr><td class="id">{{ r.id }}</td><td>{{ r.title }}</td>
+  <td>{{ r.score }} <span class="pill {{ r.level }}">{{ r.level }}</span></td>
+  <td>{{ r.residual_score }} <span class="pill {{ r.residual_level }}">{{ r.residual_level }}</span></td>
+  <td>{{ ex.roles.get(r.owner, r.owner) }}</td></tr>{% endfor %}
+</table>
+<div style="display:flex;gap:24pt;margin:8pt 0">{{ heat[0] }}{{ heat[1] }}</div>
+<p>After the planned treatment, {{ c.risks_residual_high }} risks would still be High or Critical and need the CEO's acceptance and
+a report to the board: {% for r in ex.residual_high %}{{ r.id }} ({{ r.title }}){% if not loop.last %}; {% endif %}{% endfor %}.
+No residual risk has been accepted yet, because Acme has no risk acceptance process.</p>
+
+<p><b>Legal position.</b> The CERT-In Directions (6-hour incident reporting, 180-day logs in India) and the IT Act's
+data-security rules apply today. The Digital Personal Data Protection Act's main duties apply from <b>13 May 2027</b>, so
+the DPDP section is a <b>readiness assessment</b>: {{ c.dpdp_obligations }} rows mapped
+({{ c.dpdp_unverified }} marked unverified, with reasons). RBI rules reach Acme through its payment partner
+and lending partner contracts. The most urgent single issue is R-01: Acme Rewards stores customers' payment cards outside
+the payment partner's tokenisation. That likely breaches the RBI card-storage ban (counsel to confirm it applies) and
+brings the cards into PCI DSS scope with no controls evidenced. How the cards are stored has never been reviewed.</p>
+
+<p><b>Roadmap.</b> {{ c.roadmap_items }} actions over 90 days ({{ ex.windows[30] | length }} in the first 30,
+{{ ex.windows[60] | length }} by day 60, {{ ex.windows[90] | length }} by day 90). Every High and Critical risk has at
+least one action. The first 30 days:</p>
+<ul>{% for i in ex.windows[30] %}<li><b>{{ i.id }}</b> ({{ ex.roles.get(i.owner, i.owner) }}): {{ i.action }}</li>{% endfor %}</ul>
+
+<p><b>What this version does not include.</b> Risks in this version come from the company profile only. Risks from
+the companion penetration test (finding IDs F-NN) will be added once that separate lab engagement completes
+({{ c.risks_from_pentest }} pentest-sourced risks today). This is a desk-based exercise for a fictional company. See
+<code>docs/real-client-approach.md</code> for how evidence would be gathered at a real client.</p>
+
 <h2>Counts</h2>
 <p class="sub">Every number below is computed from the data files by the build. None is typed by hand.</p>
 <table>
@@ -46,8 +91,8 @@ matching the standard's naming. No text from the standard is reproduced.</p>
 <p>Controls and clauses are scored on a 0–5 maturity scale against a target of 3. Gap severity comes from the
 shortfall and is raised one level when a law that binds Acme directly names the control. Risks are scored
 likelihood × impact on 5-point scales. The full method was fixed before any scoring: see
-<code>docs/methodology.md</code>. Every assessed current state cites a fact from the Acme profile (P-NNN) or a pentest
-finding (F-NN).</p>
+<code>docs/methodology.md</code>. Every assessed current state cites a fact from the Acme profile (P-NNN). Pentest
+findings (F-NN) will be added as evidence once the separate lab engagement completes; this version has none.</p>
 
 <h2 class="pagebreak">1. Acme Corp profile and ISMS scope</h2>
 <p class="sub">Profile v{{ p.meta.version }} ({{ p.meta.date }}), committed before any assessment. Changes are logged in

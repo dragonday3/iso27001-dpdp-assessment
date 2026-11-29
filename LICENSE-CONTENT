@@ -10,6 +10,7 @@ This covers:
   - docs/
   - data/
   - policies/
+  - research/
   - generated reports and workbooks in out/
 
 Source code (build/, .github/ and other scripts) is licensed under the MIT

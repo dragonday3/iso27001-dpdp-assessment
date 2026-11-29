@@ -8,27 +8,29 @@
 A gap assessment of a fictional Indian fintech SaaS company (merchant payments and BNPL, about 200 staff) against:
 
 - **ISO/IEC 27001:2022**: clauses 4–10 and all 93 Annex A controls, with a Statement of Applicability.
-- **Digital Personal Data Protection Act, 2023** and the DPDP Rules, with obligations mapped to Acme's gaps and controls. Each obligation is cited by section or rule against official sources, and anything not confirmed is marked as unverified.
-
-It will also include a risk register with a treatment plan, short policies, a vendor-risk questionnaire, a 30/60/90-day roadmap and a board-level executive summary. The assessment, risk register, DPDP mapping and roadmap will be generated from data files in this repo into a PDF report and an Excel workbook.
-
-The assessed "current state" of every control traces back either to a fact in the Acme profile or to a finding from the companion penetration test. The profile was committed before any assessment, and CI checks that every reference resolves.
+- **Digital Personal Data Protection Act, 2023** and the DPDP Rules, 2025: obligations mapped to Acme's gaps and controls, each cited by section or rule from the official Gazette text. Anything not confirmed is marked as unverified, with the reason.
 
 **This is a pre-ISMS baseline.** Acme has decided to build an information security management system (ISMS) and aims for certification by the end of 2027. This assessment is its first step. Nothing has been built against the standard yet, so every control and clause falling short of the target maturity of 3 is the expected result for a company at this stage, not a padded count. The [methodology](docs/methodology.md) fixed the scoring rules before any control was scored, and it lists every score that changed after the first scoring pass.
 
-ISO/IEC 27001 is copyrighted. This repo uses ISO's control numbers with short descriptive titles written for this repo; common terms of art (such as Logging or Data masking) match the standard's naming. It does not reproduce text from the standard.
+**The DPDP section is a readiness assessment.** Apart from the consent-manager provisions, the Act's duties apply from 13 May 2027.
+
+## Deliverables
+
+| Deliverable | Where |
+|---|---|
+| Report (PDF): executive summary, profile and scope, clauses, Annex A, SoA, risk register with heat maps, DPDP mapping, roadmap, supplier questionnaire | [`out/report.pdf`](out/report.pdf) |
+| Workbook (Excel): clauses, Annex A, SoA, risks, DPDP, roadmap, supplier questionnaire and scoring, profile facts, legal register | [`out/workbook.xlsx`](out/workbook.xlsx) |
+| Acme profile and ISMS scope, committed before any assessment | [`data/profile.yml`](data/profile.yml), changes in [`docs/profile-changelog.md`](docs/profile-changelog.md) |
+| Scoring method (maturity 0–5, gap severity, 5×5 risk) | [`docs/methodology.md`](docs/methodology.md) |
+| Four policies (proposed drafts, not approved by Acme) | [`policies/`](policies/) |
+| How this would be run at a real client | [`docs/real-client-approach.md`](docs/real-client-approach.md) |
+| Legal sources (CERT-In, RBI, DPDP, IT Act, PCI DSS), with official citations | [`research/notes/`](research/notes/) |
+
+Every assessed "current state" cites a fact from the Acme profile, and CI checks that every reference resolves. ISO/IEC 27001 is copyrighted: this repo uses ISO's control numbers with short descriptive titles written for this repo. Common terms of art (such as Logging or Data masking) match the standard's naming. No text from the standard is reproduced.
 
 ## Status
 
-Work in progress. Contents, in build order:
-
-1. Acme profile and ISMS scope (done)
-2. Data model, validator, CI and build pipeline (done)
-3. Gap assessment (clauses 4–10, 93 Annex A controls) and Statement of Applicability (done)
-4. Risk register and treatment plan
-5. DPDP Act and Rules obligation mapping
-6. Policies, vendor-risk questionnaire, remediation roadmap
-7. Executive summary, report and workbook release
+**Version 1.** Every risk in this version comes from the company profile. The companion penetration test of Acme's lab environment is a separate project that is still in progress. Once it completes, risks from its findings (finding IDs F-NN) will be added to the register, with the pentest commit they were taken from recorded in `data/pentest_findings.yml`. Today that file is empty, and the register holds no pentest-sourced risks.
 
 ## Counts
 
@@ -71,7 +73,11 @@ data/clauses.yml        clauses 4-10
 data/annex_a/*.yml      93 Annex A controls, one file per theme
 data/risks.yml          risk register
 data/dpdp.yml           DPDP obligation mapping
-data/pentest_findings.yml  snapshot of companion pentest findings (IDs only)
+data/roadmap.yml        30/60/90-day roadmap (every High and Critical risk addressed)
+data/tprm.yml           supplier questionnaire, tiered by supplier criticality
+data/pentest_findings.yml  snapshot of companion pentest findings (empty in v1)
+policies/*.md           proposed policies
+research/notes/         legal research notes with official citations
 docs/methodology.md     scoring rules, fixed before assessment
 build/validate.py       completeness, schema and cross-reference checks (run in CI)
 build/build.py          data -> out/report.html, out/report.pdf, out/workbook.xlsx; refreshes the counts above
