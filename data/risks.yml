@@ -26,18 +26,7 @@ risks:
       An attacker who gets into the Rewards application or its datastore and takes stored card
       details, or a card network or the payment partner discovering that Acme keeps card data and
       acting under its contract.
-    vulnerability: >-
-      Acme Rewards lets account holders save payment cards in its own embedded datastore, a feature
-      built by the agency and never reviewed since handover; it is not covered by the payment
-      partner's tokenisation that protects Acme Pay (P-098, P-071, A-01). Rewards was accepted
-      without security testing (P-074), is internet-facing (P-046) and has no cryptography or key
-      policy (P-071). Keeping card data this way likely breaches the RBI card-storage ban (L-08); how
-      saved cards are stored has never been reviewed (P-098), and whether Rewards is in the card
-      transaction chain needs counsel. It also brings the cards into PCI DSS scope with none of its
-      controls evidenced (L-09). The SPDI Rules apply directly and today to payment-instrument
-      details as sensitive personal data and require reasonable security practices for them (L-07).
-      Likelihood 4: the datastore sits behind an internet-facing application that an external
-      attacker can reach with common tools.
+    vulnerability: "Acme Rewards lets account holders save payment cards in its own embedded datastore, a feature built by the agency and never reviewed since handover; it is not covered by the payment partner's tokenisation that protects Acme Pay (P-098, P-071, A-01). Rewards was accepted without security testing (P-074), is internet-facing (P-046) and has no cryptography or key policy (P-071). Keeping card data this way likely breaches the RBI card-storage ban (L-08); how saved cards are stored has never been reviewed (P-098), and whether Rewards is in the card transaction chain needs counsel. Para N(d) of the 2026 Directions was considered. It lets system participants design alternatives to card-on-file tokenisation for listed use cases, including reward and loyalty programmes. It is permissive, it does not itself allow non-issuers to store actual card data, and Acme has no such alternative in place: Rewards stores the cards itself for card-not-present checkout. N(d) therefore does not appear to cover this practice. Final applicability is for counsel. It also brings the cards into PCI DSS scope with none of its controls evidenced (L-09). The SPDI Rules apply directly and today to payment-instrument details as sensitive personal data and require reasonable security practices for them (L-07). Likelihood 4: the datastore sits behind an internet-facing application that an external attacker can reach with common tools."
     source: profile
     basis: ["P-098", "P-071", "P-074", "P-046", "P-006", "P-007"]
     likelihood: 4
