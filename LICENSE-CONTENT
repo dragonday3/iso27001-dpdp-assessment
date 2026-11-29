@@ -1,0 +1,20 @@
+Content license
+
+Copyright (c) 2026 dragonday3
+
+The written content and data in this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers:
+  - docs/
+  - data/
+  - policies/
+  - generated reports and workbooks in out/
+
+Source code (build/, .github/ and other scripts) is licensed under the MIT
+License in LICENSE.
+
+Acme Corp is a fictional organisation. ISO/IEC 27001 is copyrighted by ISO
+and IEC and is not reproduced here; control numbers and short titles are
+used for reference only.
