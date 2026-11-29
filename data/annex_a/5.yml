@@ -1,0 +1,382 @@
+# ISO/IEC 27001:2022 Annex A, theme 5 (organisational): 37 controls.
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Control numbers are ISO's. Titles are short descriptions written for this repo; common terms of
+# art (e.g. Logging, Data masking) match the standard's naming. ISO text is not reproduced.
+# Assessment fields are filled in Phase 3 from data/profile.yml (P-NNN) and pentest findings (F-NN),
+# scored with docs/methodology.md. Fields:
+#   applicable: true/false     justification: why included or excluded (cite basis IDs)
+#   current_state: what is in place today      basis: [P-NNN | F-NN, ...]
+#   gap: what is missing against target        evidence_expected: what an auditor would ask to see
+#   maturity: 0-5    target: omit for the default 3; else give target_reason    owner: ROLE-...
+theme: organisational
+controls:
+  - id: "5.1"
+    title: "Security policy set, approved and communicated"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.2"
+    title: "Who is responsible for what in security"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.3"
+    title: "Separation of conflicting duties"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.4"
+    title: "Management's security responsibilities"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.5"
+    title: "Liaison with authorities"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.6"
+    title: "Liaison with special interest groups"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.7"
+    title: "Threat intelligence"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.8"
+    title: "Security built into projects"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.9"
+    title: "Inventory of information and assets"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.10"
+    title: "Acceptable use of information and assets"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.11"
+    title: "Return of assets on exit"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.12"
+    title: "Information classification"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.13"
+    title: "Information labelling"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.14"
+    title: "Information transfer rules"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.15"
+    title: "Access control rules"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.16"
+    title: "Identity lifecycle management"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.17"
+    title: "Handling of authentication secrets"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.18"
+    title: "Granting, reviewing and removing access rights"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.19"
+    title: "Managing security risk from suppliers"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.20"
+    title: "Security terms in supplier agreements"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.21"
+    title: "ICT supply chain security"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.22"
+    title: "Monitoring and reviewing supplier services"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.23"
+    title: "Security of cloud service use"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.24"
+    title: "Preparing to handle incidents"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.25"
+    title: "Triaging security events"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.26"
+    title: "Handling security incidents"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.27"
+    title: "Lessons learned from incidents"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.28"
+    title: "Collecting evidence"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.29"
+    title: "Keeping security in place during disruption"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.30"
+    title: "Keeping ICT services ready to support continuity"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.31"
+    title: "Identifying legal, regulatory and contractual requirements"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.32"
+    title: "Respecting intellectual property and software licences"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.33"
+    title: "Protecting records"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.34"
+    title: "Privacy and protection of personal data"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.35"
+    title: "Periodic independent review of security"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.36"
+    title: "Compliance with security policies and standards"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "5.37"
+    title: "Written operating procedures for IT activities"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:

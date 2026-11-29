@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Corp (fictional) — ISO/IEC 27001:2022 and DPDP Act gap assessment</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.45 "Segoe UI", Arial, sans-serif; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4pt; color: #1f3a5f; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #1f3a5f; padding-bottom: 3pt; margin: 20pt 0 8pt; color: #1f3a5f; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+  .sub { color: #555; font-size: 9.5pt; }
+  .label { background: #fff4e5; border: 1px solid #e0a800; border-radius: 5px; padding: 8pt 12pt;
+           font-weight: 700; margin: 12pt 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 6pt 0; }
+  th, td { border: 1px solid #d6d9de; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #eef1f5; }
+  tr { page-break-inside: avoid; }
+  .pill { display: inline-block; padding: 0 6pt; border-radius: 8px; color: #fff; font-size: 8pt; font-weight: 700; }
+  .Critical { background: #b3123a; } .High { background: #d9534f; } .Medium { background: #c98f00; } .Low { background: #5a9bd4; }
+  .muted { color: #888; font-style: italic; }
+  .id { white-space: nowrap; font-family: Consolas, monospace; font-size: 8pt; }
+  .pagebreak { page-break-before: always; }
+  ul { margin: 2pt 0 6pt; padding-left: 16pt; }
+</style>
+</head>
+<body>
+
+<h1>Acme Corp (fictional)</h1>
+<div class="sub">ISO/IEC 27001:2022 gap assessment and DPDP Act 2023 readiness · built {{ built }} from the repository data</div>
+<div class="label">{{ label }}</div>
+<p>Acme Corp does not exist. This report is a self-directed GRC exercise. It is not an accredited audit, it was not
+performed by a certified auditor, and it is not legal advice. ISO/IEC 27001 is copyrighted: control numbers are
+ISO's. Titles are short descriptions written for this report, with common terms of art (for example Logging)
+matching the standard's naming. No text from the standard is reproduced.</p>
+
+<h2>Counts</h2>
+<p class="sub">Every number below is computed from the data files by the build. None is typed by hand.</p>
+<table>
+  <tr><th>Measure</th><th>Count</th></tr>
+  {% for k, v in c.items() %}<tr><td>{{ labels[k] }}</td><td>{{ v }}</td></tr>{% endfor %}
+</table>
+
+<h2>Method</h2>
+<p>Controls and clauses are scored on a 0–5 maturity scale against a target of 3. Gap severity comes from the
+shortfall and is raised one level when a law that binds Acme directly names the control. Risks are scored
+likelihood × impact on 5-point scales. The full method was fixed before any scoring: see
+<code>docs/methodology.md</code>. Every assessed current state cites a fact from the Acme profile (P-NNN) or a pentest
+finding (F-NN).</p>
+
+<h2 class="pagebreak">1. Acme Corp profile and ISMS scope</h2>
+<p class="sub">Profile v{{ p.meta.version }} ({{ p.meta.date }}), committed before any assessment. Changes are logged in
+<code>docs/profile-changelog.md</code>.</p>
+<table>
+  <tr><th>Company</th><td>{{ p.company.name }}</td></tr>
+  <tr><th>Headquarters</th><td>{{ p.company.hq }}</td></tr>
+  <tr><th>Founded</th><td>{{ p.company.founded }}</td></tr>
+  <tr><th>People</th><td>{{ p.company.employees }} employees, {{ p.company.contractors }} contractors</td></tr>
+</table>
+
+<h3>ISMS scope (clause 4.3)</h3>
+<p>{{ p.scope.statement }}</p>
+<table>
+  <tr><th style="width:22%">Includes</th><td><ul>{% for i in p.scope.includes %}<li>{{ i }}</li>{% endfor %}</ul></td></tr>
+  <tr><th>Excludes</th><td><ul>{% for e in p.scope.excludes %}<li><b>{{ e.item }}</b>: {{ e.reason }}</li>{% endfor %}</ul></td></tr>
+  <tr><th>Interfaces</th><td><ul>{% for i in p.scope.interfaces %}<li>{{ i }}</li>{% endfor %}</ul></td></tr>
+</table>
+
+<h3>Context (clause 4.1)</h3>
+<table>
+  <tr><th style="width:12%">Type</th><th>Issue</th><th style="width:22%">Basis</th></tr>
+  {% for i in p.context.internal_issues %}<tr><td>Internal</td><td>{{ i.text }}</td><td class="id">{{ i.facts | join(", ") }}</td></tr>{% endfor %}
+  {% for i in p.context.external_issues %}<tr><td>External</td><td>{{ i.text }}</td><td class="id">{{ i.facts | join(", ") }}</td></tr>{% endfor %}
+</table>
+
+<h3>Interested parties (clause 4.2)</h3>
+<table>
+  <tr><th style="width:30%">Party</th><th>Requirements</th><th style="width:16%">Legal</th></tr>
+  {% for ip in p.interested_parties %}<tr><td>{{ ip.party }}</td><td>{{ ip.requirements }}</td><td class="id">{{ (ip.legal or []) | join(", ") }}</td></tr>{% endfor %}
+</table>
+
+<h3>Legal and regulatory register</h3>
+<table>
+  <tr><th style="width:6%">ID</th><th style="width:26%">Instrument and citation</th><th style="width:9%">Applies</th><th>In force and key points</th></tr>
+  {% for le in p.legal %}
+  <tr><td class="id">{{ le.id }}</td>
+      <td><b>{{ le.instrument }}</b><br>{{ le.citation }}<br><span class="sub">Verified {{ le.verified_on }} · {{ le.source_url }}</span></td>
+      <td>{{ le.applies }}{% if le.applies == "direct" and le.controls %}<br><span class="sub">Raises severity for: {{ le.controls | join(", ") }}</span>{% endif %}</td>
+      <td>{{ le.in_force }}<ul>{% for k in le.key_points %}<li>{{ k }}</li>{% endfor %}</ul>
+          {% if le.open_points %}<b>Open points</b><ul>{% for o in le.open_points %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Assets</h3>
+<table>
+  <tr><th>ID</th><th>Asset</th><th>Environment</th><th>Owner</th><th>Personal data</th><th>Description</th></tr>
+  {% for a in p.assets %}<tr><td class="id">{{ a.id }}</td><td>{{ a.name }}</td><td>{{ a.environment }}</td><td class="id">{{ a.owner }}</td><td>{{ "Yes" if a.personal_data else "No" }}</td><td>{{ a.description }}</td></tr>{% endfor %}
+</table>
+
+<h3>Data flows</h3>
+<table>
+  <tr><th>ID</th><th>From</th><th>To</th><th>Data</th><th>Transport</th></tr>
+  {% for f in p.data_flows %}<tr><td class="id">{{ f.id }}</td><td>{{ f["from"] }}</td><td>{{ f.to }}</td><td>{{ f.data }}</td><td>{{ f.transport }}</td></tr>{% endfor %}
+</table>
+
+<h3>Personal data inventory</h3>
+<table>
+  <tr><th>ID</th><th>Category</th><th>Data Principals</th><th>Purpose</th><th>Basis claimed</th><th>Location</th><th>Retention</th></tr>
+  {% for d_ in p.personal_data %}<tr><td class="id">{{ d_.id }}</td><td>{{ d_.category }}</td><td>{{ d_.principals }}</td><td>{{ d_.purpose }}</td><td>{{ d_.basis_claimed }}</td><td>{{ d_.location }}</td><td>{{ d_.retention }}</td></tr>{% endfor %}
+</table>
+
+<h3>Suppliers</h3>
+<table>
+  <tr><th>ID</th><th>Service</th><th>Data</th><th>Criticality</th></tr>
+  {% for v in p.vendors %}<tr><td class="id">{{ v.id }}</td><td>{{ v.service }}</td><td>{{ v.data }}</td><td>{{ v.criticality }}</td></tr>{% endfor %}
+</table>
+
+<h2 class="pagebreak">2. Clauses 4–10</h2>
+<table>
+  <tr><th>Clause</th><th style="width:20%">Title</th><th>Current state</th><th>Basis</th><th>Maturity</th><th>Severity</th></tr>
+  {% for x in d.clauses %}
+  <tr><td class="id">{{ x.id }}</td><td>{{ x.title }}</td>
+      <td>{% if x.current_state %}{{ x.current_state | nl2br }}{% else %}<span class="muted">Not assessed yet</span>{% endif %}</td>
+      <td class="id">{{ (x.basis or []) | join(", ") }}</td>
+      <td>{{ x.maturity if x.maturity is not none else "" }}{% if x.maturity is not none %} / {{ x.target_eff }}{% endif %}</td>
+      <td>{% if x.severity %}<span class="pill {{ x.severity }}">{{ x.severity }}</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+<h2 class="pagebreak">3. Annex A controls</h2>
+{% for num, name, items in themes %}
+<h3>Theme {{ num }}: {{ name }} ({{ items | length }} controls)</h3>
+<table>
+  <tr><th>Control</th><th style="width:18%">Title</th><th>Applicable</th><th>Current state</th><th>Basis</th><th>Maturity</th><th>Severity</th></tr>
+  {% for x in items %}
+  <tr><td class="id">{{ x.id }}</td><td>{{ x.title }}</td>
+      <td>{% if x.applicable is sameas true %}Yes{% elif x.applicable is sameas false %}No{% endif %}</td>
+      <td>{% if x.current_state %}{{ x.current_state | nl2br }}{% elif x.applicable is sameas false %}{{ x.justification }}{% else %}<span class="muted">Not assessed yet</span>{% endif %}</td>
+      <td class="id">{{ (x.basis or []) | join(", ") }}</td>
+      <td>{{ x.maturity if x.maturity is not none else "" }}{% if x.maturity is not none %} / {{ x.target_eff }}{% endif %}</td>
+      <td>{% if x.severity %}<span class="pill {{ x.severity }}">{{ x.severity }}</span>{% endif %}{% if x.legal_driver %} <span class="sub">legal</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endfor %}
+
+<h2 class="pagebreak">4. Statement of Applicability</h2>
+<table>
+  <tr><th>Control</th><th style="width:26%">Title</th><th>Applicable</th><th>Justification</th><th>Implemented</th></tr>
+  {% for x in d.controls %}
+  <tr><td class="id">{{ x.id }}</td><td>{{ x.title }}</td>
+      <td>{% if x.applicable is sameas true %}Yes{% elif x.applicable is sameas false %}No{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td>{{ x.justification or "" }}</td>
+      <td>{% if x.shortfall is not none %}{{ "Yes" if x.shortfall <= 0 else "Partly / no" }}{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+<h2 class="pagebreak">5. Risk register</h2>
+{% if d.risks %}
+<table>
+  <tr><th>Risk</th><th>Title</th><th>Assets</th><th>Source</th><th>Score</th><th>Owner</th><th>Treatment</th><th>Controls</th><th>Residual</th></tr>
+  {% for r in d.risks %}
+  <tr><td class="id">{{ r.id }}</td><td>{{ r.title }}</td><td class="id">{{ r.assets | join(", ") }}</td><td class="id">{{ r.source }}</td>
+      <td>{{ r.likelihood }}×{{ r.impact }} = {{ r.score }} <span class="pill {{ r.level }}">{{ r.level }}</span></td>
+      <td class="id">{{ r.owner }}</td><td>{{ r.treatment }}</td><td class="id">{{ r.controls | join(", ") }}</td>
+      <td>{{ r.residual_score }} <span class="pill {{ r.residual_level }}">{{ r.residual_level }}</span></td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No risks recorded yet.</p>{% endif %}
+
+<h2>6. DPDP Act 2023 and Rules: readiness mapping</h2>
+{% if d.dpdp %}
+<table>
+  <tr><th>ID</th><th>Obligation</th><th>Citation</th><th>Commencement</th><th>Status</th><th>Acme gap</th><th>Controls</th></tr>
+  {% for o in d.dpdp %}
+  <tr><td class="id">{{ o.id }}</td><td>{{ o.obligation }}{% if o.applies_if %}<br><span class="sub">Applies {{ o.applies_if }}</span>{% endif %}</td>
+      <td>{{ o.citation }}</td><td>{{ o.commencement }}</td><td>{{ o.status }}</td><td>{{ o.acme_gap }}</td><td class="id">{{ o.controls | join(", ") }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">Not mapped yet.</p>{% endif %}
+
+<h2>7. Remediation roadmap</h2>
+{% if d.roadmap %}
+<table>
+  <tr><th>ID</th><th>Window</th><th>Action</th><th>Owner</th><th>Addresses</th></tr>
+  {% for i in d.roadmap %}<tr><td class="id">{{ i.id }}</td><td>{{ i.window }} days</td><td>{{ i.action }}</td><td class="id">{{ i.owner }}</td><td class="id">{{ i.addresses | join(", ") }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="muted">Not planned yet.</p>{% endif %}
+
+<h2 class="pagebreak">Appendix A. Profile facts</h2>
+<table>
+  <tr><th>ID</th><th>Area</th><th>Fact</th></tr>
+  {% for f in p.facts %}<tr><td class="id">{{ f.id }}</td><td>{{ f.area }}</td><td>{{ f.text }}</td></tr>{% endfor %}
+</table>
+
+</body>
+</html>

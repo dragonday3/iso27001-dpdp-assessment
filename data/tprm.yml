@@ -1,0 +1,4 @@
+# Third-party (supplier) security questionnaire (Phase 6).
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Fields per section: id: Q-NN, title, controls: ["5.19", ...], questions: [{id, text, evidence, weight}]
+sections: []

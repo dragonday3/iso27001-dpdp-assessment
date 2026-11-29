@@ -1,0 +1,92 @@
+# ISO/IEC 27001:2022 Annex A, theme 6 (people): 8 controls.
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Control numbers are ISO's. Titles are short descriptions written for this repo; common terms of
+# art (e.g. Logging, Data masking) match the standard's naming. ISO text is not reproduced.
+# Assessment fields are filled in Phase 3 from data/profile.yml (P-NNN) and pentest findings (F-NN),
+# scored with docs/methodology.md. Fields:
+#   applicable: true/false     justification: why included or excluded (cite basis IDs)
+#   current_state: what is in place today      basis: [P-NNN | F-NN, ...]
+#   gap: what is missing against target        evidence_expected: what an auditor would ask to see
+#   maturity: 0-5    target: omit for the default 3; else give target_reason    owner: ROLE-...
+theme: people
+controls:
+  - id: "6.1"
+    title: "Pre-employment screening"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "6.2"
+    title: "Security terms of employment"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "6.3"
+    title: "Security awareness and training"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "6.4"
+    title: "Disciplinary process for security breaches"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "6.5"
+    title: "Duties continuing after leaving or changing role"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "6.6"
+    title: "Confidentiality agreements"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "6.7"
+    title: "Remote working security"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "6.8"
+    title: "Reporting security events"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:

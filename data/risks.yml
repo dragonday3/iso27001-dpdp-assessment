@@ -1,0 +1,14 @@
+# Risk register (Phase 4). Method: docs/methodology.md section 5.
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Scores and levels are computed by the build (likelihood x impact); never type them here.
+# Fields per risk:
+#   id: R-NN            title: short name
+#   assets: [A-NN, ...] threat: ...   vulnerability: ...
+#   source: profile | F-NN (pentest finding in data/pentest_findings.yml)
+#   basis: [P-NNN | F-NN, ...]
+#   likelihood: 1-5     impact: 1-5   owner: ROLE-...
+#   treatment: modify | retain | avoid | share
+#   controls: ["5.15", ...]   (Annex A controls used for treatment)
+#   plan: what will be done
+#   residual_likelihood: 1-5  residual_impact: 1-5  (residual score may not exceed inherent)
+risks: []

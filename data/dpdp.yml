@@ -1,0 +1,12 @@
+# DPDP Act 2023 + DPDP Rules 2025 obligation mapping (Phase 5).
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Official sources only. Anything not confirmed from an official source has status: unverified.
+# controls here are for reporting only; they do not drive gap severity (methodology section 4).
+# Fields per obligation:
+#   id: D-NN   obligation: own-words summary   citation: "Act s.N(x)" and/or "Rule N"
+#   source_url: official URL   verified_on: YYYY-MM-DD   status: verified | unverified
+#   commencement: date the provision applies (as verified)
+#   applies_if: optional condition, e.g. "if notified as a Significant Data Fiduciary"
+#   acme_gap: what Acme lacks today   basis: [P-NNN | F-NN, ...]
+#   controls: ["5.34", ...]
+obligations: []

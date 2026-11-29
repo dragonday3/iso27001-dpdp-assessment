@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Build the report (HTML -> PDF) and the Excel workbook from data/, and refresh the README counts.
+
+Usage:
+    py -3.10 build/build.py [--out DIR] [--no-pdf] [--skeleton]
+
+Validates first and stops on any error. PDF uses headless Chrome/Edge (set CHROME=path if needed);
+without a browser the HTML and workbook are still written.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup, escape
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import core  # noqa: E402
+import validate  # noqa: E402
+
+LABEL = "Fictional organisation. Portfolio exercise. Not a certification audit."
+CHROME_CANDIDATES = [
+    os.environ.get("CHROME"),
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+]
+
+
+# ---------------- README ----------------
+def update_readme(c: dict, readme: Path = core.ROOT / "README.md") -> bool:
+    text = readme.read_text(encoding="utf-8")
+    block = core.readme_counts_block(text)
+    if block is None:
+        raise SystemExit("README.md has no counts block markers")
+    new = text.replace(block, core.counts_markdown(c))
+    if new != text:
+        readme.write_text(new, encoding="utf-8", newline="\n")
+        return True
+    return False
+
+
+# ---------------- HTML / PDF ----------------
+def render_html(data: dict, c: dict) -> str:
+    # autoescape=True unconditionally: the template is HTML but ends in .j2, which
+    # select_autoescape would not recognise. Data text is never marked safe.
+    env = Environment(loader=FileSystemLoader(str(HERE / "templates")), autoescape=True)
+    env.filters["nl2br"] = lambda s: Markup("<br>").join(escape(s or "").splitlines())
+    themes = [(num, name, [x for x in data["controls"] if x["theme"] == name])
+              for num, (name, _) in core.THEMES.items()]
+    return env.get_template("report.html.j2").render(
+        d=data, p=data["profile"], c=c, labels=core.COUNT_LABELS, themes=themes, label=LABEL,
+        built=datetime.date.today().isoformat())
+
+
+def find_chrome() -> str | None:
+    return next((x for x in CHROME_CANDIDATES if x and Path(x).exists()), None)
+
+
+def html_to_pdf(html_path: Path, pdf_path: Path) -> bool:
+    chrome = find_chrome()
+    if not chrome:
+        print("No Chrome/Edge found; skipping PDF (set CHROME=path).", file=sys.stderr)
+        return False
+    try:
+        r = subprocess.run([chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                            f"--print-to-pdf={pdf_path}", html_path.resolve().as_uri()],
+                           timeout=180, capture_output=True, text=True)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        print(f"PDF step failed ({e}); HTML is written.", file=sys.stderr)
+        return False
+    if r.returncode != 0 or not pdf_path.exists():
+        print(f"PDF step exit {r.returncode}; HTML is written.\n{r.stderr[-400:]}", file=sys.stderr)
+        return False
+    return True
+
+
+# ---------------- Excel ----------------
+HEAD_FILL = PatternFill("solid", fgColor="1F3A5F")
+HEAD_FONT = Font(bold=True, color="FFFFFF")
+WRAP = Alignment(wrap_text=True, vertical="top")
+
+
+def cell(v):
+    if isinstance(v, list):
+        return ", ".join(str(x) for x in v)
+    if isinstance(v, bool):
+        return "Yes" if v else "No"
+    return v
+
+
+def sheet(wb: Workbook, title: str, header: list[str], rows: list[list], widths: list[int]):
+    ws = wb.create_sheet(title)
+    ws.append(header)
+    for col, w in enumerate(widths, 1):
+        ws.cell(1, col).fill, ws.cell(1, col).font = HEAD_FILL, HEAD_FONT
+        ws.column_dimensions[ws.cell(1, col).column_letter].width = w
+    for r in rows:
+        ws.append([cell(v) for v in r])
+    for row in ws.iter_rows(min_row=2):
+        for x in row:
+            x.alignment = WRAP
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions
+    return ws
+
+
+def build_xlsx(data: dict, c: dict, path: Path) -> None:
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Cover"
+    p = data["profile"]
+    ws.append(["Acme Corp (fictional): ISO/IEC 27001:2022 and DPDP Act gap assessment"])
+    ws["A1"].font = Font(bold=True, size=14)
+    ws.append([LABEL])
+    ws["A2"].font = Font(bold=True, color="B3123A")
+    ws.append([f"Built {datetime.date.today().isoformat()} from the data files in this repository. "
+               "Scores, severities and counts are computed, not typed."])
+    ws.append([])
+    ws.append(["Measure", "Count"])
+    for k, v in c.items():
+        ws.append([core.COUNT_LABELS[k], v])
+    ws.column_dimensions["A"].width = 60
+    ws.column_dimensions["B"].width = 12
+
+    ctl = data["controls"]
+    sheet(wb, "Clauses", ["Clause", "Title", "Current state", "Basis", "Gap", "Evidence expected",
+                          "Maturity", "Target", "Severity", "Owner"],
+          [[x["id"], x["title"], x.get("current_state"), x.get("basis"), x.get("gap"),
+            x.get("evidence_expected"), x.get("maturity"), x["target_eff"], x.get("severity"), x.get("owner")]
+           for x in data["clauses"]],
+          [8, 32, 50, 16, 40, 40, 9, 8, 10, 18])
+    sheet(wb, "Annex A", ["Control", "Theme", "Title", "Applicable", "Current state", "Basis", "Gap",
+                          "Evidence expected", "Maturity", "Target", "Legal driver", "Severity", "Owner"],
+          [[x["id"], x["theme"], x["title"], x.get("applicable"), x.get("current_state"), x.get("basis"),
+            x.get("gap"), x.get("evidence_expected"), x.get("maturity"), x["target_eff"],
+            x["legal_driver"], x.get("severity"), x.get("owner")] for x in ctl],
+          [8, 14, 32, 10, 50, 16, 40, 40, 9, 8, 10, 10, 18])
+    sheet(wb, "SoA", ["Control", "Title", "Applicable", "Justification", "Implemented (maturity >= target)"],
+          [[x["id"], x["title"], x.get("applicable"), x.get("justification"),
+            None if x.get("shortfall") is None else x["shortfall"] <= 0] for x in ctl],
+          [8, 36, 10, 70, 14])
+    sheet(wb, "Risks", ["Risk", "Title", "Assets", "Threat", "Vulnerability", "Source", "Basis", "L", "I",
+                        "Score", "Level", "Owner", "Treatment", "Controls", "Plan", "Residual L",
+                        "Residual I", "Residual score", "Residual level"],
+          [[r.get("id"), r.get("title"), r.get("assets"), r.get("threat"), r.get("vulnerability"),
+            r.get("source"), r.get("basis"), r.get("likelihood"), r.get("impact"), r.get("score"),
+            r.get("level"), r.get("owner"), r.get("treatment"), r.get("controls"), r.get("plan"),
+            r.get("residual_likelihood"), r.get("residual_impact"), r.get("residual_score"),
+            r.get("residual_level")] for r in data["risks"]],
+          [7, 28, 12, 30, 30, 9, 14, 5, 5, 7, 9, 16, 10, 14, 40, 6, 6, 8, 9])
+    sheet(wb, "DPDP", ["ID", "Obligation", "Citation", "Commencement", "Applies if", "Status", "Verified on",
+                       "Source", "Acme gap", "Basis", "Controls"],
+          [[o.get("id"), o.get("obligation"), o.get("citation"), cell(o.get("commencement")),
+            o.get("applies_if"), o.get("status"), str(o.get("verified_on") or ""), o.get("source_url"),
+            o.get("acme_gap"), o.get("basis"), o.get("controls")] for o in data["dpdp"]],
+          [7, 40, 18, 14, 18, 11, 11, 30, 40, 14, 14])
+    sheet(wb, "Roadmap", ["ID", "Window (days)", "Action", "Owner", "Addresses"],
+          [[i.get("id"), i.get("window"), i.get("action"), i.get("owner"), i.get("addresses")]
+           for i in data["roadmap"]], [8, 12, 60, 18, 24])
+    sheet(wb, "TPRM", ["Section", "Title", "Controls", "Question", "Text", "Evidence requested", "Weight"],
+          [[s.get("id"), s.get("title"), s.get("controls"), q.get("id"), q.get("text"), q.get("evidence"),
+            q.get("weight")] for s in data["tprm"] for q in s.get("questions") or []],
+          [8, 24, 14, 8, 60, 40, 8])
+    sheet(wb, "Profile facts", ["ID", "Area", "Fact"],
+          [[f["id"], f["area"], f["text"]] for f in p.get("facts") or []], [8, 12, 110])
+    sheet(wb, "Legal register", ["ID", "Instrument", "Citation", "Applies", "In force", "Verified on", "Source"],
+          [[le["id"], le["instrument"], le["citation"], le["applies"], le["in_force"], str(le["verified_on"]),
+            le["source_url"]] for le in p.get("legal") or []], [6, 40, 40, 9, 50, 11, 40])
+    wb.save(path)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(core.ROOT / "out"))
+    ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--skeleton", action="store_true", help="allow unassessed items (see validate.py)")
+    a = ap.parse_args()
+
+    data = core.enrich(core.load())
+    # Validate before touching the README, so a failed build never writes counts from bad data.
+    errors = [e for e in validate.validate(data, a.skeleton) if not e.startswith("README.md")]
+    if errors:
+        print(f"Validation failed ({len(errors)}):\n  " + "\n  ".join(errors))
+        sys.exit(1)
+    c = core.counts(data)
+    if update_readme(c):
+        print("README counts block updated")
+
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    html_path = out / "report.html"
+    html_path.write_text(render_html(data, c), encoding="utf-8")
+    print(f"HTML  -> {html_path}")
+    build_xlsx(data, c, out / "workbook.xlsx")
+    print(f"XLSX  -> {out / 'workbook.xlsx'}")
+    if not a.no_pdf and html_to_pdf(html_path, out / "report.pdf"):
+        print(f"PDF   -> {out / 'report.pdf'}")
+
+
+if __name__ == "__main__":
+    main()

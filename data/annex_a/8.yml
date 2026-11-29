@@ -1,0 +1,352 @@
+# ISO/IEC 27001:2022 Annex A, theme 8 (technological): 34 controls.
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Control numbers are ISO's. Titles are short descriptions written for this repo; common terms of
+# art (e.g. Logging, Data masking) match the standard's naming. ISO text is not reproduced.
+# Assessment fields are filled in Phase 3 from data/profile.yml (P-NNN) and pentest findings (F-NN),
+# scored with docs/methodology.md. Fields:
+#   applicable: true/false     justification: why included or excluded (cite basis IDs)
+#   current_state: what is in place today      basis: [P-NNN | F-NN, ...]
+#   gap: what is missing against target        evidence_expected: what an auditor would ask to see
+#   maturity: 0-5    target: omit for the default 3; else give target_reason    owner: ROLE-...
+theme: technological
+controls:
+  - id: "8.1"
+    title: "Laptops and other endpoint devices"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.2"
+    title: "Managing privileged access"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.3"
+    title: "Restricting access to information"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.4"
+    title: "Who can read and change source code"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.5"
+    title: "Strong authentication"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.6"
+    title: "Capacity management"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.7"
+    title: "Anti-malware protection"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.8"
+    title: "Technical vulnerability management"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.9"
+    title: "Configuration management"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.10"
+    title: "Deleting information"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.11"
+    title: "Data masking"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.12"
+    title: "Data leakage prevention"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.13"
+    title: "Information backup"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.14"
+    title: "Redundancy of processing facilities"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.15"
+    title: "Logging"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.16"
+    title: "Watching for abnormal behaviour"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.17"
+    title: "Clock synchronisation"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.18"
+    title: "Restricting powerful system utilities"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.19"
+    title: "Installing software on operational systems"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.20"
+    title: "Securing networks and network devices"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.21"
+    title: "Securing network services from providers"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.22"
+    title: "Network segregation"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.23"
+    title: "Web filtering"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.24"
+    title: "Cryptography and key management"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.25"
+    title: "Security across the development lifecycle"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.26"
+    title: "Security requirements for applications"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.27"
+    title: "Secure design principles for systems"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.28"
+    title: "Secure coding"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.29"
+    title: "Security testing before release"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.30"
+    title: "Overseeing outsourced development"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.31"
+    title: "Separate development, test and production environments"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.32"
+    title: "Change management"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.33"
+    title: "Protecting data used for testing"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "8.34"
+    title: "Limiting the impact of audit testing on live systems"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:

@@ -1,0 +1,6 @@
+# 30/60/90-day remediation roadmap (Phase 6).
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Fields per item:
+#   id: RM-NN   window: 30 | 60 | 90   action: ...   owner: ROLE-...
+#   addresses: [control gap "5.15" | clause gap "cl.6.1.2" | R-NN | D-NN, ...]  (controls/clauses must be gaps)
+items: []

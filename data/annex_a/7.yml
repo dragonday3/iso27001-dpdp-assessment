@@ -1,0 +1,152 @@
+# ISO/IEC 27001:2022 Annex A, theme 7 (physical): 14 controls.
+# Fictional organisation. Portfolio exercise. Not a certification audit.
+# Control numbers are ISO's. Titles are short descriptions written for this repo; common terms of
+# art (e.g. Logging, Data masking) match the standard's naming. ISO text is not reproduced.
+# Assessment fields are filled in Phase 3 from data/profile.yml (P-NNN) and pentest findings (F-NN),
+# scored with docs/methodology.md. Fields:
+#   applicable: true/false     justification: why included or excluded (cite basis IDs)
+#   current_state: what is in place today      basis: [P-NNN | F-NN, ...]
+#   gap: what is missing against target        evidence_expected: what an auditor would ask to see
+#   maturity: 0-5    target: omit for the default 3; else give target_reason    owner: ROLE-...
+theme: physical
+controls:
+  - id: "7.1"
+    title: "Defined physical boundaries around facilities"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.2"
+    title: "Physical entry controls"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.3"
+    title: "Protecting offices and rooms"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.4"
+    title: "Watching premises for unauthorised entry"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.5"
+    title: "Physical and environmental hazards"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.6"
+    title: "Rules for work inside secure areas"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.7"
+    title: "Clear desk and clear screen"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.8"
+    title: "Siting and protecting equipment"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.9"
+    title: "Protecting equipment used away from the office"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.10"
+    title: "Storage media handling"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.11"
+    title: "Power and other utilities for equipment"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.12"
+    title: "Protecting network and power cables"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.13"
+    title: "Keeping equipment properly maintained"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
+  - id: "7.14"
+    title: "Wiping or destroying equipment before disposal or reuse"
+    applicable:
+    justification:
+    current_state:
+    basis: []
+    gap:
+    evidence_expected:
+    maturity:
+    owner:
