@@ -1,5 +1,10 @@
 # ISO/IEC 27001:2022 + DPDP Act 2023 Gap Assessment — Acme Corp (fictional)
 
+[![validate](https://github.com/dragonday3/iso27001-dpdp-assessment/actions/workflows/ci.yml/badge.svg)](https://github.com/dragonday3/iso27001-dpdp-assessment/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/dragonday3/iso27001-dpdp-assessment)](https://github.com/dragonday3/iso27001-dpdp-assessment/releases/latest)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-yellow.svg)](LICENSE)
+[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
+
 > **Fictional organisation. Portfolio exercise. Not a certification audit.**
 > "Acme Corp" does not exist. This repository is a self-directed governance, risk and compliance (GRC) exercise. It is not an accredited ISO/IEC 27001 audit, it was not performed by a certified auditor, and it is not legal advice on the Digital Personal Data Protection Act, 2023.
 
