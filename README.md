@@ -94,7 +94,7 @@ py -3.10 build/build.py      # PDF needs Chrome or Edge; set CHROME=path if not 
 The same fictional company appears across several portfolio projects: attacked, detected, and here, assessed for governance.
 
 - **Penetration test** of Acme's lab environment: vapt-lab-engagement (link added once public)
-- **Detection engineering** for the same attack chain: purple-detection-lab (link added once public)
+- **Detection engineering**: [purple-detection-lab](https://github.com/dragonday3/purple-detection-lab) (Sigma rules for 13 ATT&CK techniques, evaluated on public Windows datasets; rules for Acme's lab attack chain follow the pentest)
 - Tools planned for the pentest (in progress): [fuzzowl](https://github.com/dragonday3/fuzzowl) (API DAST) and [VulnSight](https://github.com/dragonday3/vulnsight) (vulnerability management)
 
 ## License
